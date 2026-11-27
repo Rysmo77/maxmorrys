@@ -24,7 +24,7 @@ const UNES = [
   { nom: '2-astuces', icone: 'zap', t: 'forme' },
   { nom: '3-decryptages', icone: 'search', t: 'informe' },
   { nom: '4-tarifs', icone: 'tag', t: 'digitalise' },
-  { nom: '5-apparitions', icone: 'mic', t: 'transforme' },
+  { nom: '5-apparitions', icone: 'globe', t: 'transforme' },
 ];
 
 // Glyphes hors design system, seulement pour comparer des variantes (jamais dans le DS sans décision).
