@@ -120,6 +120,25 @@ JEUX.decryptages = [
     corps: "Envoie-moi en message le sujet qui t'intrigue. Le prochain Décryptage pourrait être le tien.", cta: 'Écris-moi en message' } },
 ];
 
+// « Apparitions » : conférences, ateliers, voyages. ⛔ Rien d'inventé : chaque intervention vient
+// de Max (événement, ville, date, rôle, photo). Ajouter une ligne à APPARITIONS par intervention ;
+// la photo doit être une URL https (R2 media), la story utilise le gabarit `coulisses`.
+// La story de fin s'adresse aux organisateurs (B2B) : vouvoiement (00-essentiel, règle sociale).
+const APPARITIONS = [
+  // { nom: '1-<slug>', evenement: '…', lieu: 'Dakar', quand: 'novembre 2026', role: 'Intervenant : « … »', photo: 'https://media.maxmorrys.me/…' },
+];
+const APPA = { Offre: 'Non-produit', Serie: 'COULISSES', Cible: 'Mixte' };
+JEUX.apparitions = [
+  { nom: '0-sur-le-terrain', ...APPA, Gabarit: 'affiche', slide: {
+    titre: 'Là où je [transmets]', sourcil: 'Apparitions', territoire: 'transforme',
+    corps: 'Conférences, ateliers, voyages : là où je partage le digital, en vrai.' } },
+  ...APPARITIONS.map((x) => ({ nom: x.nom, ...APPA, Gabarit: 'coulisses', slide: {
+    titre: x.evenement, sourcil: `Apparitions · ${x.lieu}, ${x.quand}`, territoire: 'transforme', corps: x.role, photo: x.photo } })),
+  { nom: '9-inviter', ...APPA, Serie: 'CERCLE', Gabarit: 'affiche', slide: {
+    titre: 'Vous organisez un [événement] ?', sourcil: 'Apparitions', territoire: 'transforme',
+    corps: 'Conférence, atelier, panel sur le digital en Afrique francophone : écrivez-moi en message.', cta: 'Écrivez-moi en message' } },
+];
+
 const jeu = process.argv[2];
 const S = JEUX[jeu];
 if (!S) { console.error(`✖ jeu inconnu « ${jeu || ''} » : ${Object.keys(JEUX).join(', ')}`); process.exit(2); }
