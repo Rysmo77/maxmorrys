@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+// Envoie à Max, sur Telegram, des images en FICHIERS (pleine qualité, sans compression) :
+//   node scripts/growth/tg-envoi.mjs --legende "Couvertures À la une" fichier1.png fichier2.png …
+// Usage interne (message à Max seulement, jamais une publication). Jeton et conversation lus
+// dans la table NocoDB Config, jamais affichés. 10 fichiers au plus par album (limite Telegram).
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve, basename } from 'node:path';
+
+const CONFIG = 'mo6ubcgxi9x4u7d';
+const die = (m, c = 1) => { console.error('✖ ' + m); process.exit(c); };
+if (!process.env.NOCODB_TOKEN) for (const f of [resolve(process.cwd(), '.env.local'), '/etc/mm-agents/env']) {
+  if (!existsSync(f)) continue;
+  for (const l of readFileSync(f, 'utf8').split('\n')) { const m = l.match(/^\s*(?:export\s+)?(NOCODB_[A-Z_]+)\s*=\s*(.*)\s*$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, ''); }
+}
+const args = process.argv.slice(2); let legende = '';
+const i = args.indexOf('--legende'); if (i >= 0) { legende = args[i + 1] || ''; args.splice(i, 2); }
+const fichiers = args; if (!fichiers.length || fichiers.length > 10) die('1 à 10 fichiers');
+const base = (process.env.NOCODB_URL || 'https://noco.maxmorrys.me').replace(/\/$/, '');
+async function cfg(cle) {
+  const r = await fetch(`${base}/api/v2/tables/${CONFIG}/records?where=${encodeURIComponent(`(Cle,eq,${cle})`)}&fields=Cle,Valeur&limit=1`, { headers: { 'xc-token': process.env.NOCODB_TOKEN } });
+  if (!r.ok) die('NocoDB HTTP ' + r.status); return String((await r.json()).list?.[0]?.Valeur ?? '').trim();
+}
+const token = await cfg('TELEGRAM_BOT_TOKEN'), chat = await cfg('TELEGRAM_CHAT_ID');
+if (!token || !chat) die('Telegram absent de Config', 3);
+const fd = new FormData(); fd.append('chat_id', chat);
+const media = fichiers.map((f, k) => ({ type: 'document', media: `attach://f${k}`, ...(k === fichiers.length - 1 && legende ? { caption: legende } : {}) }));
+fichiers.forEach((f, k) => fd.append(`f${k}`, new Blob([readFileSync(f)], { type: 'image/png' }), basename(f)));
+const methode = fichiers.length === 1 ? 'sendDocument' : 'sendMediaGroup';
+if (fichiers.length === 1) { fd.delete('f0'); fd.append('document', new Blob([readFileSync(fichiers[0])], { type: 'image/png' }), basename(fichiers[0])); if (legende) fd.append('caption', legende); }
+else fd.append('media', JSON.stringify(media));
+const j = await (await fetch(`https://api.telegram.org/bot${token}/${methode}`, { method: 'POST', body: fd })).json();
+if (!j.ok) die('Telegram : ' + String(j.description).slice(0, 200));
+console.log(`envoyé : ${fichiers.length} fichier(s)`);
