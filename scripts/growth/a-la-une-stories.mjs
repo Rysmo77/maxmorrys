@@ -1,14 +1,14 @@
 #!/usr/bin/env node
-// Stories de l'« À la une » Tarifs (story 9:16, render-card kit DS). Prix relus dans le code le
-// 27/11/2026 : src/lib/club/pricing.ts, src/lib/presence/offer.ts, worker/apps/api/src/lib/bictorys.ts.
-// Un prix change là-bas → corriger ici et relancer. Rien n'est écrit dans NocoDB.
+// Stories des « À la une » Instagram (story 9:16, render-card kit DS). Rien n'est écrit dans NocoDB.
+//   node scripts/growth/a-la-une-stories.mjs tarifs|commence-ici
+// Tarifs : prix relus dans le code le 27/11/2026 (src/lib/club/pricing.ts, src/lib/presence/offer.ts,
+// worker/apps/api/src/lib/bictorys.ts) — un prix change là-bas → corriger ici et relancer.
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { construireCharges, renderVps } from './nayo.mjs';
 
-const OUT = '_bmad-output/growth/a-la-une/tarifs';
-mkdirSync(OUT, { recursive: true });
 const PAIEMENT = 'Wave · Orange Money · carte';
-const S = [
+const JEUX = {};
+JEUX.tarifs = [
   { nom: '1-tarifs', Offre: 'Non-produit', Serie: 'COULISSES', Gabarit: 'affiche', slide: {
     titre: 'Mes tarifs, affichés', sourcil: 'Tarifs', territoire: 'digitalise',
     corps: 'Club, Rysmo, commerces : tout est là, sans surprise. Paiement par Wave, Orange Money ou carte.' } },
@@ -32,6 +32,36 @@ const S = [
     titre: 'Une question sur un tarif ?', sourcil: 'Tarifs', territoire: 'digitalise',
     corps: 'Écris-moi en message, je te réponds. Le détail de chaque offre est sur maxmorrys.me.', cta: 'Lien dans ma bio' } },
 ];
+
+// « Commence ici » : la piste Apprendre se tutoie ; la signature et la phrase d'accroche
+// viennent du site (docs/growth-kb/00-essentiel.md). Aucune preuve sociale chiffrée.
+JEUX['commence-ici'] = [
+  { nom: '1-je-suis', Offre: 'Non-produit', Serie: 'COULISSES', Gabarit: 'affiche', slide: {
+    // Le nom dans le titre se coupait au trait d'union (« Max- / Morrys ») : il passe dans le corps.
+    titre: 'Enchanté.', sourcil: 'Commence ici', territoire: 'forme',
+    corps: "Je suis Max-Morrys. J'aide les entrepreneurs et les marques d'Afrique francophone à exister en ligne : en les formant, et en construisant avec eux." } },
+  { nom: '2-ici-tu-trouves', Offre: 'Non-produit', Serie: 'ATELIER', Gabarit: 'etapes', slide: {
+    titre: 'Ici, tu trouves', sourcil: 'Commence ici', territoire: 'forme',
+    etapes: ['Des astuces concrètes, à tester le jour même', "L'actu digitale décryptée : Wave, PI-SPI, Meta…", 'Des réponses à tes questions, en message'] } },
+  { nom: '3-deux-chemins', Offre: 'Non-produit', Serie: 'ATELIER', Gabarit: 'comparatif', slide: {
+    titre: 'Apprendre ou construire ?', sourcil: 'Commence ici', territoire: 'forme',
+    gaucheTitre: 'Apprendre', gauche: ['Le blog et les astuces', 'Le Club des Digitos', 'Rysmo, le répétiteur IA'],
+    droiteTitre: 'Construire', droite: ['Ta fiche Google', 'Ton WhatsApp Business', 'Ton site ou ta boutique'],
+    verdict: 'Les deux chemins sont dans ma bio.' } },
+  { nom: '4-par-ou-commencer', Offre: 'Non-produit', Serie: 'CERCLE', Gabarit: 'affiche', slide: {
+    titre: 'Par où commencer ?', sourcil: 'Commence ici', territoire: 'forme',
+    corps: "Ouvre l'« À la une » Astuces, puis écris-moi ta question en message. Je te réponds." } },
+  { nom: '5-signature', Offre: 'Non-produit', Serie: 'COULISSES', Gabarit: 'affiche', slide: {
+    // « Transmettre. » touchait le bord droit en titre : la signature passe dans le corps.
+    titre: 'Bienvenue.', sourcil: 'Commence ici', territoire: 'forme',
+    corps: 'Former. Construire. Transmettre. Ici, tu es au bon endroit.', cta: 'Lien dans ma bio' } },
+];
+
+const jeu = process.argv[2];
+const S = JEUX[jeu];
+if (!S) { console.error(`✖ jeu inconnu « ${jeu || ''} » : ${Object.keys(JEUX).join(', ')}`); process.exit(2); }
+const OUT = `_bmad-output/growth/a-la-une/${jeu}`;
+mkdirSync(OUT, { recursive: true });
 
 // Un montant ne se coupe jamais en fin de ligne : espace insécable dans les milliers (la fine U+202F n'existe pas dans les polices du kit : carré vide),
 // insécable avant « F » et « % ».
