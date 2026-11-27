@@ -94,6 +94,32 @@ JEUX.astuces = [
     verdict: 'Budget serré : Booster suffit souvent.' } },
 ];
 
+// « Décryptages » : une story par article d'actu PUBLIÉ, faits repris de l'article (sources dans
+// l'article). Ajouter une entrée à chaque nouveau Décryptage publié. Pas de promesse de cadence.
+const DECRYPT = { Offre: 'Non-produit', Serie: 'RADAR', Cible: 'Mixte' };
+const LIEN = "L'article complet : lien en story";
+JEUX.decryptages = [
+  { nom: '0-l-actu-decryptee', ...DECRYPT, Gabarit: 'affiche', slide: {
+    titre: "L'actu digitale, [décryptée]", sourcil: 'Décryptages', territoire: 'informe',
+    corps: "Un fait récent, et ce qu'il change pour toi, concrètement. L'article complet est sur le blog." } },
+  { nom: '1-pi-spi-wave-orange-money', ...DECRYPT, Gabarit: 'etapes', slide: {
+    titre: 'PI-SPI : Wave et [Orange Money]', sourcil: 'Décryptage · BCEAO', territoire: 'informe',
+    etapes: ['Depuis le 2 novembre, les transferts entre opérateurs passent par PI-SPI', "Envoi gratuit jusqu'à 8 000 F par jour", 'Wave est connecté depuis le 6 novembre'],
+    cta: LIEN } },
+  { nom: '2-pi-spi-34-api', ...DECRYPT, Gabarit: 'chiffre', slide: {
+    titre: 'API homologuées sur PI-SPI', sourcil: 'Décryptage · BCEAO', territoire: 'informe',
+    chiffre: '34', source: 'BCEAO, liste du 12/11/2026',
+    corps: 'Contre 24 en septembre : de plus en plus de logiciels pro peuvent se brancher directement sur PI-SPI.' } },
+  { nom: '3-mise-a-jour-google', ...DECRYPT, Gabarit: 'erreur', slide: {
+    titre: 'Mise à jour [Google]', sourcil: 'Décryptage · Google', territoire: 'informe',
+    erreur: 'Tout changer sur ton site dès que ton classement bouge',
+    correction: 'Attendre la fin du déploiement, puis vérifier calmement',
+    pourquoi: 'Une « core update » rebat les cartes pour tout le monde, pas seulement pour toi.' } },
+  { nom: '4-ton-sujet', ...DECRYPT, Serie: 'CERCLE', Gabarit: 'affiche', slide: {
+    titre: 'Une actu à [décrypter] ?', sourcil: 'Décryptages', territoire: 'informe',
+    corps: "Envoie-moi en message le sujet qui t'intrigue. Le prochain Décryptage pourrait être le tien.", cta: 'Écris-moi en message' } },
+];
+
 const jeu = process.argv[2];
 const S = JEUX[jeu];
 if (!S) { console.error(`✖ jeu inconnu « ${jeu || ''} » : ${Object.keys(JEUX).join(', ')}`); process.exit(2); }
