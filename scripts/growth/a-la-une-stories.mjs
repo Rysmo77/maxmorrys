@@ -57,6 +57,41 @@ JEUX['commence-ici'] = [
     corps: 'Former. Construire. Transmettre. Ici, tu es au bon endroit.', cta: 'Lien dans ma bio' } },
 ];
 
+// « Astuces » : reprises de posts DÉJÀ validés et publiés par Max (Ids NocoDB 122, 178, 170, 177,
+// 185, 202, 219), condensés en une story chacun ; intemporels (rien de daté ni de saisonnier).
+const ASTUCE = { Offre: 'Non-produit', Serie: 'ATELIER' };
+JEUX.astuces = [
+  { nom: '0-mes-astuces', ...ASTUCE, Gabarit: 'affiche', slide: {
+    titre: 'Mes astuces, à tester [aujourd\'hui]', sourcil: 'Astuces', territoire: 'forme',
+    corps: 'Une astuce par story. Teste, puis raconte-moi le résultat en message.' } },
+  { nom: '1-reponses-rapides', ...ASTUCE, Cible: 'Apprenants', Gabarit: 'etapes', slide: {
+    titre: 'Le même message, tapé [une fois]', sourcil: 'Astuce · WhatsApp Business', territoire: 'forme',
+    etapes: ['Outils professionnels, puis Réponses rapides', 'Écris ta réponse : horaires, paiement, livraison', 'Donne-lui un raccourci : /horaires', 'Dans une discussion, tape « / »'] } },
+  { nom: '2-etiquettes', ...ASTUCE, Cible: 'Commerçants', Gabarit: 'etapes', slide: {
+    titre: 'Aucune commande [oubliée]', sourcil: 'Astuce · WhatsApp Business', territoire: 'forme',
+    corps: 'Les étiquettes, en 3 gestes.', etapes: ['Appui long sur la discussion', 'Icône étiquette', 'Commande, Payé, Livré'] } },
+  { nom: '3-legende', ...ASTUCE, Cible: 'Mixte', Gabarit: 'etapes', slide: {
+    titre: 'Une légende qui vend [sans forcer]', sourcil: 'Astuce · Légende', territoire: 'forme',
+    etapes: ["L'accroche : le problème du client, pas toi", 'La preuve : une vraie photo, un détail', 'Le pratique : prix, délai, livraison', 'Une seule action : « Écris-moi sur WhatsApp »'] } },
+  { nom: '4-question-ia', ...ASTUCE, Cible: 'Apprenants', Gabarit: 'avant_apres', slide: {
+    titre: "Une bonne question à l'[IA]", sourcil: 'Astuce · IA · Exemple fictif', territoire: 'forme',
+    avantTitre: 'Floue', apresTitre: 'Précise',
+    avant: ['« Explique-moi le marketing. »'],
+    apres: ['« Je vends des tissus à Dakar, je débute. Explique le ciblage en 3 points, avec un exemple. »'] } },
+  { nom: '5-ecris-ton-prix', ...ASTUCE, Cible: 'Commerçants', Gabarit: 'avant_apres', slide: {
+    titre: 'Écris ton [prix]', sourcil: 'Astuce · Exemple fictif', territoire: 'forme',
+    avantTitre: 'Avant', apresTitre: 'Après', avant: ['« Prix en inbox »'], apres: ['« 12 000 F, livraison à Dakar comprise »'] } },
+  { nom: '6-snapseed', ...ASTUCE, Cible: 'Apprenants', Gabarit: 'etapes', slide: {
+    titre: 'Ta photo produit en [3 réglages]', sourcil: "Astuce · L'outil à 0 F : Snapseed", territoire: 'forme',
+    etapes: ["Ajuster : un peu plus d'exposition, moins d'ombres", 'Balance des blancs : retrouve le vrai blanc', 'Recadrer : ton produit au centre, en 4:5'],
+    corps: "Le vrai secret : photographie de jour, près d'une fenêtre." } },
+  { nom: '7-booster-ou-ads', ...ASTUCE, Cible: 'Commerçants', Gabarit: 'comparatif', slide: {
+    titre: 'Booster ou Ads Manager ?', sourcil: 'Astuce · Publicité', territoire: 'forme',
+    gaucheTitre: 'Booster', gauche: ['Pousse un post qui marche déjà', 'Peu de réglages'],
+    droiteTitre: 'Ads Manager', droite: ['Campagne depuis zéro', 'Ciblage fin, budget ajustable'],
+    verdict: 'Budget serré : Booster suffit souvent.' } },
+];
+
 const jeu = process.argv[2];
 const S = JEUX[jeu];
 if (!S) { console.error(`✖ jeu inconnu « ${jeu || ''} » : ${Object.keys(JEUX).join(', ')}`); process.exit(2); }
