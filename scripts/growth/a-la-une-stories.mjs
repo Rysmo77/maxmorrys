@@ -73,14 +73,16 @@ JEUX.astuces = [
   { nom: '3-legende', ...ASTUCE, Cible: 'Mixte', Gabarit: 'etapes', slide: {
     titre: 'Une légende qui vend [sans forcer]', sourcil: 'Astuce · Légende', territoire: 'forme',
     etapes: ["L'accroche : le problème du client, pas toi", 'La preuve : une vraie photo, un détail', 'Le pratique : prix, délai, livraison', 'Une seule action : « Écris-moi sur WhatsApp »'] } },
-  { nom: '4-question-ia', ...ASTUCE, Cible: 'Apprenants', Gabarit: 'avant_apres', slide: {
+  // Avant/après donnait un texte trop petit en story (retour de Max) : format « erreur ».
+  { nom: '4-question-ia', ...ASTUCE, Cible: 'Apprenants', Gabarit: 'erreur', slide: {
     titre: "Une bonne question à l'[IA]", sourcil: 'Astuce · IA · Exemple fictif', territoire: 'forme',
-    avantTitre: 'Floue', apresTitre: 'Précise',
-    avant: ['« Explique-moi le marketing. »'],
-    apres: ['« Je vends des tissus à Dakar, je débute. Explique le ciblage en 3 points, avec un exemple. »'] } },
-  { nom: '5-ecris-ton-prix', ...ASTUCE, Cible: 'Commerçants', Gabarit: 'avant_apres', slide: {
+    erreur: '« Explique-moi le marketing. »',
+    correction: '« Je vends des tissus à Dakar, je débute. Explique le ciblage en 3 points, avec un exemple. »',
+    pourquoi: 'Qui tu es, ce que tu veux, sous quelle forme : la réponse devient utile.' } },
+  { nom: '5-ecris-ton-prix', ...ASTUCE, Cible: 'Commerçants', Gabarit: 'erreur', slide: {
     titre: 'Écris ton [prix]', sourcil: 'Astuce · Exemple fictif', territoire: 'forme',
-    avantTitre: 'Avant', apresTitre: 'Après', avant: ['« Prix en inbox »'], apres: ['« 12 000 F, livraison à Dakar comprise »'] } },
+    erreur: '« Prix en inbox »', correction: '« 12 000 F, livraison à Dakar comprise »',
+    pourquoi: 'Un prix affiché, c\'est une question en moins avant de commander.' } },
   { nom: '6-snapseed', ...ASTUCE, Cible: 'Apprenants', Gabarit: 'etapes', slide: {
     titre: 'Ta photo produit en [3 réglages]', sourcil: "Astuce · L'outil à 0 F : Snapseed", territoire: 'forme',
     etapes: ["Ajuster : un peu plus d'exposition, moins d'ombres", 'Balance des blancs : retrouve le vrai blanc', 'Recadrer : ton produit au centre, en 4:5'],
