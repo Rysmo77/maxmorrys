@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+// Stories de l'« À la une » Tarifs (story 9:16, render-card kit DS). Prix relus dans le code le
+// 27/11/2026 : src/lib/club/pricing.ts, src/lib/presence/offer.ts, worker/apps/api/src/lib/bictorys.ts.
+// Un prix change là-bas → corriger ici et relancer. Rien n'est écrit dans NocoDB.
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { construireCharges, renderVps } from './nayo.mjs';
+
+const OUT = '_bmad-output/growth/a-la-une/tarifs';
+mkdirSync(OUT, { recursive: true });
+const PAIEMENT = 'Wave · Orange Money · carte';
+const S = [
+  { nom: '1-tarifs', Offre: 'Non-produit', Serie: 'COULISSES', Gabarit: 'affiche', slide: {
+    titre: 'Mes tarifs, affichés', sourcil: 'Tarifs', territoire: 'digitalise',
+    corps: 'Club, Rysmo, commerces : tout est là, sans surprise. Paiement par Wave, Orange Money ou carte.' } },
+  { nom: '2-club', Offre: 'Club Digitos', Serie: 'OFFRE', Gabarit: 'offre', slide: {
+    titre: 'Le Club des Digitos', prix: '19 900 F', prixUnite: 'par an',
+    prixNote: 'payés une fois, soit environ 1 658 F par mois',
+    points: ['2 lives par mois avec moi', '5 questions par jour à Rysmo', 'Une communauté qui avance avec toi'], paiement: PAIEMENT } },
+  { nom: '3-rysmo', Offre: 'Rysmo', Serie: 'OFFRE', Gabarit: 'offre', slide: {
+    titre: 'Rysmo, ton répétiteur IA', prix: '0 F', prixUnite: '2 questions par jour',
+    prixNote: 'Rysmo+ : 3 000 F ou 7 500 F par mois',
+    points: ['Pack 30 questions : 500 F', 'Pack 100 questions : 1 500 F', 'Pack 300 questions : 3 500 F'], paiement: PAIEMENT } },
+  { nom: '4-packs-commerces', Offre: 'Agence', Cible: 'Commerçants', Serie: 'OFFRE', Gabarit: 'offre', slide: {
+    titre: 'Packs commerces', prix: 'dès 250 000 F', prixUnite: 'HT',
+    prixNote: 'TVA 18 % en sus · acompte 60 % au démarrage',
+    points: ['Présence Locale : 250 000 F HT (au lieu de 295 000)', 'Commerce Visible : 495 000 F HT', 'Boutique Digitale : 895 000 F HT'], paiement: PAIEMENT } },
+  { nom: '5-accompagnement', Offre: 'Agence', Cible: 'Commerçants', Serie: 'OFFRE', Gabarit: 'offre', slide: {
+    titre: 'Accompagnement mensuel', prix: 'dès 175 000 F', prixUnite: 'HT par mois',
+    prixNote: 'plus la mise en place · TVA 18 % en sus',
+    points: ['Croissance Automatisée : 375 000 F HT, puis 175 000 F HT par mois', 'Commerce 360 : 750 000 F HT, puis 225 000 F HT par mois (6 mois)'], paiement: PAIEMENT } },
+  { nom: '6-question', Offre: 'Non-produit', Serie: 'CERCLE', Gabarit: 'affiche', slide: {
+    titre: 'Une question sur un tarif ?', sourcil: 'Tarifs', territoire: 'digitalise',
+    corps: 'Écris-moi en message, je te réponds. Le détail de chaque offre est sur maxmorrys.me.', cta: 'Lien dans ma bio' } },
+];
+
+// Un montant ne se coupe jamais en fin de ligne : espace insécable dans les milliers (la fine U+202F n'existe pas dans les polices du kit : carré vide),
+// insécable avant « F » et « % ».
+const insecable = (t) => typeof t === 'string'
+  ? t.replace(/(\d) (?=\d{3}\b)/g, '$1\u00A0').replace(/(\d) (F|%)/g, '$1\u00A0$2') : t;
+for (const x of S) for (const k of Object.keys(x.slide)) {
+  x.slide[k] = Array.isArray(x.slide[k]) ? x.slide[k].map(insecable) : insecable(x.slide[k]);
+}
+
+for (const x of S) {
+  const post = { Titre: x.slide.titre, Format_Post: 'story', Reseau: 'ig', Offre: x.Offre, Serie: x.Serie, Cible: x.Cible || 'Mixte', Gabarit: x.Gabarit };
+  const { charges, avertissements } = construireCharges(post, { slides: [{ ...x.slide, gabarit: x.Gabarit }] });
+  for (const a of avertissements || []) console.error(`⚠ ${x.nom} : ${a}`);
+  // Le port 22 depuis la box est intermittent : jusqu'à 5 essais espacés.
+  let r;
+  for (let k = 1; ; k++) {
+    try { r = renderVps(charges[0]); break; }
+    catch (e) { if (k >= 5) throw e; console.error(`… ${x.nom} : essai ${k} raté (${String(e.message).split('\n')[0].slice(0, 80)}), nouvel essai`); await new Promise((res) => setTimeout(res, 8000)); }
+  }
+  const png = Buffer.from(await (await fetch(r.url)).arrayBuffer());
+  writeFileSync(`${OUT}/${x.nom}.png`, png);
+  console.log(`${OUT}/${x.nom}.png`);
+}
