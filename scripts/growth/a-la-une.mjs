@@ -27,11 +27,20 @@ const UNES = [
   { nom: '5-apparitions', icone: 'mic', t: 'transforme' },
 ];
 
+// Glyphes hors design system, seulement pour comparer des variantes (jamais dans le DS sans décision).
+const EXTRA = { avion: { p: ['M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z'], w: 2 } };
+// Variantes : node scripts/growth/a-la-une.mjs --variantes apparitions globe,pin,route,avion
+const vi = process.argv.indexOf('--variantes');
+if (vi > 0) {
+  const base = UNES.find((u) => u.nom.endsWith(process.argv[vi + 1]));
+  UNES.length = 0;
+  for (const ic of process.argv[vi + 2].split(',')) UNES.push({ ...base, nom: `${base.nom}--${ic}`, icone: ic });
+}
 const W = 1080, H = 1920, CX = 540, CY = 960, R = 330;
 const logoB64 = readFileSync('public/icone-mm.png').toString('base64');
 
 function glyphe(name, size, couleur) {
-  const g = MM_ICONS[name]; if (!g) throw new Error('glyphe inconnu : ' + name);
+  const g = MM_ICONS[name] || EXTRA[name]; if (!g) throw new Error('glyphe inconnu : ' + name);
   const s = size / 24, w = g.w ?? 2.2;
   const attrs = `fill="none" stroke="${couleur}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
   const parts = [
