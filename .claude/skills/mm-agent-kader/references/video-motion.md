@@ -46,11 +46,43 @@ C'est le Reel d'essai du 29/11/2026 (`design/studio/scripts/ecris-ton-prix.json`
 | `citation` | `citation`, `auteur` | une phrase de Max, jamais d'un client sans accord |
 | `cta` | `titre`, `corps?`, `bouton` | la fin, UNE seule par Reel ; appel d'engagement (« Enregistre ce Reel », « Dis-moi en commentaire »), pas de vente |
 
+### Scènes « Reel maker » (29/11/2026) — pour du mouvement, pas un diaporama
+| Type | Champs | Quand |
+|---|---|---|
+| `photo` | `photo: { scene, lieu }` (anglais) ou `image` (chemin), `titre`, `corps?` | ouvrir sur une vraie scène de Dakar : photo plein cadre en Ken Burns (zoom et glissement lents), volet au dégradé de marque à l'entrée, texte dans une carte de verre |
+| `mots` | `texte` (mots séparés par des espaces, `[mot]` accentué), `tempo?` (0,22 s) | la tension, le « comment ça arrive » : un mot à la fois, au rythme de la musique |
+| `illustration` | `glyphe` (un glyphe de `src/design-system/icons.ts` : `lock`, `shield`, `phone`, `card`, `bell`, `alert`, `check-circle`, `send`, `chat`, `store`, `zap`, `target`…), `titre`, `corps?` | une idée-clé : le glyphe se dessine trait par trait |
+| `telephone` | `titre?` + `appel: { nom, numero?, tampon?, barre? }` · `messages: [{ de: "moi"|"autre", texte }]` · `notification: { titre, texte }` · `bouton` | montrer la situation : faux appel barré et refusé, conversation qui s'écrit, notification qui tombe, bouton pressé. Téléphone GÉNÉRIQUE : aucun logo ni écran de marque (ni WhatsApp, ni Wave, ni Orange) |
+| `compteur` | `valeur` (entier < 1 000 000), `prefixe?`, `suffixe?`, `titre`, `corps?`, `source` (obligatoire) | un chiffre sourcé qui défile jusqu'à sa valeur (« 17 », « 8 000 F ») |
+| `barre` | `titre`, `barres: [{ label, valeur, affiche? }]`, `source?` | comparer des grandeurs : les barres montent ; la dernière est en couleur pleine |
+| `bokeh` | comme `titre` | une scène d'ambiance ; ou `"bokeh": true` sur N'IMPORTE QUELLE scène (halos dans les teintes du DS derrière le texte), ou sur tout le Reel au niveau global |
+
+Options valables sur toute scène : `"photo": { … }` (fond photo plein cadre), `"volet": true`, `"bokeh": true`.
+Option globale : `"musique": "hella-bumps"` (CC0, `design/studio/musique/CREDITS.md`) ; `--sans-musique` au rendu.
+
+**Photos** : générées par Workers AI (FLUX.2) via `design/studio/images.mjs`, prompt anglais
+déterministe (personnes FICTIVES d'Afrique de l'Ouest, lieux de Dakar, aucune enseigne, aucun
+texte, aucun logo, écrans abstraits), 9:16, mises en cache par prompt dans `design/studio/medias/`
+(même prompt = même image, gratuite la deuxième fois). Décris la scène, pas l'émotion : « close-up
+of hands holding a smartphone at a market stall », « a woman counting change at a shop counter ».
+Jamais une personne présentée comme un client, un élève ou Max.
+
+## Par série : durée et recette
+| Série | Durée | Recette de scènes |
+|---|---|---|
+| **Astuce** | 15 s | `titre` (ou `photo`) → `etapes` ou `erreur` → `cta` |
+| **Décryptage** | 20 s | `photo` → `compteur` ou `chiffre` (source) → `etapes` « ce que ça change » → `cta` |
+| **Ton argent** | 20-25 s | `photo` → `mots` (bokeh) → `etapes` → `telephone` (faux appel barré) → `illustration` (`lock`) → `compteur` (où signaler) → `cta` sur photo — démo : `design/studio/scripts/ton-argent-5-reflexes.json` |
+| **Mythe ou réalité** | 12 s | `titre` → `mythe_realite` → `cta` |
+| **Erreur** | 15 s | `titre` → `erreur` (affiche) → `cta` |
+| **Scène de quartier** | 25 s | `photo` → `telephone` (conversation client) → `erreur` ou `etapes` → `photo` + `cta` |
+| **Le mot du digital** | 10 s | `mots` (le mot) → `illustration` (définition en `corps`) → `cta` |
+
 Chaque scène : `duree` en secondes (défaut 3,5). `"affiche": true` sur la scène qui porte tout le
 message (l'image fixe du Reel). Un mot entre `[crochets]` dans un titre prend la teinte.
 
 ## Rythme et texte
-- **7 à 20 s au total**, 3 ou 4 scènes. Compte 1 s de lecture pour 3 mots, plus 1 s.
+- **7 à 25 s au total** selon la série (tableau ci-dessus). Compte 1 s de lecture pour 3 mots, plus 1 s.
 - Titres : 6 mots au plus. Corps : 15 mots au plus. Pas de paragraphe.
 - Aucun emoji, aucun point d'exclamation, tutoiement, chiffres sourcés, montants en francs.
 - La légende du post (emojis, hashtags) est à part, dans `Texte` et `Hashtags`.

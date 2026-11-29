@@ -1,0 +1,80 @@
+{
+  "slug": "ton-argent-5-reflexes",
+  "format": "story",
+  "territoire": "informe",
+  "sourcil": "Ton argent · Alerte du 09/10/2026",
+  "musique": "hella-bumps",
+  "sources": [
+    "Police nationale (DGPN), communiqué du 09/10/2026 (Division Communication et Relations publiques), repris par Osiris le 09/10 et le 10/10/2026 : https://www.osiris.sn/arnaque-au-mobile-money-la-police-nationale-alerte-sur-des-applications-et-des.html ; https://www.osiris.sn/mobile-money-l-alerte-de-la-police-nationale-pour-vos-comptes-wave-et-orange.html",
+    "Réflexes : applis seulement depuis les boutiques officielles ; aucun lien suspect (matchs, films, gains faciles) ; code secret à personne, même à un « agent » de l'opérateur ; surveiller l'historique des transactions ; signaler sur signalementcyber.dgpn.sn, au 17 ou au 800 00 17 00 (gratuit)",
+    "Idée NocoDB Idees_Posts n° 1 (Fatou) — statut « écarté » par Max sur sa carte ; Reel fait à titre de démonstration du studio, sur consigne du 29/11"
+  ],
+  "scenes": [
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "close-up of a woman's hands holding a smartphone at a busy outdoor market stall with colorful fabrics, her face out of frame",
+        "lieu": "an outdoor market"
+      },
+      "titre": "5 réflexes pour protéger ton [compte]",
+      "corps": "Mobile money : la Police nationale alerte.",
+      "duree": 3.5
+    },
+    {
+      "type": "mots",
+      "sourcil": "Comment ça arrive",
+      "texte": "Une appli piégée. Un lien piégé. Ton [compte] vidé.",
+      "tempo": 0.24,
+      "bokeh": true,
+      "duree": 3
+    },
+    {
+      "type": "etapes",
+      "titre": "Avant de cliquer",
+      "etapes": [
+        "Une appli ? Seulement depuis la boutique officielle",
+        "Un lien de match, de film ou de gain facile ? Tu ne cliques pas"
+      ],
+      "duree": 4,
+      "volet": true
+    },
+    {
+      "type": "telephone",
+      "titre": "Un « agent » te demande ton code ?",
+      "appel": {
+        "nom": "Agent service client",
+        "numero": "Numéro inconnu",
+        "tampon": "Tu raccroches."
+      },
+      "duree": 4,
+      "affiche": true
+    },
+    {
+      "type": "illustration",
+      "glyphe": "lock",
+      "titre": "Ton code reste [secret]",
+      "corps": "À personne, même à un « agent ». Et regarde souvent l'historique de tes transactions.",
+      "duree": 3.5
+    },
+    {
+      "type": "compteur",
+      "valeur": 17,
+      "titre": "Pour signaler, appelle le [17]",
+      "corps": "Ou signalementcyber.dgpn.sn, ou le 800 00 17 00 (gratuit).",
+      "source": "Police nationale, communiqué du 09/10/2026",
+      "duree": 3.5,
+      "volet": true
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "a young man pushing the glass door of a modern bank branch, seen from behind, calm morning light",
+        "lieu": "the Plateau business district"
+      },
+      "titre": "Enregistre-le",
+      "corps": "Et partage-le à quelqu'un qui utilise Wave.",
+      "bouton": "Enregistre ce Reel",
+      "duree": 3
+    }
+  ]
+}

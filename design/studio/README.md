@@ -19,6 +19,10 @@ design/studio/
 ├── outils.mjs             serveur local, Chrome headless, pilotage du temps
 ├── socle/marque.css       jetons du DS, polices, composants, primitives de mouvement
 ├── socle/apercu.js        lecture en boucle dans le navigateur (aucun effet au rendu)
+├── images.mjs             photos 9:16 Workers AI (FLUX.2), cache par prompt dans medias/
+├── deposer.mjs            MP4 → media.maxmorrys.me/social-videos/ (URL pour Visuels_URLs)
+├── medias/                photos générées (+ .json : prompt, URL R2, date)
+├── musique/               pistes CC0 vérifiées + CREDITS.md
 ├── gabarits/              story.html · feed.html — pour une créa faite à la main
 ├── scripts/<slug>.json    les scripts des Reels
 ├── creas/<slug>/          les créas générées (story.html, feed.html)
@@ -49,8 +53,17 @@ design/studio/
    ```
 
    Types : `titre`, `etapes`, `chiffre` (source obligatoire), `mythe_realite`, `erreur`,
-   `comparatif`, `quiz`, `citation`, `cta` (un seul). Un mot entre `[crochets]` prend la
-   teinte du territoire. Durée totale : 7 à 20 s.
+   `comparatif`, `quiz`, `citation`, `cta` (un seul), et depuis le 29/11 (« Reel maker ») :
+   `photo` (photo plein cadre en Ken Burns + volet), `mots` (typographie cinétique),
+   `illustration` (glyphe du DS qui se dessine), `telephone` (téléphone générique : appel barré,
+   conversation, notification, bouton pressé), `compteur` (nombre qui défile, source
+   obligatoire), `barre` (barres qui montent), `bokeh` (halos des teintes du DS). Un mot entre
+   `[crochets]` prend la teinte du territoire. Durée totale : 7 à 25 s selon la série.
+
+   **Photos** : `"photo": { "scene": "…", "lieu": "…" }` → `images.mjs` les génère par Workers
+   AI (FLUX.2) en 9:16, personnes fictives, aucun texte ni logo, et les met en cache par prompt
+   dans `medias/`. **Musique** : `"musique": "hella-bumps"` (CC0, `musique/CREDITS.md`), mixée
+   bas avec fondus ; `--sans-musique` au rendu.
 
 2. **Générer et rendre** :
 

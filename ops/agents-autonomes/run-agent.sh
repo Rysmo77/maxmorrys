@@ -63,7 +63,7 @@ case "$TACHE" in
                            "Bash(node scripts/growth/nocodb.mjs create idees-posts *)" "${DECIDER[@]}" "Bash(node $B/mm-idees.mjs lier *)" ) ;;
   lot-social)      AGENT="🗓 Mariam, Salimata & Kader — lot social";     TOURS=200; EXTRA=( "${DEPOT_POSTS[@]}" "${WEB[@]}" "${MOTIFS[@]}" "Bash(node $B/mm-idees.mjs *)"
                            "Bash(node design/studio/scene.mjs *)" "Bash(node design/studio/rendre.mjs *)" "Bash(node design/studio/verifier.mjs *)"
-                           "Bash(node design/studio/deposer.mjs *)" "Bash(ffmpeg -loglevel error -y -ss *)" "Edit(./design/studio/scripts/**)" "Write(./design/studio/scripts/**)" ) ;;
+                           "Bash(node design/studio/deposer.mjs *)" "Bash(node design/studio/images.mjs *)" "Bash(ffmpeg -loglevel error -y -ss *)" "Edit(./design/studio/scripts/**)" "Write(./design/studio/scripts/**)" ) ;;
   article)         AGENT="🗞️ Rédaction — article (jeudi et dimanche)"; TOURS=250; ECRITURE=( "content/blog/**" )
                    EXTRA=( "${WEB[@]}" "Bash(node scripts/growth/blog-lint.mjs *)" "Bash(node scripts/growth/blog-publish.mjs content/blog/*)"
                            "Bash(node $B/mm-firestore.mjs blog *)" "Bash(node $B/mm-firestore.mjs blog)" "${DECIDER[@]}" "${IDEES_USAGE[@]}"

@@ -197,7 +197,8 @@ function mesurerTextes(ids) {
       }
       const s = getComputedStyle(n);
       const bg = rgba(s.backgroundColor);
-      const img = s.backgroundImage;
+      // Le trait qui barre (.barre) est un fond en dégradé décoratif : ce n'est pas le fond du texte.
+      const img = n.classList && n.classList.contains("barre") ? "none" : s.backgroundImage;
       if (img && img !== "none") {
         if (/url\(/.test(img)) return { inconnu: true };
         const cs = couleursDe(img);
@@ -279,7 +280,7 @@ export async function verifierCrea({ page, format, duree }) {
   }
   const nbBoutons = await page.evaluate(() => document.querySelectorAll(".bouton").length);
   if (nbBoutons > 1) avertissements.push(`${nbBoutons} boutons : un seul appel à l'action par créa`);
-  if (format.type === "story" && (duree < 7 || duree > 20)) avertissements.push(`durée ${duree} s : un Reel se tient entre 7 et 20 s`);
+  if (format.type === "story" && (duree < 7 || duree > 25)) avertissements.push(`durée ${duree} s : un Reel se tient entre 7 et 25 s`);
   if (zoneNom === "statut" && duree > 60) erreurs.push(`durée ${duree} s : un statut WhatsApp est coupé à 60 s`);
 
   // 2. Échantillonner la timeline.

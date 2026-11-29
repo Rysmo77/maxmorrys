@@ -26,7 +26,7 @@
    après le ✅ de Max sur sa carte Telegram (WF-SOCIAL-07 → WF-SOCIAL-05). */
 
 import { spawn, execFileSync } from "node:child_process";
-import { mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import sharp from "sharp";
@@ -55,6 +55,7 @@ const fixe = args.includes("--fixe");
 const fichier = args.find((a, i) => !a.startsWith("--") && !["--fps", "--sortie"].includes(args[i - 1]));
 const fps = Number(option("--fps") ?? 30);
 const avecSon = !args.includes("--sans-son");
+const sansMusique = args.includes("--sans-musique");
 
 if (!fichier) {
   console.error("Usage : node design/studio/rendre.mjs design/studio/creas/<slug>/story.html [--fps 30] [--sans-son] [--apercu] [--fixe] [--sortie <dossier>]");
@@ -79,6 +80,10 @@ let code = 0;
 try {
   const crea = await ouvrirCrea(navigateur, urlDe, resolve(fichier));
   const { page, format, duree, affiche } = crea;
+  // Musique : <body data-musique="hella-bumps"> (design/studio/musique/, licences dans CREDITS.md).
+  const nomMusique = sansMusique ? "" : (await page.evaluate(() => document.body.dataset.musique || "")).trim();
+  const musique = nomMusique ? join(RACINE, "design/studio/musique", `${nomMusique}.mp3`) : "";
+  if (musique && !existsSync(musique)) throw new Error(`musique introuvable : design/studio/musique/${nomMusique}.mp3`);
 
   const rapport = await verifierCrea(crea);
   afficherRapport(rapport, fichier);
@@ -117,8 +122,12 @@ try {
     [
       "-hide_banner", "-loglevel", "error", "-y",
       "-f", "image2pipe", "-framerate", String(fps), "-c:v", "png", "-i", "-",
-      ...(avecSon ? ["-f", "lavfi", "-t", String(duree), "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"] : []),
-      "-map", "0:v", ...(avecSon ? ["-map", "1:a", "-c:a", "aac", "-b:a", "64k"] : []),
+      ...(musique
+        ? ["-stream_loop", "-1", "-i", musique]
+        : avecSon ? ["-f", "lavfi", "-t", String(duree), "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"] : []),
+      ...(musique
+        ? ["-filter_complex", `[1:a]atrim=0:${duree},asetpts=PTS-STARTPTS,volume=0.3,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, duree - 1.5)}:d=1.5,aformat=sample_rates=48000:channel_layouts=stereo[a]`, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "128k"]
+        : ["-map", "0:v", ...(avecSon ? ["-map", "1:a", "-c:a", "aac", "-b:a", "64k"] : [])]),
       "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
       "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "19", "-tune", "animation",
       "-g", String(fps * 2), "-r", String(fps),
@@ -145,10 +154,10 @@ try {
   );
   const poids = statSync(`${base}.mp4`).size;
   console.log(`\nCréa rendue en ${Math.round((Date.now() - debut) / 1000)} s — ${format.largeur} × ${format.hauteur} (${format.ratio})`);
-  console.log(`  ${base}.mp4   ${ko(poids)} · ${reel.toFixed(2)} s · ${fps} i/s${avecSon ? " · piste muette" : ""}`);
+  console.log(`  ${base}.mp4   ${ko(poids)} · ${reel.toFixed(2)} s · ${fps} i/s${musique ? ` · musique ${nomMusique} (CC0)` : avecSon ? " · piste muette" : ""}`);
   console.log(`  ${base}.png   ${ko(png.length)} · affiche à ${affiche} s`);
   console.log(`  ${base}.webp  ${ko(webp.length)}${webp.length > 150 * 1024 ? "  ⚠ au-dessus de 150 Ko" : ""}`);
-  if (poids > 4 * 1024 * 1024) console.log("  ⚠ vidéo au-dessus de 4 Mo : lourde pour un forfait de données (data chère), simplifier les aplats animés.");
+  if (poids > Math.max(4, duree * 0.25) * 1024 * 1024) console.log(`  ⚠ vidéo au-dessus de ${Math.max(4, duree * 0.25).toFixed(1)} Mo (0,25 Mo par seconde) : lourde pour un forfait de données, simplifier les aplats animés.`);
   console.log(`MP4=${base}.mp4`);
 } catch (e) {
   if (!e.fini) {
