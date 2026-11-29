@@ -102,7 +102,7 @@ const SVG_COCHE = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-wid
 
 const args = process.argv.slice(2);
 const fichier = args.find((a) => !a.startsWith("--"));
-if (!fichier) die("usage : node design/studio/scene.mjs <script.json> [--rendre]");
+if (!fichier) die("usage : node design/studio/scene.mjs <script.json> [--valider | --rendre] [--sans-musique]");
 let s;
 try { s = JSON.parse(readFileSync(fichier, "utf8")); } catch (e) { die(`JSON illisible : ${e.message}`); }
 
@@ -131,6 +131,39 @@ for (const [i, sc] of s.scenes.entries()) {
   if (lignes * 1.8 + 0.4 > d + 0.05) avert.push(`${n} : ≈ ${lignes.toFixed(1)} ligne(s) à lire en ${d} s (1,8 s par ligne visé : ${(lignes * 1.8 + 0.4).toFixed(1)} s) — allonge ou allège`);
 }
 if (nbBoutons > 1) die("un seul appel à l'action (scène cta) par créa");
+
+// ─── LE STANDARD V3 (validé par Max le 29/11/2026) ────────────────────────────
+// Par défaut, un script sous le niveau v3 est REFUSÉ. "standard": "libre" lève ces règles
+// pour une créa faite à la main par un humain — jamais dans la mission automatique (qa-lot).
+const standard = s.standard ?? "v3";
+if (!["v3", "libre"].includes(standard)) die(`standard « ${standard} » : v3 (défaut) ou libre`);
+const ECRANS = ["appel", "boutique", "lien", "pin", "historique", "fiche", "avis", "catalogue", "reponses", "etiquettes", "post", "pub", "ia"];
+const planDe = (sc) => sc.photo || sc.image ? "photo"
+  : (sc.ecran || sc.appel || sc.messages || sc.notification || sc.type === "telephone") ? "interface"
+  : (sc.glyphe || sc.type === "illustration") ? "illustration" : "typo";
+if (standard === "v3") {
+  const refus = [];
+  const S = s.scenes, dur = S.reduce((a, x) => a + Number(x.duree || 3.5), 0);
+  for (const [i, sc] of S.entries()) if (sc.ecran && !ECRANS.includes(sc.ecran)) refus.push(`scène ${i + 1} : écran « ${sc.ecran} » inconnu (${ECRANS.join(", ")})`);
+  if (!(S[0].photo || S[0].image || S[0].fond)) refus.push("ouverture : la scène 1 doit être une `photo` plein cadre (\"photo\": { \"scene\", \"lieu\", \"plein\": true }) ou un titre sur fond photo (\"fond\")");
+  if (!S.some((x) => ["interface", "illustration"].includes(planDe(x)))) refus.push("aucune mini-scène : ajoute au moins un écran de téléphone (\"ecran\": " + ECRANS.join(" | ") + ") ou une illustration qui se dessine (\"glyphe\")");
+  if (dur > 18 && !S.slice(1, -1).some((x) => planDe(x) === "photo")) refus.push(`respiration : ${dur.toFixed(1)} s sans photo au milieu ; au-delà de 18 s, ajoute une scène \`photo\` entre l'ouverture et la fin`);
+  const der = S[S.length - 1];
+  if (der.type !== "cta" || !(der.photo || der.image)) refus.push("fermeture : la dernière scène doit être un `cta` sur photo (\"photo\": { … })");
+  if (!s.musique && !args.includes("--sans-musique")) refus.push("musique absente : \"musique\": \"hella-bumps\" (musique/CREDITS.md), ou --sans-musique explicite");
+  const plans = new Set(S.map(planDe));
+  if (plans.size < 3) refus.push(`alternance : ${plans.size} type(s) de plan (${[...plans].join(", ")}) ; il en faut 3 parmi photo, interface, illustration, typo`);
+  const titres = S.filter((x) => x.titre && x.type !== "cta");
+  const avecCle = titres.filter((x) => /\[[^\]]+\]/.test(x.titre));
+  if (S[0].titre && !/\[[^\]]+\]/.test(S[0].titre)) refus.push("mot-clé : le titre d'ouverture doit porter un [mot-clé] (teinte + surligneur)");
+  if (titres.length && avecCle.length / titres.length < 0.5) refus.push(`mots-clés : ${avecCle.length} titre(s) sur ${titres.length} portent un [mot-clé] ; au moins la moitié`);
+  if (refus.length) {
+    console.error(`✖ script sous le standard v3 (${refus.length} point(s)) — corrige le JSON (voir .claude/skills/mm-agent-kader/references/video-motion.md) :`);
+    for (const r of refus) console.error(`  - ${r}`);
+    process.exit(3);
+  }
+} else console.error("⚠ standard « libre » : règles v3 levées (créa faite à la main ; refusée par qa-lot dans la mission automatique)");
+if (args.includes("--valider")) { console.log(`script conforme au standard ${standard} : ${fichier}`); process.exit(0); }
 
 // Coupes calées sur la musique : chaque durée est arrondie à un nombre entier de temps
 // (5 temps au moins, soit ≈ 2,5 s à 122 BPM). Le rendu démarre la piste sur le premier temps.
@@ -256,6 +289,58 @@ s.scenes.forEach((sc, i) => {
       ecran.push(`<div class="histo"><p class="histo-titre">Historique</p>
           <div class="histo-fenetre"><div class="histo-liste defile" style="--t:${T(0.3)}; --dy:${-Math.max(0, k0 - 2) * 132}px">${lignes.map((x, q) => `<div class="histo-ligne${x.inconnu ? " histo-ligne--inconnue surbrille" : ""}" style="${x.inconnu ? `--ts:${T(1.6)}` : ""}"><span class="histo-lib">${txt(x.libelle)}</span><span class="histo-montant mono">${txt(x.montant)}</span>${x.inconnu ? `<span class="pastille-alerte rebond" data-recouvre style="--t:${T(1.9)}; --fin:${fin}">${txt(o.alerte || "Inconnu")}</span>` : ""}</div>`).join("")}</div></div>
         </div>`);
+    }
+    // Mots qui s'écrivent un à un (frappe), pour une réponse, une légende, une question.
+    const tape = (texte, t, pas = 0.09) => insec(String(texte ?? "")).split(" ").map((m, q) => `<span class="frappe-mot" style="--t:${T(t + q * pas)}">${esc(m)}</span>`).join(" ");
+    const etoiles = (n) => `<span class="etoiles">${[1, 2, 3, 4, 5].map((q) => `<i class="${q <= n ? "pleine" : ""}">${glypheBrut("star")}</i>`).join("")}</span>`;
+    if (e === "fiche") {
+      const f = o.fiche || {};
+      ecran.push(`<div class="carte-ecran fiche-commerce"><p class="ecran-titre">${txt(f.nom || "Boutique du quartier")}</p>
+          <p class="ecran-meta">${txt(f.categorie || "Commerce · Dakar")}</p>
+          <div class="ecran-rangee"><span class="ecran-lib">Horaires</span><span class="mono">${txt(f.horaire || "9 h - 19 h")}</span></div>
+          <div class="ecran-rangee exception surbrille" style="--ts:${T(1.3)}"><span class="ecran-lib">${txt(f.jour || "25 déc.")}</span><span class="mono glisse-haut" style="${tf(1.2)}">${txt(f.exception || "Fermé")}</span></div>
+          <div class="vignettes">${[0, 1, 2].map((q) => `<span class="vignette${q === 2 ? " vignette--neuve rebond" : ""}" style="${q === 2 ? tf(2.1) : ""}"></span>`).join("")}</div></div>`);
+    }
+    if (e === "avis") {
+      const a = o.avis || {};
+      ecran.push(`<div class="carte-ecran"><div class="ecran-rangee"><span class="avatar">${txt((a.auteur || "C")[0])}</span><span class="ecran-lib">${txt(a.auteur || "Client")}</span></div>
+          ${etoiles(a.note ?? 1)}<p class="ecran-texte">${txt(a.texte || "Livraison en retard, déçue.")}</p></div>
+        <div class="carte-ecran reponse glisse-haut" style="${tf(0.9)}"><p class="ecran-meta">Ta réponse</p><p class="ecran-texte">${tape(a.reponse || "Merci pour votre retour.", 1.1, Number(a.pas || 0.11))}</p></div>`);
+    }
+    if (e === "catalogue") {
+      const c = o.catalogue || {};
+      ecran.push(`<p class="ecran-titre ecran-titre--haut">${txt(c.titre || "Catalogue")}</p><div class="catalogue">${(c.produits || []).slice(0, 4).map((x, q) => `<div class="produit rebond${q === (c.choisi ?? 1) ? " produit--choisi" : ""}" style="${tf(0.4 + q * 0.18)}; --tp:${T(1.8)}"><span class="produit-img" style="--h:${q * 70}deg"></span><p class="produit-nom">${txt(x.nom)}</p><p class="produit-prix mono">${txt(x.prix)}</p></div>`).join("")}</div>`);
+    }
+    if (e === "reponses") {
+      const r = o.reponses || {};
+      ecran.push(`<div class="fil fil--haut"><p class="bulle bulle--autre monte" style="${tf(0.3)}">${txt(r.question || "C'est ouvert à quelle heure ?")}</p>
+          <p class="bulle bulle--moi glisse-haut" style="${tf(2.0)}">${txt(r.reponse || "Ouvert de 9 h à 19 h, du lundi au samedi.")}</p></div>
+        <div class="raccourcis glisse-haut" style="--t:${T(0.9)}; --fin:${T(1.95)}">${(r.liste || ["/horaires", "/paiement", "/livraison"]).map((x, q) => `<p class="raccourci mono${q === 0 ? " raccourci--choisi surbrille" : ""}" style="${q === 0 ? `--ts:${T(1.5)}` : ""}">${txt(x)}</p>`).join("")}</div>
+        <div class="saisie"><span class="mono frappe-mot" style="--t:${T(0.7)}">/</span><span class="mono frappe-mot" style="--t:${T(1.1)}">${txt(String(r.raccourci || "/horaires").replace(/^\//, ""))}</span></div>`);
+    }
+    if (e === "etiquettes") {
+      const L = o.lignes || [];
+      ecran.push(`<p class="ecran-titre ecran-titre--haut">Discussions</p><div class="discussions">${L.map((x, q) => `<div class="discussion"><span class="avatar">${txt(x.nom[0])}</span><div class="discussion-txt"><p class="ecran-lib">${txt(x.nom)}</p><p class="ecran-meta">${txt(x.apercu || "")}</p></div><span class="etiquette-chip chip-${q % 3} rebond" style="${tf(0.9 + q * 0.4)}">${txt(x.etiquette)}</span></div>`).join("")}</div>`);
+    }
+    if (e === "post") {
+      const po = o.post || {};
+      ecran.push(`<div class="post"><div class="ecran-rangee"><span class="avatar">${txt((po.nom || "M")[0])}</span><span class="ecran-lib">${txt(po.nom || "ta_boutique")}</span></div>
+          <div class="post-img"></div>
+          <p class="ecran-texte">${tape(po.legende || "Nouvelle collection", 0.6, 0.1)}</p>
+          <div class="ecran-rangee compteurs"><span class="enreg rebond" style="${tf(2.0)}">${glypheBrut("bookmark")}</span><span class="mono" aria-label="${esc(po.enregistrements || 0)}">${roule(po.enregistrements || "128", t0 + 2.1)}</span><span class="ecran-meta">enregistrements</span></div></div>`);
+    }
+    if (e === "pub") {
+      const pb = o.pub || {};
+      const B = pb.barres || [20, 35, 50, 72, 100];
+      ecran.push(`<div class="carte-ecran"><p class="ecran-meta">Budget</p><p class="ecran-titre mono">${txt(pb.budget || "5 000 F / jour")}</p>
+          <p class="ecran-meta" style="margin-top:18px">Personnes touchées</p><p class="ecran-titre mono" aria-label="${esc(pb.portee || "")}">${roule(pb.portee || "12400", t0 + 0.8)}</p>
+          <div class="mini-barres">${B.map((v, q) => `<span style="--h:${v}%; --t:${T(0.6 + q * 0.15)}"></span>`).join("")}</div></div>`);
+    }
+    if (e === "ia") {
+      const ia = o.ia || {};
+      ecran.push(`<div class="fil fil--haut"><p class="bulle bulle--moi monte" style="${tf(0.3)}"><span class="barre" style="--tb:${T(1.0)}">${txt(ia.floue || "Explique-moi le marketing.")}</span></p>
+          <p class="bulle bulle--moi glisse-haut" style="${tf(1.3)}">${txt(ia.precise || "Je vends des tissus à Dakar. Le ciblage en 3 points ?")}</p>
+          <p class="bulle bulle--autre bulle--ia">${tape(ia.reponse || "1. Qui achète. 2. Où il est. 3. Quand il achète.", 1.9, 0.08)}</p></div>`);
     }
     if (e === "fil") {
       if (o.notification) ecran.push(`<div class="notif tombe" style="${tf(0.6)}"><p class="notif-titre">${txt(o.notification.titre)}</p><p class="notif-texte">${txt(o.notification.texte)}</p></div>`);
@@ -435,7 +520,7 @@ const html = `<!doctype html>
 -->
 <link rel="stylesheet" href="../../socle/marque.css">
 </head>
-<body class="format-${format} t-${territoire} grille" data-duree="${total}" data-affiche="${affiche.toFixed(2)}" data-cible="${story ? "reel" : "marges"}"${s.registre === "vous" ? ' data-registre="vous"' : ""}${s.musique ? ` data-musique="${esc(s.musique)}"` : ""}>
+<body class="format-${format} t-${territoire} grille" data-standard="${standard}" data-duree="${total}" data-affiche="${affiche.toFixed(2)}" data-cible="${story ? "reel" : "marges"}"${s.registre === "vous" ? ' data-registre="vous"' : ""}${s.musique ? ` data-musique="${esc(s.musique)}"` : ""}>
   <div class="fond"></div>
   <div class="fond-anime" style="--d:${total}s"></div>
 ${s.bokeh ? `  <div class="calque-bokeh">${bokeh("999s")}</div>\n` : ""}${fonds.filter((f) => !f.startsWith('<div class="volet"')).map((f) => "  " + f).join("\n")}

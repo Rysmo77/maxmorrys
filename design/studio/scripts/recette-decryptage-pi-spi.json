@@ -1,0 +1,86 @@
+{
+  "slug": "decryptage-pi-spi",
+  "format": "story",
+  "territoire": "informe",
+  "etiquette": "Décryptage · BCEAO",
+  "musique": "hella-bumps",
+  "sources": [
+    "Article publié « PI-SPI : Wave et Orange Money, ce qui change » (10/11/2026) et ses sources (BCEAO, opérateurs)"
+  ],
+  "scenes": [
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a man paying with his smartphone at a busy street food stall, phone screen showing abstract shapes",
+        "lieu": "a busy street in Dakar",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "PI-SPI : ce qui [change]",
+      "duree": 3.4
+    },
+    {
+      "type": "chiffre",
+      "etiquette": "Envoi gratuit jusqu'à",
+      "chiffre": "8 000 F",
+      "corps": "par jour, puis 0 à 0,8 %.",
+      "source": "BCEAO, décision d'octobre 2026",
+      "duree": 3.4
+    },
+    {
+      "type": "telephone",
+      "titre": "D'un opérateur à [l'autre]",
+      "ecran": "historique",
+      "alerte": "Reçu",
+      "lignes": [
+        {
+          "libelle": "Envoi vers un autre opérateur",
+          "montant": "−5 000 F"
+        },
+        {
+          "libelle": "Reçu d'un autre opérateur",
+          "montant": "+3 000 F",
+          "inconnu": true
+        },
+        {
+          "libelle": "Recharge",
+          "montant": "−1 000 F"
+        }
+      ],
+      "duree": 3.9
+    },
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a woman smiling while checking her phone in a fabric market alley",
+        "lieu": "a fabric market",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Moins de [détours]",
+      "duree": 2.5
+    },
+    {
+      "type": "etapes",
+      "titre": "Ce que tu [fais]",
+      "etapes": [
+        "Tu acceptes l'autre opérateur",
+        "Tu vérifies l'alias reçu"
+      ],
+      "duree": 3.9
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "a commercial street in Dakar at golden hour, shops and passers-by, no signs",
+        "lieu": "the Plateau district",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Partage-le",
+      "corps": "À un commerçant qui encaisse en mobile money.",
+      "bouton": "Enregistre ce Reel",
+      "duree": 3.4
+    }
+  ]
+}

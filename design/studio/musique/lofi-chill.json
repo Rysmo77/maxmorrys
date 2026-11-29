@@ -1,0 +1,10 @@
+{
+  "titre": "Chill Lofi Inspired",
+  "auteur": "omfgdude",
+  "licence": "CC0",
+  "source": "https://opengameart.org/content/chill-lofi-inspired",
+  "bpm": 105.3,
+  "phase": 0.22,
+  "boucleTemps": 76,
+  "mesure": "tempo mesuré par design/studio/tempo.py (autocorrélation de l'enveloppe d'attaque)"
+}

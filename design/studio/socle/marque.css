@@ -540,3 +540,59 @@ body {
 /* Pastille d'alerte posée DANS la ligne inconnue (coin haut droit), plus sur le titre. */
 .histo-ligne--inconnue { position: relative; }
 .histo-ligne--inconnue .pastille-alerte { top: 14px; right: 14px; }
+
+/* ═══ STANDARD V3 (validé par Max le 29/11/2026) — retouches et nouveaux écrans ═══════════ */
+/* Retouche 1 : texte des bulles et de la pièce jointe plus grand dans les écrans (lisible au pouce). */
+.grille .support--ecran .bulle { font-size: 40px; }
+.grille .support--ecran .piece { font-size: 38px; }
+/* Retouche 2 : le téléphone remonte d'un cran et le fondu ne commence qu'après l'écran utile. */
+.grille .support--ecran { margin-top: -24px; -webkit-mask-image: linear-gradient(to bottom, #000 91%, transparent 100%); mask-image: linear-gradient(to bottom, #000 91%, transparent 100%); }
+
+/* Éléments communs des écrans génériques (aucun logo, données fictives). */
+.carte-ecran { margin: 0 22px; padding: 26px 28px; border-radius: 34px; background: #fff; box-shadow: 0 4px 14px rgba(14,17,22,.06); }
+.carte-ecran + .carte-ecran { margin-top: 18px; }
+.ecran > .carte-ecran:first-child, .fiche-commerce { margin-top: 110px; }
+.ecran-titre { font-weight: 700; font-size: 40px; color: var(--ink); }
+.ecran-titre--haut { padding: 110px 30px 18px; }
+.ecran-meta { font-size: 36px; color: var(--ink-2); }
+.ecran-texte { font-size: 38px; line-height: 1.3; color: var(--ink); margin-top: 12px; }
+.ecran-lib { font-weight: 600; font-size: 36px; color: var(--ink); }
+.ecran-rangee { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; font-size: 36px; color: var(--ink); }
+.ecran-rangee .ecran-lib:only-child { margin-right: auto; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; flex: none; display: grid; place-items: center; font-weight: 700; font-size: 36px; color: #fff; background: linear-gradient(135deg, var(--teinte), var(--teinte-2)); }
+.ecran-rangee:has(.avatar) { justify-content: flex-start; }
+.frappe-mot { opacity: 0; animation: mm-apparait 80ms linear var(--t, 0s) both; }
+.exception { border-radius: 18px; padding: 10px 14px; margin-left: -14px; margin-right: -14px; }
+.vignettes { display: flex; gap: 14px; margin-top: 22px; }
+.vignette { width: 110px; height: 110px; border-radius: 20px; background: linear-gradient(135deg, var(--pastel-1), var(--pastel-2)); }
+.vignette--neuve { background: linear-gradient(135deg, var(--teinte), var(--teinte-2)); box-shadow: 0 0 0 5px #fff, 0 0 0 9px var(--teinte); }
+.etoiles { display: flex; gap: 8px; margin-top: 16px; }
+.etoiles i { width: 46px; height: 46px; color: var(--ink-3); }
+.etoiles i.pleine { color: var(--mm-orange); }
+.etoiles i.pleine svg { fill: currentColor; }
+.etoiles svg { width: 100%; height: 100%; }
+.reponse { border: 3px solid color-mix(in srgb, var(--teinte) 40%, #fff); }
+.catalogue { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 22px; }
+.produit { background: #fff; border-radius: 26px; padding: 14px; box-shadow: 0 3px 10px rgba(14,17,22,.06); }
+.produit-img { display: block; height: 150px; border-radius: 18px; background: linear-gradient(135deg, var(--pastel-1), color-mix(in srgb, var(--teinte) 30%, #fff)); filter: hue-rotate(var(--h, 0deg)); }
+.produit-nom { font-weight: 600; font-size: 36px; color: var(--ink); margin-top: 10px; }
+.produit-prix { font-size: 36px; color: var(--teinte-texte); }
+.produit--choisi { animation: mm-rebond 620ms var(--rebond) var(--t, 0s) both, mm-choisi 500ms var(--rebond) var(--tp, 999s) forwards; }
+@keyframes mm-choisi { to { box-shadow: 0 0 0 6px var(--teinte), 0 16px 34px rgba(14,17,22,.18); transform: scale(1.04); } }
+.raccourcis { position: absolute; left: 22px; right: 22px; bottom: 140px; padding: 14px; border-radius: 28px; background: #fff; box-shadow: 0 -8px 30px rgba(14,17,22,.12); }
+.raccourci { font-size: 36px; color: var(--ink); padding: 14px 18px; border-radius: 18px; }
+.saisie { position: absolute; left: 22px; right: 22px; bottom: 40px; height: 90px; border-radius: 999px; background: #fff; display: flex; align-items: center; gap: 2px; padding: 0 30px; font-size: 38px; color: var(--ink); box-shadow: 0 2px 8px rgba(14,17,22,.08); }
+.discussions { padding: 0 18px; }
+.discussion { display: flex; align-items: center; gap: 16px; padding: 18px 12px; border-bottom: 2px solid rgba(14,17,22,.06); }
+.discussion-txt { flex: 1; min-width: 0; }
+.discussion-txt .ecran-meta { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.etiquette-chip { flex: none; font-family: var(--f-mono); font-weight: 700; font-size: 30px; padding: 8px 16px; border-radius: 999px; color: #fff; }
+.chip-0 { background: var(--mm-bleu); } .chip-1 { background: var(--mm-teal-t); } .chip-2 { background: var(--mm-violet-t); }
+.post { padding: 110px 22px 0; }
+.post-img { height: 330px; border-radius: 26px; margin-top: 16px; background: linear-gradient(135deg, var(--pastel-1), var(--pastel-2) 50%, color-mix(in srgb, var(--teinte) 35%, #fff)); }
+.compteurs { justify-content: flex-start; }
+.enreg { width: 54px; height: 54px; color: var(--teinte-texte); }
+.enreg svg { width: 100%; height: 100%; fill: currentColor; }
+.mini-barres { display: flex; align-items: flex-end; gap: 14px; height: 200px; margin-top: 20px; }
+.mini-barres span { flex: 1; height: var(--h, 50%); border-radius: 14px 14px 6px 6px; background: linear-gradient(180deg, var(--teinte), var(--teinte-2)); transform-origin: bottom; animation: mm-monte-barre 800ms var(--expo-out) var(--t, 0s) both; }
+.bulle--ia { background: color-mix(in srgb, var(--pastel-1) 70%, #fff); }

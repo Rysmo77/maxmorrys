@@ -34,6 +34,24 @@ design/studio/
 | `story` | 1080 × 1920 (9:16) | Reels Instagram et Facebook, stories | `reel` (défaut), `vertical`, `statut` |
 | `feed` | 1080 × 1350 (4:5) | fil Facebook et Instagram | `marges` (54 px) |
 
+## ⭐ Le standard v3 (validé par Max le 29/11/2026)
+
+Tout Reel atteint le niveau de la v3 de « Ton argent ». `scene.mjs` refuse un script en
+dessous (ouverture photo plein cadre, aucun fond plat, une mini-scène d'interface ou une
+illustration, respiration photo au-delà de 18 s, fermeture `cta` sur photo, musique, 3 types
+de plans, mots-clés surlignés) :
+
+```sh
+node design/studio/scene.mjs design/studio/scripts/<slug>.json --valider   # vérifie le script, ne génère rien
+```
+
+Le rendu sort **deux vidéos** : `story.mp4` (musique CC0, publication automatique) et
+`story-sans-musique.mp4` (pour un son tendance posé par Max dans l'appli). Dépôt des deux :
+`node design/studio/deposer.mjs story.mp4 story-sans-musique.mp4` → `URL=…`, `URL_SANS_MUSIQUE=…`.
+Écrans de téléphone, recettes par axe, exemples : `video-motion.md` (skill Kader) et
+`scripts/recette-*.json`. Vue d'ensemble : `docs/growth-kb/13-studio-video.md`.
+Tempo d'une nouvelle piste : `python3 design/studio/tempo.py musique/<piste>.mp3 --titre … --auteur … --licence CC0`.
+
 ## Faire un Reel, en trois gestes
 
 1. **Écrire le script** `design/studio/scripts/<slug>.json` (mode d'emploi détaillé et
@@ -101,7 +119,7 @@ BT.709, faststart, 30 i/s, piste AAC muette), `story.png` (affiche), `story.webp
 node design/studio/verifier.mjs design/studio/controle/story.html
 ```
 
-Il **doit** échouer (14 défauts bloquants au 29/11/2026). S'il passe, le vérificateur
+Il **doit** échouer (15 défauts bloquants au 29/11/2026, dont « créa hors standard »). S'il passe, le vérificateur
 est cassé : ne rien rendre avant de l'avoir réparé.
 
 ## Les règles tenues par la machine

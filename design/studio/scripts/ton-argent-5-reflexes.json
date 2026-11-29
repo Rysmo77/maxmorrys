@@ -30,7 +30,7 @@
       "ecran": "boutique",
       "boutique": {
         "message": "Installe cette appli",
-        "fichier": "appli-cadeau.apk",
+        "fichier": "cadeau.apk",
         "nom": "Mon appli",
         "boutique": "Boutique officielle"
       },

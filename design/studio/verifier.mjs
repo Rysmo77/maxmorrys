@@ -262,6 +262,10 @@ export async function verifierCrea({ page, format, duree }) {
   const erreurs = [];
   const avertissements = [];
   const zoneNom = (await page.evaluate(() => document.body.dataset.cible)) || format.zone;
+  // Standard v3 (29/11/2026) : une créa vient de scene.mjs (data-standard="v3"), ou porte
+  // data-standard="libre" si elle est faite à la main — jamais anonyme.
+  const standard = await page.evaluate(() => document.body.dataset.standard || "");
+  if (!["v3", "libre"].includes(standard)) erreurs.push('créa hors standard : générer avec design/studio/scene.mjs (data-standard="v3"), ou déclarer data-standard="libre" sur <body> pour une créa faite à la main');
   const zone = ZONES[zoneNom];
   if (!zone) erreurs.push(`data-cible inconnu « ${zoneNom} » (attendu : ${Object.keys(ZONES).join(", ")}).`);
 

@@ -125,19 +125,56 @@ texte, aucun logo, écrans abstraits), 9:16, mises en cache par prompt dans `des
 of hands holding a smartphone at a market stall », « a woman counting change at a shop counter ».
 Jamais une personne présentée comme un client, un élève ou Max.
 
-## Par série : durée et recette
-| Série | Durée | Recette de scènes |
-|---|---|---|
-| **Astuce** | 15 s | `titre` (ou `photo`) → `etapes` ou `erreur` → `cta` |
-| **Décryptage** | 20 s | `photo` → `compteur` ou `chiffre` (source) → `etapes` « ce que ça change » → `cta` |
-| **Ton argent** | 25-28 s | `photo` plein cadre → `reflexe` × 3 (écrans `boutique`, `lien`, `appel`) → `photo` respiration → `reflexe` × 2 (`pin`, `historique`) → `chiffre` « 17 » `pulse` → `cta` sur photo — démo : `design/studio/scripts/ton-argent-5-reflexes.json` |
-| **Mythe ou réalité** | 12 s | `titre` → `mythe_realite` → `cta` |
-| **Erreur** | 15 s | `titre` → `erreur` (affiche) → `cta` |
-| **Scène de quartier** | 25 s | `photo` → `telephone` (conversation client) → `erreur` ou `etapes` → `photo` + `cta` |
-| **Le mot du digital** | 10 s | `mots` (le mot) → `illustration` (définition en `corps`) → `cta` |
+## ⭐ Le standard v3 (validé par Max le 29/11/2026 : « juste parfait, je valide »)
+`scene.mjs` REFUSE un script qui n'atteint pas ce niveau (code de sortie 3, une ligne par point
+manquant). Vérifier sans rien générer : `node design/studio/scene.mjs <script.json> --valider`.
+1. Ouverture : `photo` plein cadre (`"plein": true`), ou titre sur fond photo (`"fond"`).
+2. Aucun fond plat : dégradé de marque animé partout, photo floutée (`"fond"`) sur les écrans.
+3. Au moins une mini-scène d'interface (`"ecran"`) ou une illustration qui se dessine (`"glyphe"`).
+4. Au-delà de 18 s : une respiration `photo` entre l'ouverture et la fin.
+5. Fermeture : `cta` sur photo.
+6. Musique (`"musique"`), sauf `--sans-musique` explicite. Le rendu sort DEUX fichiers : avec
+   musique (publication automatique) et sans musique (pour un son tendance posé par Max).
+7. Au moins 3 types de plans parmi photo, interface, illustration, typo.
+8. Mots-clés : le titre d'ouverture et au moins la moitié des titres portent un `[mot-clé]`.
+`"standard": "libre"` lève ces règles pour une créa faite À LA MAIN par un humain ; `qa-lot`
+la refuse dans la mission automatique.
 
-Chaque scène : `duree` en secondes (défaut 3,5). `"affiche": true` sur la scène qui porte tout le
-message (l'image fixe du Reel). Un mot entre `[crochets]` dans un titre prend la teinte.
+### Écrans de téléphone (génériques : aucun logo — ni Google, ni WhatsApp, ni Meta, ni opérateur — données fictives)
+| `ecran` | Champs | Ce qui se joue | Axes |
+|---|---|---|---|
+| `boutique` | `boutique { message, fichier, nom, boutique }` | bulle « installe cette appli » barrée, fiche officielle, « Installer » pressé | Ton argent |
+| `lien` | `lien { avant[], message, url (.example), tampon }` | lien piégé, tampon, message qui sort | Ton argent, Erreur |
+| `appel` | `appel { nom, numero, tampon }` | vibration, ondes, refus, nom rayé | Ton argent |
+| `pin` | `code` | touches, points, cadenas | Ton argent |
+| `historique` | `lignes [{ libelle, montant, inconnu? }]`, `alerte` | défilement, ligne surlignée | Ton argent, Décryptage |
+| `fiche` | `fiche { nom, categorie, horaire, jour, exception }` | horaire exceptionnel qui se règle, photo ajoutée | Astuce commerçants, SEO local |
+| `avis` | `avis { auteur, note, texte, reponse, pas? }` | avis 1 étoile, réponse qui s'écrit | Astuce, Erreur, Preuve |
+| `catalogue` | `catalogue { titre, produits [{ nom, prix }], choisi }` | grille de produits, un produit choisi | Erreur (prix), Scène de quartier |
+| `reponses` | `reponses { question, raccourci, reponse, liste[] }` | « / », liste de raccourcis, la réponse part | Astuce |
+| `etiquettes` | `lignes [{ nom, apercu, etiquette }]` | Commande / Payé / Livré qui se posent | Scène de quartier |
+| `post` | `post { nom, legende, enregistrements }` | légende qui s'écrit, compteur d'enregistrements | Atelier légende, Coulisses |
+| `pub` | `pub { budget, portee, barres[] }` | budget, portée qui monte | Mythe (booster), Décryptage pub |
+| `ia` | `ia { floue, precise, reponse }` | question floue barrée, question précise, réponse | Offre Rysmo, Coulisses |
+
+## Par série : la recette v3 de chaque axe
+Musique : ambiances dans `design/studio/musique/CREDITS.md`. Photo FLUX type : personnes FICTIVES,
+lieux de Dakar, aucun texte ni logo, `"plein": true` pour les photos plein cadre. CTA : toujours
+d'engagement (enregistrer, partager, commenter), jamais « achète ». Exemple prêt pour chaque
+recette dans `design/studio/scripts/recette-*.json` (et `ton-argent-5-reflexes.json`,
+`avis-1-etoile-4-phrases.json`).
+
+| Série (pilier / Serie) | Durée | Territoire | Ordre des scènes | Écran | Photo FLUX type | Musique | CTA |
+|---|---|---|---|---|---|---|---|
+| **Astuce** (Éducation / ATELIER) | 15-18 s | forme ; digitalise si commerçants | `photo` → `telephone` (écran) → `etapes` → `cta` photo | `reponses`, `fiche`, `avis`, `post` | commerçant à son comptoir, téléphone en main | `funky-house` | « Enregistre-le, essaie ce soir » |
+| **Décryptage** (Autorité / RADAR) | 20-25 s | informe | `photo` → `chiffre` (source) → `telephone` → `photo` respiration → `etapes` « ce que tu fais » → `cta` photo | `historique`, `pub` | scène de rue, paiement mobile | `hella-bumps` | « Partage-le à un commerçant » |
+| **Ton argent** (Éducation / RADAR) | 25-28 s | informe | `photo` → `reflexe` × 3 → `photo` respiration → `reflexe` × 2 → `chiffre` `pulse` → `cta` photo | `boutique`, `lien`, `appel`, `pin`, `historique` | mains et téléphone au marché, entrée d'agence | `hella-bumps` | « Enregistre-le, partage-le à quelqu'un qui utilise Wave » |
+| **Mythe ou réalité** (Éducation / ATELIER) | 12-14 s | forme | `photo` → `mythe_realite` → `telephone` → `cta` photo | `pub`, `fiche` | entrepreneur pensif devant son ordinateur | `a-chill-fever` | « Tu y croyais ? Dis-le en commentaire » |
+| **Erreur** (Éducation / ATELIER) | 13-18 s | forme | `photo` → `erreur` → `telephone` (la bonne version) → `cta` photo | `catalogue`, `avis`, `lien` | atelier, boutique, mains au travail | `funky-house` | « Envoie-le à un ami qui fait l'erreur » |
+| **Scène de quartier** (Inspiration / PREUVE) | 20-25 s | digitalise | `photo` (scène) → `telephone` → `photo` respiration → `etapes` → `illustration` → `cta` photo | `etiquettes`, `catalogue` | boutique de quartier animée, livreur | `feel-good-island` | « Partage-le à un commerçant débordé » |
+| **Le mot du digital** (Éducation / ATELIER) | 10-13 s | forme | `photo` → `illustration` (définition) → `telephone` → `cta` photo | `fiche`, `ia` | rue de quartier, lumière du soir | `a-chill-fever` | « Le mot de la semaine prochaine ? » |
+| **Coulisses** (Communauté / COULISSES) | 15-18 s | forme | `photo` (bureau, mains, sans visage) → `etapes` → `telephone` → `photo` → `cta` photo | `ia`, `post` | bureau vu de haut, mains, carnet — **jamais le visage de Max sans photo fournie** | `lofi-chill` | « Pose ta question en commentaire » |
+| **Offre** (Produit / OFFRE, 1 par semaine au plus) | 15-18 s | Club / Rysmo → transforme ; commerces → digitalise | `photo` → `telephone` (apprend d'abord quelque chose) → `etapes` → `chiffre` (prix lu dans le code, source) → `cta` photo | `ia` (Rysmo), `catalogue`/`fiche` (commerces) | étudiant ou commerçant au travail | `a-chill-fever` (Club, Rysmo), `funky-house` (commerces) | « Essaie, lien dans ma bio » — jamais d'urgence ni de remise |
 
 ## Rythme et texte
 - **7 à 25 s au total** selon la série (tableau ci-dessus). Compte 1 s de lecture pour 3 mots, plus 1 s.

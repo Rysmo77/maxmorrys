@@ -63,6 +63,17 @@ rows.forEach((r, i) => {
     if (!/design\/studio\/scripts\/[a-z0-9-]+\.json/.test(b)) ko(r, i, 'Reel animé : Brief doit citer son script (design/studio/scripts/<slug>.json)');
     if (/\b(tourn(e|er|age)|film(e|er)|face\s*cam(é|e)ra|caméra|vlog)\b/i.test(b + ' ' + String(r.Visual_Strategy || ''))) ko(r, i, 'Reel FILMÉ : refusé, Max ne tourne pas — seul un Reel animé par le studio est accepté');
     if (!String(r.Texte || '').trim()) ko(r, i, 'Reel animé : légende (Texte) vide');
+    // Standard v3 (29/11/2026) : deux versions déposées, script au standard, son tendance balisé.
+    if (!/^https:\/\/media\.maxmorrys\.me\/social-videos\/[^/]+\.mp4$/.test(String(r.Video_Sans_Musique || ''))) ko(r, i, 'Reel : Video_Sans_Musique doit contenir l\'URL de la version sans musique (rendre.mjs la produit, deposer.mjs l\'envoie : URL_SANS_MUSIQUE=…)');
+    const script = (b.match(/design\/studio\/scripts\/[a-z0-9-]+\.json/) || [])[0];
+    if (script) {
+      try {
+        const js = JSON.parse(readFileSync(script, 'utf8'));
+        if ((js.standard ?? 'v3') !== 'v3') ko(r, i, `Reel : le script ${script} est en standard « ${js.standard} » — la mission automatique n'accepte que le standard v3`);
+      } catch (e) { ko(r, i, `Reel : script ${script} illisible depuis le dépôt (${String(e.message).slice(0, 60)})`); }
+    }
+    const son = String(r.Son_Tendance || '').trim();
+    if (son && !/v[ée]rifier dans l.appli/i.test(son)) ko(r, i, 'Son_Tendance : ajoute « à vérifier dans l\'appli : disponibilité pour un compte pro » (et la source datée)');
     videos.push(r);
     return;
   }

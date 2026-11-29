@@ -17,12 +17,14 @@ monter ou poser sa voix.
    le JSON et relancer. Sortie : `_bmad-output/growth/videos/<date>-<slug>/story.mp4` (+ affiche).
 3. **Le regard** : extraire 3 images clés (`ffmpeg -ss <s> -i story.mp4 -frames:v 1 f.png`) et les
    lire. Le texte tient-il dans la zone ? Chaque scène se lit-elle en entier ? Sinon, raccourcir.
-4. **Le dépôt du fichier** : `node design/studio/deposer.mjs <story.mp4>` → `URL=https://media.maxmorrys.me/social-videos/….mp4`.
+0. **Le standard v3** (validé par Max le 29/11/2026) : `node design/studio/scene.mjs <script.json> --valider` refuse un script en dessous ; recette de l'axe dans `video-motion.md` § « Par série ».
+4. **Le dépôt des fichiers** : le rendu sort `story.mp4` (musique CC0) et `story-sans-musique.mp4` ; `node design/studio/deposer.mjs <story.mp4> <story-sans-musique.mp4>` → `URL=…` et `URL_SANS_MUSIQUE=…`.
 5. **Le post** (NocoDB `Contenus`, via `nocodb.mjs create contenus`) :
    - `Format_Post = reel`, `Reseau = ig` (le même Reel peut avoir une ligne `fb`), un créneau du soir ;
    - **`Status = prêt_à_valider`** (la vidéo est le visuel complet ; WF-SOCIAL-04 ne rend jamais une
      carte par-dessus un MP4) ;
-   - `Visuels_URLs = ["<URL du MP4>"]` ;
+   - `Visuels_URLs = ["<URL du MP4 avec musique>"]`, `Video_Sans_Musique = <URL sans musique>` ;
+   - `Son_Tendance` (facultatif) : un son tendance adapté au sujet, trouvé par recherche web datée, avec « à vérifier dans l'appli : disponibilité pour un compte pro » — Max peut alors publier lui-même (bouton 🎵 de sa carte) ;
    - `Brief` = le chemin du script (`design/studio/scripts/<slug>.json`) et ses sources ;
    - `Texte` = la légende (`10-community-management.md` : accroche, 1 à 3 emojis, un seul appel à
      l'action), `Hashtags` selon le réseau ; `Slides_JSON` et `Gabarit` vides.

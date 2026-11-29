@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* DÉPOSER UN REEL — envoie un MP4 du studio sur media.maxmorrys.me et affiche son URL publique.
 
-       node design/studio/deposer.mjs _bmad-output/growth/videos/<date>-<slug>/story.mp4
+       node design/studio/deposer.mjs <dossier>/story.mp4 [<dossier>/story-sans-musique.mp4]
 
    Route : POST https://media-api.maxmorrys.me/internal/upload (Worker media, MP4 ≤ 40 Mo,
    rangé sous social-videos/, clé imposée par le Worker : rien n'est écrasé).
@@ -10,21 +10,28 @@
        (/etc/mm-agents/env, posé par ops/agents-autonomes/install.sh) ;
      · sur le Mac : le fichier part par SSH et c'est le VPS qui lit sa clé dans
        /etc/render-card/env.
-   Sortie : la dernière ligne est `URL=<https://media.maxmorrys.me/social-videos/…mp4>`.
-   L'URL va dans Visuels_URLs du post (Format_Post = reel). Ce dépôt ne publie rien. */
+   Sortie : `URL=<…mp4>` (version avec musique → Visuels_URLs du post, Format_Post = reel) et,
+   si on lui passe aussi la version sans musique, `URL_SANS_MUSIQUE=<…mp4>` (→ champ
+   Video_Sans_Musique, pour la publication manuelle avec un son tendance). Ce dépôt ne publie rien. */
 
 import { readFileSync, statSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
-const fichier = process.argv[2];
+const fichiers = process.argv.slice(2);
 const die = (m) => { console.error(`✖ ${m}`); process.exit(1); };
-if (!fichier || !existsSync(fichier)) die("usage : node design/studio/deposer.mjs <fichier.mp4>");
-if (!/\.mp4$/i.test(fichier)) die("seul un MP4 se dépose ici");
-const taille = statSync(fichier).size;
-if (taille > 40 * 1024 * 1024) die(`fichier de ${Math.round(taille / 1048576)} Mo : 40 Mo au plus`);
+if (!fichiers.length) die("usage : node design/studio/deposer.mjs <fichier.mp4> [<fichier-sans-musique.mp4>]");
 const API = (process.env.MEDIA_API_URL || "https://media-api.maxmorrys.me").replace(/\/$/, "") + "/internal/upload";
+for (const fichier of fichiers) {
+  if (!existsSync(fichier)) die(`introuvable : ${fichier}`);
+  if (!/\.mp4$/i.test(fichier)) die("seul un MP4 se dépose ici");
+  const taille = statSync(fichier).size;
+  if (taille > 40 * 1024 * 1024) die(`fichier de ${Math.round(taille / 1048576)} Mo : 40 Mo au plus`);
+  const url = await deposer(fichier, taille);
+  console.log(`${/sans-musique/.test(fichier) ? "URL_SANS_MUSIQUE" : "URL"}=${url}`);
+}
 
+async function deposer(fichier, taille) {
 let reponse;
 if (process.env.MEDIA_INTERNAL_KEY) {
   const r = await fetch(API, {
@@ -52,4 +59,5 @@ if (process.env.MEDIA_INTERNAL_KEY) {
 let j;
 try { j = JSON.parse(reponse); } catch { die(`réponse illisible : ${String(reponse).slice(0, 200)}`); }
 if (!j.url) die(`dépôt refusé : ${j.error || "sans URL"}`);
-console.log(`URL=${j.url}`);
+return j.url;
+}

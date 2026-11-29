@@ -6,7 +6,7 @@
 1. **Jamais la même famille deux fois de suite sur un même réseau** (posts, dans l'ordre des dates).
 2. **Au plus 25 % de la semaine** pour une famille (2 posts sur 8 à 10).
 3. **Au moins 6 familles distinctes** pour 9-10 posts (5 pour 6-8).
-4. ⛔ **Pas de Reel FILMÉ** (Max ne tourne pas, 04/11/2026). ✅ **Reel animé par le studio vidéo autorisé** (29/11/2026) : 1 par semaine au plus pour commencer, conçu par Kader (`mm-agent-kader/references/script-video.md`, `video-motion.md`), rendu par `design/studio`, déposé en `prêt_à_valider` avec son MP4.
+4. ⛔ **Pas de Reel FILMÉ** (Max ne tourne pas, 04/11/2026). ✅ **Reel animé par le studio vidéo autorisé** (29/11/2026) : 1 par semaine au plus pour commencer, conçu par Kader (`mm-agent-kader/references/script-video.md`, `video-motion.md`), rendu par `design/studio` au **standard v3 validé par Max** et selon la recette de l'axe (`docs/growth-kb/13-studio-video.md`), déposé en `prêt_à_valider` avec ses deux versions (avec et sans musique) et, si pertinent, un son tendance.
 5. **Stories** : au moins 2 familles pour les 3 stories ; aucun rappel d'offre.
 6. Chaque nouvelle famille exige ses données dans `Slides_JSON` (sinon render-card retombe sur l'affiche, et `qa-lot` le refuse) : `docs/growth-kb/11-visuels-nayo.md` § 3 ter.
 

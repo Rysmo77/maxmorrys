@@ -84,6 +84,8 @@ try {
   const nomMusique = sansMusique ? "" : (await page.evaluate(() => document.body.dataset.musique || "")).trim();
   const musique = nomMusique ? join(RACINE, "design/studio/musique", `${nomMusique}.mp3`) : "";
   if (musique && !existsSync(musique)) throw new Error(`musique introuvable : design/studio/musique/${nomMusique}.mp3`);
+  const standard = await page.evaluate(() => document.body.dataset.standard || "");
+  if (standard === "v3" && !musique && !sansMusique) throw new Error("standard v3 : musique absente (data-musique) — la poser dans le script, ou --sans-musique explicite");
   // Tempo (musique/<nom>.json) : la piste démarre sur le premier temps et boucle sur un nombre
   // entier de temps, pour que les coupes de scène (calées par scene.mjs) tombent sur la musique.
   const fTempo = musique ? musique.replace(/\.mp3$/, ".json") : "";
@@ -119,38 +121,44 @@ try {
     throw Object.assign(new Error(""), { fini: true });
   }
 
-  // La vidéo.
+  // La vidéo. Avec une musique, DEUX fichiers sortent du même rendu (les images ne sont
+  // capturées qu'une fois) : <format>.mp4 avec la musique CC0 (publication automatique) et
+  // <format>-sans-musique.mp4 avec une piste muette (Max y pose un son tendance dans l'appli).
   const images = Math.round(duree * fps);
-  const ffmpeg = spawn(
-    process.env.FFMPEG || "ffmpeg",
-    [
-      "-hide_banner", "-loglevel", "error", "-y",
-      "-f", "image2pipe", "-framerate", String(fps), "-c:v", "png", "-i", "-",
-      ...(musique
-        ? ["-stream_loop", "-1", "-i", musique]
-        : avecSon ? ["-f", "lavfi", "-t", String(duree), "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"] : []),
-      ...(musique
-        ? ["-filter_complex", `[1:a]aresample=48000${tempo ? `,atrim=start=${tempo.phase}:end=${(tempo.phase + tempo.boucle).toFixed(3)},asetpts=PTS-STARTPTS,aloop=loop=-1:size=${Math.round(tempo.boucle * 48000)}` : ""},atrim=0:${duree},asetpts=PTS-STARTPTS,volume=0.3,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, duree - 1.5)}:d=1.5,aformat=sample_rates=48000:channel_layouts=stereo[a]`, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "128k"]
-        : ["-map", "0:v", ...(avecSon ? ["-map", "1:a", "-c:a", "aac", "-b:a", "64k"] : [])]),
-      "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
-      "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "19", "-tune", "animation",
-      "-g", String(fps * 2), "-r", String(fps),
-      "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-      "-movflags", "+faststart", "-shortest",
-      `${base}.mp4`,
-    ],
-    { stdio: ["pipe", "inherit", "inherit"] },
-  );
-  const fini = new Promise((ok, ko) => ffmpeg.on("close", (c) => (c === 0 ? ok() : ko(new Error(`ffmpeg a échoué (code ${c})`)))));
+  const encodeur = (sortie, avecMusique) => {
+    const p = spawn(
+      process.env.FFMPEG || "ffmpeg",
+      [
+        "-hide_banner", "-loglevel", "error", "-y",
+        "-f", "image2pipe", "-framerate", String(fps), "-c:v", "png", "-i", "-",
+        ...(avecMusique
+          ? ["-stream_loop", "-1", "-i", musique]
+          : avecSon ? ["-f", "lavfi", "-t", String(duree), "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"] : []),
+        ...(avecMusique
+          ? ["-filter_complex", `[1:a]aresample=48000${tempo ? `,atrim=start=${tempo.phase}:end=${(tempo.phase + tempo.boucle).toFixed(3)},asetpts=PTS-STARTPTS,aloop=loop=-1:size=${Math.round(tempo.boucle * 48000)}` : ""},atrim=0:${duree},asetpts=PTS-STARTPTS,volume=0.3,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, duree - 1.5)}:d=1.5,aformat=sample_rates=48000:channel_layouts=stereo[a]`, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "128k"]
+          : ["-map", "0:v", ...(avecSon ? ["-map", "1:a", "-c:a", "aac", "-b:a", "64k"] : [])]),
+        "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
+        "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "19", "-tune", "animation",
+        "-g", String(fps * 2), "-r", String(fps),
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+        "-movflags", "+faststart", "-shortest",
+        sortie,
+      ],
+      { stdio: ["pipe", "inherit", "inherit"] },
+    );
+    return { p, fini: new Promise((ok, ko) => p.on("close", (c) => (c === 0 ? ok() : ko(new Error(`ffmpeg a échoué (code ${c}) pour ${sortie}`))))) };
+  };
+  const sorties = [encodeur(`${base}.mp4`, Boolean(musique))];
+  if (musique) sorties.push(encodeur(`${base}-sans-musique.mp4`, false));
   const debut = Date.now();
   for (let i = 0; i < images; i++) {
     await placerAuTemps(page, i / fps);
     const image = await capturer();
-    if (!ffmpeg.stdin.write(image)) await new Promise((ok) => ffmpeg.stdin.once("drain", ok));
+    for (const { p } of sorties) if (!p.stdin.write(image)) await new Promise((ok) => p.stdin.once("drain", ok));
     if (i % fps === 0) process.stdout.write(`\r  rendu ${Math.round((i / images) * 100)} %`);
   }
-  ffmpeg.stdin.end();
-  await fini;
+  for (const { p } of sorties) p.stdin.end();
+  await Promise.all(sorties.map((x) => x.fini));
   process.stdout.write("\r  rendu 100 %\n");
 
   const reel = Number(
@@ -163,6 +171,7 @@ try {
   console.log(`  ${base}.webp  ${ko(webp.length)}${webp.length > 150 * 1024 ? "  ⚠ au-dessus de 150 Ko" : ""}`);
   if (poids > Math.max(4, duree * 0.25) * 1024 * 1024) console.log(`  ⚠ vidéo au-dessus de ${Math.max(4, duree * 0.25).toFixed(1)} Mo (0,25 Mo par seconde) : lourde pour un forfait de données, simplifier les aplats animés.`);
   console.log(`MP4=${base}.mp4`);
+  if (musique) console.log(`MP4_SANS_MUSIQUE=${base}-sans-musique.mp4`);
 } catch (e) {
   if (!e.fini) {
     console.error(`\n✗ ${e.message}`);
