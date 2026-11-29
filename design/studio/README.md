@@ -81,6 +81,14 @@ design/studio/
 Aperçu en boucle dans Chrome : `node design/studio/rendre.mjs --apercu design/studio/creas/<slug>/story.html`.
 Image fixe seule : `--fixe`. Dossier de sortie imposé : `--sortie <dossier>`.
 
+## La grille (29/11/2026)
+
+1080 × 1920, marges 96 px, zone sûre 240 / 400 px, base 8 px ; display 128 px, titre 84 px,
+corps 40 px, étiquette mono 30 px ; un point focal par scène (titre au tiers haut, support au
+tiers bas, ou bloc centré) ; habillage en ouverture et en fermeture seulement ; progression
+fixe pour les séries `reflexe` ; volet à chaque changement de scène. Le vérificateur refuse un
+contenu tassé dans la moitié haute. Détail et recettes : `video-motion.md` (skill Kader).
+
 ## Sorties
 
 `_bmad-output/growth/videos/<AAAA-MM-JJ>-<slug>/` : `story.mp4` (H.264 High, yuv420p,
@@ -93,7 +101,7 @@ BT.709, faststart, 30 i/s, piste AAC muette), `story.png` (affiche), `story.webp
 node design/studio/verifier.mjs design/studio/controle/story.html
 ```
 
-Il **doit** échouer, avec 14 défauts bloquants au 29/11/2026. S'il passe, le vérificateur
+Il **doit** échouer (14 défauts bloquants au 29/11/2026). S'il passe, le vérificateur
 est cassé : ne rien rendre avant de l'avoir réparé.
 
 ## Les règles tenues par la machine

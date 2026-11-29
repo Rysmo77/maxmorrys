@@ -23,13 +23,42 @@ sobrement. Mode d'emploi technique du studio : `design/studio/README.md`.
 ```
 C'est le Reel d'essai du 29/11/2026 (`design/studio/scripts/ecris-ton-prix.json`).
 
+## La grille et les règles de composition (29/11/2026, « version raffinée » — retour de Max)
+Le générateur pose tout seul la mise en page ; ton JSON doit lui laisser de l'air :
+- **Grille** 1080 × 1920, marges 96 px, zone sûre 240 px en haut et 400 px en bas (interface
+  Instagram / TikTok), base 8 px. **Un seul point focal par scène** : titre au tiers haut et
+  support (illustration, téléphone, cartes, nombre) au tiers bas, ou un bloc centré.
+  `verifier.mjs` refuse un Reel dont tout le contenu reste dans la moitié haute plus d'une
+  seconde, et signale une zone sûre occupée à moins de 35 %.
+- **Échelle** : display 128 px (112 sur photo), titre 84 px, corps 40 px, étiquette mono 30 px —
+  trois tailles au plus par scène, 22 caractères au plus par ligne de display, jamais de mot seul.
+- **Habillage** : logo et nom en ouverture et en fermeture seulement. L'`etiquette` globale (« Ton
+  argent · Alerte du 09/10/2026 ») apparaît une fois, en ouverture, sur une ligne. Entre les deux,
+  les scènes `reflexe` ont un indicateur de progression (segments) toujours au même endroit.
+- **Transitions** : un volet au dégradé de marque couvre chaque changement de scène ; les entrées
+  sont échelonnées de 0,38 s ; rien n'apparaît vide (le téléphone entre déjà rempli, le tracé
+  démarre à l'entrée).
+- **Temps de lecture** : 1,8 s par ligne lue ; `scene.mjs` avertit si une scène est trop courte
+  pour son texte. Allège le texte avant d'allonger : 28 s au plus.
+- **Photos** : plein cadre, sujet dans un tiers, texte blanc sur le dégradé sombre du bas ;
+  `"cadre": "65% 40%"` règle le point de recadrage (object-position).
+
+### Le gabarit `reflexe` (série en N points)
+`{ "type": "reflexe", "numero": "01", "titre": "≤ 6 mots", "corps": "une ligne", "glyphe": "lock" }`
+— ou `"appel": {…}` / `"messages": […]` à la place du glyphe pour un téléphone. Grand numéro
+mono, titre, une ligne de corps, illustration au tiers bas : même position d'une scène à l'autre.
+
+### `chiffre` avec `"pulse": true`
+Un grand nombre POSÉ qui pulse légèrement : pour un numéro (« 17 ») ou un chiffre clé. Le
+`compteur` (nombre qui défile) est réservé à une quantité ; jamais pour un numéro d'urgence.
+
 ## Champs globaux
 | Champ | Valeurs | Règle |
 |---|---|---|
 | `slug` | minuscules, chiffres, tirets | le nom du dossier `design/studio/creas/<slug>/` |
 | `format` | `story` (Reel 9:16, défaut) · `feed` (4:5) | un Reel est toujours `story` |
 | `territoire` | `forme` · `informe` · `transforme` · `digitalise` | la teinte DIT le territoire : astuce/formation → forme ; actu, Décryptage → informe ; Club, Rysmo → transforme ; commerces, agence → digitalise |
-| `sourcil` | texte court | la ligne mono au-dessus de chaque titre (une scène peut le remplacer) |
+| `etiquette` | texte court, une ligne | la ligne mono de l'ouverture (série · date), une seule fois ; une scène peut avoir la sienne |
 | `registre` | `tu` (défaut) · `vous` | `vous` seulement pour la Conception sur mesure (B2B) |
 | `sources` | liste | d'où vient chaque fait : post validé, article publié, page officielle datée |
 
@@ -72,7 +101,7 @@ Jamais une personne présentée comme un client, un élève ou Max.
 |---|---|---|
 | **Astuce** | 15 s | `titre` (ou `photo`) → `etapes` ou `erreur` → `cta` |
 | **Décryptage** | 20 s | `photo` → `compteur` ou `chiffre` (source) → `etapes` « ce que ça change » → `cta` |
-| **Ton argent** | 20-25 s | `photo` → `mots` (bokeh) → `etapes` → `telephone` (faux appel barré) → `illustration` (`lock`) → `compteur` (où signaler) → `cta` sur photo — démo : `design/studio/scripts/ton-argent-5-reflexes.json` |
+| **Ton argent** | 25-28 s | `photo` → 5 × `reflexe` (glyphes, un téléphone avec faux appel barré) → `chiffre` « 17 » avec `pulse` → `cta` sur photo — démo : `design/studio/scripts/ton-argent-5-reflexes.json` |
 | **Mythe ou réalité** | 12 s | `titre` → `mythe_realite` → `cta` |
 | **Erreur** | 15 s | `titre` → `erreur` (affiche) → `cta` |
 | **Scène de quartier** | 25 s | `photo` → `telephone` (conversation client) → `erreur` ou `etapes` → `photo` + `cta` |

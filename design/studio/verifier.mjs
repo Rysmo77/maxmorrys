@@ -64,7 +64,8 @@ export const ZONES = {
   // Reels Instagram/Facebook ORGANIQUES (pas pub) : icônes en haut, légende, nom et
   // son en bas, colonne J'aime / Commenter / Partager à droite à partir de ≈ 1000 px.
   // Relevé au 29/11/2026 ; à revérifier sur un vrai Reel publié.
-  reel: { haut: 220, bas: 420, gauche: 60, droite: 60, colonneDroite: { depuis: 1000, largeur: 170 } },
+  // Grille du studio (29/11/2026) : 240 px en haut, 400 px en bas, colonne de droite sous 1000 px.
+  reel: { haut: 240, bas: 400, gauche: 60, droite: 60, colonneDroite: { depuis: 1000, largeur: 170 } },
   vertical: { haut: 270, bas: 672, gauche: 120, droite: 120, colonneDroite: { depuis: 840, largeur: 300 } },
   statut: { haut: 220, bas: 260, gauche: 60, droite: 60 },
   marges: { haut: 54, bas: 54, gauche: 54, droite: 54 },
@@ -110,12 +111,13 @@ function marquerTextes() {
       texte: (el.innerText || el.textContent).replace(/\s+/g, " ").trim(),
       garde: el.closest("[data-garde]") !== null,
       illustration: el.closest("[data-illustration]") !== null,
+      habillage: el.closest(".progression, .entete-scene, .entete, .pied") !== null,
     });
   }
   for (const el of document.body.querySelectorAll("[data-garde]")) {
     if (el.dataset.vt === undefined) {
       el.dataset.vt = String(textes.length);
-      textes.push({ id: textes.length, texte: "", garde: true, objet: true });
+      textes.push({ id: textes.length, texte: "", garde: true, objet: true, habillage: el.closest(".progression, .entete-scene, .entete, .pied") !== null });
     }
   }
   return textes;
@@ -229,7 +231,7 @@ function mesurerTextes(ids) {
     const graisse = Number(s.fontWeight);
     const famille = s.fontFamily.split(",")[0].replace(/["']/g, "").trim();
     const couleur = rgba(s.color);
-    const m = { taille, graisse, famille, transform: s.textTransform, barre: s.textDecorationLine.includes("line-through"), surtitre: el.closest(".sourcil, .territoire, .etiquette, .pied, .source") !== null };
+    const m = { taille, graisse, famille, transform: s.textTransform, barre: s.textDecorationLine.includes("line-through"), surtitre: el.closest(".sourcil, .territoire, .etiquette, .etiquette-ligne, .pied, .source, .appel-statut") !== null };
     m.rougePur = rougePur(couleur) || rougePur(rgba(s.backgroundColor));
     if (!couleur || couleur.a === 0 || s.webkitTextFillColor === "transparent" || s.backgroundClip === "text") {
       m.contraste = { nonMesure: "texte rempli par un dégradé ou transparent" };
@@ -280,7 +282,7 @@ export async function verifierCrea({ page, format, duree }) {
   }
   const nbBoutons = await page.evaluate(() => document.querySelectorAll(".bouton").length);
   if (nbBoutons > 1) avertissements.push(`${nbBoutons} boutons : un seul appel à l'action par créa`);
-  if (format.type === "story" && (duree < 7 || duree > 25)) avertissements.push(`durée ${duree} s : un Reel se tient entre 7 et 25 s`);
+  if (format.type === "story" && (duree < 7 || duree > 28)) avertissements.push(`durée ${duree} s : un Reel se tient entre 7 et 28 s`);
   if (zoneNom === "statut" && duree > 60) erreurs.push(`durée ${duree} s : un statut WhatsApp est coupé à 60 s`);
 
   // 2. Échantillonner la timeline.
@@ -352,6 +354,32 @@ export async function verifierCrea({ page, format, duree }) {
     }
   }
 
+  // 2 ter. Composition (29/11/2026) : un point focal composé dans la zone sûre, jamais un bloc
+  // collé en haut avec du vide dessous. Sur l'union des boîtes visibles (hors habillage) :
+  //   BLOQUANT  tout le contenu au-dessus du milieu (y < H/2) pendant plus d'une seconde ;
+  //   AVERTIS.  la zone sûre occupée à moins de 35 % de sa hauteur pendant plus d'une seconde.
+  if (format.type === "story" && zone) {
+    const Hs = format.hauteur, utile = Hs - zone.haut - zone.bas;
+    let hautDepuis = null, maigreDepuis = null;
+    const signaler = (debut, fin, quoi, bloquant) => (bloquant ? erreurs : avertissements).push(`composition : ${quoi} de ${debut} à ${fin} s`);
+    for (let i = 0; i <= instants.length; i++) {
+      let y1 = Infinity, y2 = -Infinity;
+      if (i < instants.length) for (const t of textes) {
+        if (t.habillage || t.illustration) continue;
+        const b = releves[i][t.id];
+        if (b && b.o >= 0.6) { y1 = Math.min(y1, b.r[1]); y2 = Math.max(y2, b.r[3]); }
+      }
+      const vide = y2 < y1;
+      const enHaut = !vide && y2 < Hs / 2;
+      const maigre = !vide && (y2 - y1) < 0.35 * utile;
+      const t = instants[Math.min(i, instants.length - 1)];
+      if (enHaut && hautDepuis === null) hautDepuis = t;
+      if (!enHaut && hautDepuis !== null) { if (t - hautDepuis > 1) signaler(hautDepuis, t, "tout le contenu tient dans la moitié haute (vide dessous)", true); hautDepuis = null; }
+      if (maigre && maigreDepuis === null) maigreDepuis = t;
+      if (!maigre && maigreDepuis !== null) { if (t - maigreDepuis > 1) signaler(maigreDepuis, t, "zone sûre occupée à moins de 35 %", false); maigreDepuis = null; }
+    }
+  }
+
   // 3. L'accroche : un texte lisible avant 2 s.
   const i2 = instants.findIndex((t) => t >= 2);
   const lisibleA2s = textes.some((t) => t.texte && instants.slice(0, i2 + 1).some((_, i) => releves[i][t.id].o >= 0.99));
@@ -397,8 +425,8 @@ export async function verifierCrea({ page, format, duree }) {
       }
       if (textes[id].illustration) {
         /* texte d'interface dans un téléphone illustré : taille non contrôlée */
-      } else if (m.taille < 36) erreurs.push(`texte de ${m.taille} px sur ${q} : 36 px minimum sur un canevas de 1080`);
-      else if (m.taille < 44 && !m.surtitre) avertissements.push(`texte de ${m.taille} px sur ${q} : sous les 16 px équivalents du corps (44 px)`);
+      } else if (m.taille < (m.surtitre ? 28 : 36)) erreurs.push(`texte de ${m.taille} px sur ${q} : ${m.surtitre ? 28 : 36} px minimum sur un canevas de 1080${m.surtitre ? " (étiquette mono)" : ""}`);
+      else if (m.taille < 40 && !m.surtitre) avertissements.push(`texte de ${m.taille} px sur ${q} : sous le corps de la grille (40 px)`);
       if (m.barre) erreurs.push(`texte barré sur ${q} : le prix barré est interdit`);
       if (m.rougePur) erreurs.push(`rouge pur sur ${q}`);
       if (m.contraste.nonMesure) avertissements.push(`contraste non mesuré sur ${q} : ${m.contraste.nonMesure}`);

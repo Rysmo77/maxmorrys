@@ -2,7 +2,6 @@
   "slug": "ton-argent-5-reflexes",
   "format": "story",
   "territoire": "informe",
-  "sourcil": "Ton argent · Alerte du 09/10/2026",
   "musique": "hella-bumps",
   "sources": [
     "Police nationale (DGPN), communiqué du 09/10/2026 (Division Communication et Relations publiques), repris par Osiris le 09/10 et le 10/10/2026 : https://www.osiris.sn/arnaque-au-mobile-money-la-police-nationale-alerte-sur-des-applications-et-des.html ; https://www.osiris.sn/mobile-money-l-alerte-de-la-police-nationale-pour-vos-comptes-wave-et-orange.html",
@@ -14,67 +13,77 @@
       "type": "photo",
       "photo": {
         "scene": "close-up of a woman's hands holding a smartphone at a busy outdoor market stall with colorful fabrics, her face out of frame",
-        "lieu": "an outdoor market"
+        "lieu": "an outdoor market",
+        "cadre": "50% 40%"
       },
       "titre": "5 réflexes pour protéger ton [compte]",
-      "corps": "Mobile money : la Police nationale alerte.",
+      "duree": 4.0
+    },
+    {
+      "type": "reflexe",
+      "numero": "01",
+      "titre": "Boutique officielle",
+      "corps": "Jamais une appli reçue par message.",
+      "glyphe": "download",
       "duree": 3.5
     },
     {
-      "type": "mots",
-      "sourcil": "Comment ça arrive",
-      "texte": "Une appli piégée. Un lien piégé. Ton [compte] vidé.",
-      "tempo": 0.24,
-      "bokeh": true,
-      "duree": 3
+      "type": "reflexe",
+      "numero": "02",
+      "titre": "Aucun lien suspect",
+      "corps": "Match, film, gain facile : tu passes.",
+      "glyphe": "link",
+      "duree": 3.5
     },
     {
-      "type": "etapes",
-      "titre": "Avant de cliquer",
-      "etapes": [
-        "Une appli ? Seulement depuis la boutique officielle",
-        "Un lien de match, de film ou de gain facile ? Tu ne cliques pas"
-      ],
-      "duree": 4,
-      "volet": true
-    },
-    {
-      "type": "telephone",
-      "titre": "Un « agent » te demande ton code ?",
+      "type": "reflexe",
+      "numero": "03",
+      "titre": "Un « agent » t'appelle ?",
       "appel": {
         "nom": "Agent service client",
         "numero": "Numéro inconnu",
         "tampon": "Tu raccroches."
       },
-      "duree": 4,
+      "duree": 3.5,
       "affiche": true
     },
     {
-      "type": "illustration",
-      "glyphe": "lock",
+      "type": "reflexe",
+      "numero": "04",
       "titre": "Ton code reste [secret]",
-      "corps": "À personne, même à un « agent ». Et regarde souvent l'historique de tes transactions.",
+      "corps": "À personne, même à un « agent ».",
+      "glyphe": "lock",
       "duree": 3.5
     },
     {
-      "type": "compteur",
-      "valeur": 17,
-      "titre": "Pour signaler, appelle le [17]",
+      "type": "reflexe",
+      "numero": "05",
+      "titre": "Vérifie l'historique",
+      "corps": "Un doute ? Préviens ton opérateur.",
+      "glyphe": "list",
+      "duree": 3.5
+    },
+    {
+      "type": "chiffre",
+      "etiquette": "Pour signaler",
+      "chiffre": "17",
+      "pulse": true,
       "corps": "Ou signalementcyber.dgpn.sn, ou le 800 00 17 00 (gratuit).",
       "source": "Police nationale, communiqué du 09/10/2026",
-      "duree": 3.5,
-      "volet": true
+      "duree": 3.2
     },
     {
       "type": "cta",
       "photo": {
-        "scene": "a young man pushing the glass door of a modern bank branch, seen from behind, calm morning light",
-        "lieu": "the Plateau business district"
+        "scene": "a young man pushing the glass door of a modern bank branch, seen from behind, calm morning light, full body in frame",
+        "lieu": "the Plateau business district",
+        "cadre": "65% 40%"
       },
       "titre": "Enregistre-le",
-      "corps": "Et partage-le à quelqu'un qui utilise Wave.",
+      "corps": "Partage-le à qui utilise Wave.",
       "bouton": "Enregistre ce Reel",
-      "duree": 3
+      "duree": 3.3
     }
-  ]
+  ],
+  "etiquette": "Ton argent · Alerte du 09/10/2026"
 }

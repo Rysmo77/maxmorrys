@@ -10,42 +10,38 @@
 -->
 <link rel="stylesheet" href="../../socle/marque.css">
 </head>
-<body class="format-story t-forme" data-duree="16" data-affiche="7.50" data-cible="reel">
+<body class="format-story t-forme grille" data-duree="16" data-affiche="7.50" data-cible="reel">
   <div class="fond"></div>
-  <div class="lueur flotte" style="left:-260px; top:120px; --taille:760px; --opacite:.22; --dx:60px; --dy:40px"></div>
-  <div class="lueur flotte" style="right:-300px; bottom:-260px; --taille:900px; --opacite:.18; --dx:-50px; --dy:-40px; --phase:3s"></div>
-  <header class="calque entete monte" style="--t:0s">
-    <div class="bloc-marque"><span class="pastille"><img src="../../../../public/icone-mm.png" alt=""></span><span class="nom-marque">Max-Morrys</span></div>
-    <span class="territoire">Je te forme</span>
-  </header>
-  <section class="calque" style="left:80px; top:420px; width:830px">
-        <p class="sourcil monte" style="--t:0.05s; --fin:2.65s">Astuce · Exemple fictif</p><h1 class="titre-geant monte" style="--t:0.15s; --fin:2.65s; margin-top:28px">Écris ton <span class="accent">prix</span></h1>
-        <p class="corps monte" style="--t:0.70s; --fin:2.65s; margin-top:40px">Le petit détail qui évite de perdre un client.</p>
+
+  <section class="scene scene--centre">
+    <header class="entete-scene monte" style="--t:0.15s; --fin:2.70s">
+      <span class="pastille"><img src="../../../../public/icone-mm.png" alt=""></span><span class="nom-marque">Max-Morrys</span>
+    </header><p class="etiquette-ligne monte" style="--t:0.15s; --fin:2.70s">Astuce · Exemple fictif</p><h1 class="display monte" style="--t:0.53s; --fin:2.70s">Écris ton <span class="accent">prix</span></h1>
+        <p class="corps monte" style="--t:0.91s; --fin:2.70s">Le petit détail qui évite de perdre un client.</p>
   </section>
-  <section class="calque" style="left:80px; top:420px; width:830px">
-        <p class="sourcil monte" style="--t:3.05s; --fin:7.65s">Astuce · Exemple fictif</p>
-        <div class="carte monte" style="--t:3.60s; --fin:7.65s; margin-top:44px; display:flex; gap:30px; align-items:center">
-          <span class="croix"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
-          <div><p class="etiquette">L'erreur</p><p class="corps corps--fort" style="margin-top:8px; font-size:50px"><span class="barre" style="--tb:4.40s">« Prix en inbox »</span></p></div>
-        </div>
-        <div class="carte carte--teinte arrive" style="--t:4.80s; --fin:7.65s; margin-top:30px">
-          <div style="display:flex; gap:24px; align-items:center"><span class="coche" style="width:60px;height:60px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p class="etiquette" style="color:var(--teinte-texte)">Fais plutôt</p></div>
-          <p class="sous-titre" style="margin-top:22px; font-size:60px">« 12 000 F, livraison à Dakar comprise »</p>
-          <p class="corps" style="margin-top:22px">Un prix affiché, c'est une question en moins avant de commander.</p>
+  <section class="scene scene--centre">
+    
+        <div class="support pile-cartes">
+          <div class="carte monte rangee" style="--t:3.15s; --fin:7.70s"><span class="croix"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><div><p class="etiquette">L'erreur</p><p class="corps corps--fort"><span class="barre" style="--tb:4.30s">« Prix en inbox »</span></p></div></div>
+          <div class="carte carte--teinte arrive" style="--t:3.53s; --fin:7.70s"><div class="rangee"><span class="coche"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p class="etiquette" style="color:var(--teinte-texte)">Fais plutôt</p></div>
+            <p class="soustitre">« 12 000 F, livraison à Dakar comprise »</p><p class="corps">Un prix affiché, c'est une question en moins avant de commander.</p></div>
         </div>
   </section>
-  <section class="calque" style="left:80px; top:420px; width:830px">
-        <p class="sourcil monte" style="--t:8.05s; --fin:12.15s">Astuce · Exemple fictif</p><h2 class="titre monte" style="--t:8.15s; --fin:12.15s; margin-top:24px">Ce que ton prix doit dire</h2>
-        <div class="liste" style="--t:8.80s; --fin:12.15s; display:grid; gap:26px; margin-top:44px">
-          <div class="carte etape"><span class="num">01</span><span class="txt">Le montant, en francs</span></div><div class="carte etape"><span class="num">02</span><span class="txt">Ce qui est compris : livraison, retouche</span></div><div class="carte etape"><span class="num">03</span><span class="txt">Comment payer et se faire livrer</span></div>
-        </div>
+  <section class="scene scene--haut-bas">
+    <div class="pile"><h2 class="titre monte" style="--t:8.15s; --fin:12.20s">Ce que ton prix doit dire</h2></div>
+        <div class="support liste" style="--t:8.53s; --fin:12.20s"><div class="carte etape"><span class="num">01</span><span class="txt">Le montant, en francs</span></div><div class="carte etape"><span class="num">02</span><span class="txt">Ce qui est compris : livraison, retouche</span></div><div class="carte etape"><span class="num">03</span><span class="txt">Comment payer et se faire livrer</span></div></div>
   </section>
-  <section class="calque" style="left:80px; top:420px; width:830px">
-        <p class="sourcil monte" style="--t:12.55s; --fin:999s">Astuce · Exemple fictif</p><h2 class="titre monte" style="--t:12.65s; --fin:999s; margin-top:28px">Essaie sur ton prochain post</h2>
-        <p class="corps monte" style="--t:13.10s; --fin:999s; margin-top:36px">Puis dis-moi en message si les questions baissent.</p>
-        <span class="bouton monte" style="--t:13.50s; --fin:999s; margin-top:52px; display:inline-flex" data-garde>Enregistre ce Reel</span>
+  <section class="scene scene--centre">
+    <header class="entete-scene monte" style="--t:12.65s; --fin:999s">
+      <span class="pastille"><img src="../../../../public/icone-mm.png" alt=""></span><span class="nom-marque">Max-Morrys</span>
+    </header><div class="pile"><h2 class="display monte" style="--t:12.65s; --fin:999s">Essaie sur ton prochain post</h2>
+        <p class="corps monte" style="--t:13.03s; --fin:999s">Puis dis-moi en message si les questions baissent.</p>
+        <span class="bouton monte" style="--t:13.41s; --fin:999s" data-garde>Enregistre ce Reel</span></div>
   </section>
-  <footer class="calque pied">maxmorrys.me</footer>
+  
+  <div class="volet" style="--t:2.63s"></div>
+  <div class="volet" style="--t:7.63s"></div>
+  <div class="volet" style="--t:12.13s"></div>
 <script src="../../socle/apercu.js"></script>
 </body>
 </html>
