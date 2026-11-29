@@ -2,88 +2,167 @@
   "slug": "ton-argent-5-reflexes",
   "format": "story",
   "territoire": "informe",
+  "etiquette": "Ton argent · Alerte du 09/10/2026",
   "musique": "hella-bumps",
   "sources": [
     "Police nationale (DGPN), communiqué du 09/10/2026 (Division Communication et Relations publiques), repris par Osiris le 09/10 et le 10/10/2026 : https://www.osiris.sn/arnaque-au-mobile-money-la-police-nationale-alerte-sur-des-applications-et-des.html ; https://www.osiris.sn/mobile-money-l-alerte-de-la-police-nationale-pour-vos-comptes-wave-et-orange.html",
     "Réflexes : applis seulement depuis les boutiques officielles ; aucun lien suspect (matchs, films, gains faciles) ; code secret à personne, même à un « agent » de l'opérateur ; surveiller l'historique des transactions ; signaler sur signalementcyber.dgpn.sn, au 17 ou au 800 00 17 00 (gratuit)",
-    "Idée NocoDB Idees_Posts n° 1 (Fatou) — statut « écarté » par Max sur sa carte ; Reel fait à titre de démonstration du studio, sur consigne du 29/11"
+    "Interfaces, noms, montants et numéros affichés : fictifs (aucun opérateur, aucun client réel)",
+    "Idée NocoDB Idees_Posts n° 1 (Fatou) — statut « écarté » par Max sur sa carte ; Reel de démonstration du studio"
   ],
   "scenes": [
     {
       "type": "photo",
       "photo": {
-        "scene": "close-up of a woman's hands holding a smartphone at a busy outdoor market stall with colorful fabrics, her face out of frame",
+        "scene": "close-up of a woman's hands holding a smartphone above a busy outdoor market stall piled with colorful wax fabrics, her face out of frame",
         "lieu": "an outdoor market",
-        "cadre": "50% 40%"
+        "plein": true,
+        "cadre": "50% 45%"
       },
       "titre": "5 réflexes pour protéger ton [compte]",
-      "duree": 4.0
+      "duree": 3.43
     },
     {
       "type": "reflexe",
       "numero": "01",
       "titre": "Boutique officielle",
       "corps": "Jamais une appli reçue par message.",
-      "glyphe": "download",
-      "duree": 3.5
+      "ecran": "boutique",
+      "boutique": {
+        "message": "Installe cette appli",
+        "fichier": "appli-cadeau.apk",
+        "nom": "Mon appli",
+        "boutique": "Boutique officielle"
+      },
+      "fond": {
+        "scene": "close-up of a woman's hands holding a smartphone at a busy outdoor market stall with colorful fabrics, her face out of frame",
+        "lieu": "an outdoor market"
+      },
+      "duree": 3.43
     },
     {
       "type": "reflexe",
       "numero": "02",
-      "titre": "Aucun lien suspect",
+      "titre": "Aucun lien [suspect]",
       "corps": "Match, film, gain facile : tu passes.",
-      "glyphe": "link",
-      "duree": 3.5
+      "ecran": "lien",
+      "lien": {
+        "avant": [
+          "Salut, regarde ça"
+        ],
+        "message": "Gagne 50 000 F en un clic",
+        "url": "cadeau.example",
+        "tampon": "Arnaque"
+      },
+      "fond": {
+        "scene": "close-up of a woman's hands holding a smartphone at a busy outdoor market stall with colorful fabrics, her face out of frame",
+        "lieu": "an outdoor market"
+      },
+      "duree": 3.43
     },
     {
       "type": "reflexe",
       "numero": "03",
       "titre": "Un « agent » t'appelle ?",
+      "corps": "Tu raccroches.",
+      "ecran": "appel",
       "appel": {
-        "nom": "Agent service client",
-        "numero": "Numéro inconnu",
-        "tampon": "Tu raccroches."
+        "nom": "Service client",
+        "numero": "+221 00 000 00 00",
+        "tampon": "Raccroché"
       },
-      "duree": 3.5,
+      "fond": {
+        "scene": "a young man pushing the glass door of a modern bank branch, seen from behind, calm morning light, full body in frame",
+        "lieu": "the Plateau business district"
+      },
+      "duree": 2.94,
       "affiche": true
+    },
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a calm woman shopkeeper standing behind the counter of a small grocery shop, looking at her smartphone, shelves full of goods behind her",
+        "lieu": "a neighborhood shop",
+        "plein": true,
+        "cadre": "50% 40%"
+      },
+      "titre": "Garde la [main].",
+      "duree": 2.45
     },
     {
       "type": "reflexe",
       "numero": "04",
       "titre": "Ton code reste [secret]",
       "corps": "À personne, même à un « agent ».",
-      "glyphe": "lock",
-      "duree": 3.5
+      "ecran": "pin",
+      "code": "4815",
+      "fond": {
+        "scene": "a young man pushing the glass door of a modern bank branch, seen from behind, calm morning light, full body in frame",
+        "lieu": "the Plateau business district"
+      },
+      "duree": 3.43
     },
     {
       "type": "reflexe",
       "numero": "05",
-      "titre": "Vérifie l'historique",
+      "titre": "Vérifie l'[historique]",
       "corps": "Un doute ? Préviens ton opérateur.",
-      "glyphe": "list",
-      "duree": 3.5
+      "ecran": "historique",
+      "alerte": "Inconnu",
+      "lignes": [
+        {
+          "libelle": "Boutique du quartier",
+          "montant": "−2 500 F"
+        },
+        {
+          "libelle": "Recharge de crédit",
+          "montant": "−1 000 F"
+        },
+        {
+          "libelle": "Reçu de A. Diop",
+          "montant": "+10 000 F"
+        },
+        {
+          "libelle": "Retrait",
+          "montant": "−35 000 F",
+          "inconnu": true
+        },
+        {
+          "libelle": "Taxi",
+          "montant": "−1 500 F"
+        },
+        {
+          "libelle": "Boulangerie",
+          "montant": "−600 F"
+        }
+      ],
+      "fond": {
+        "scene": "a young man pushing the glass door of a modern bank branch, seen from behind, calm morning light, full body in frame",
+        "lieu": "the Plateau business district"
+      },
+      "duree": 3.43
     },
     {
       "type": "chiffre",
       "etiquette": "Pour signaler",
       "chiffre": "17",
       "pulse": true,
-      "corps": "Ou signalementcyber.dgpn.sn, ou le 800 00 17 00 (gratuit).",
+      "corps": "Ou le 800 00 17 00, gratuit.",
       "source": "Police nationale, communiqué du 09/10/2026",
-      "duree": 3.2
+      "duree": 2.45
     },
     {
       "type": "cta",
       "photo": {
-        "scene": "a young man pushing the glass door of a modern bank branch, seen from behind, calm morning light, full body in frame",
+        "scene": "a young man pushing the glass door of a modern bank branch, seen from behind, calm morning light, full body in frame, glass and city reflections filling the frame",
         "lieu": "the Plateau business district",
-        "cadre": "65% 40%"
+        "plein": true,
+        "cadre": "62% 45%"
       },
       "titre": "Enregistre-le",
       "corps": "Partage-le à qui utilise Wave.",
       "bouton": "Enregistre ce Reel",
-      "duree": 3.3
+      "duree": 2.94
     }
-  ],
-  "etiquette": "Ton argent · Alerte du 09/10/2026"
+  ]
 }

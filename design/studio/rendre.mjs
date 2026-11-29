@@ -26,7 +26,7 @@
    après le ✅ de Max sur sa carte Telegram (WF-SOCIAL-07 → WF-SOCIAL-05). */
 
 import { spawn, execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import sharp from "sharp";
@@ -84,6 +84,10 @@ try {
   const nomMusique = sansMusique ? "" : (await page.evaluate(() => document.body.dataset.musique || "")).trim();
   const musique = nomMusique ? join(RACINE, "design/studio/musique", `${nomMusique}.mp3`) : "";
   if (musique && !existsSync(musique)) throw new Error(`musique introuvable : design/studio/musique/${nomMusique}.mp3`);
+  // Tempo (musique/<nom>.json) : la piste démarre sur le premier temps et boucle sur un nombre
+  // entier de temps, pour que les coupes de scène (calées par scene.mjs) tombent sur la musique.
+  const fTempo = musique ? musique.replace(/\.mp3$/, ".json") : "";
+  const tempo = fTempo && existsSync(fTempo) ? (() => { const j = JSON.parse(readFileSync(fTempo, "utf8")); return { phase: j.phase || 0, boucle: (j.boucleTemps || 0) * 60 / j.bpm }; })() : null;
 
   const rapport = await verifierCrea(crea);
   afficherRapport(rapport, fichier);
@@ -126,7 +130,7 @@ try {
         ? ["-stream_loop", "-1", "-i", musique]
         : avecSon ? ["-f", "lavfi", "-t", String(duree), "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"] : []),
       ...(musique
-        ? ["-filter_complex", `[1:a]atrim=0:${duree},asetpts=PTS-STARTPTS,volume=0.3,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, duree - 1.5)}:d=1.5,aformat=sample_rates=48000:channel_layouts=stereo[a]`, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "128k"]
+        ? ["-filter_complex", `[1:a]aresample=48000${tempo ? `,atrim=start=${tempo.phase}:end=${(tempo.phase + tempo.boucle).toFixed(3)},asetpts=PTS-STARTPTS,aloop=loop=-1:size=${Math.round(tempo.boucle * 48000)}` : ""},atrim=0:${duree},asetpts=PTS-STARTPTS,volume=0.3,afade=t=in:st=0:d=0.3,afade=t=out:st=${Math.max(0, duree - 1.5)}:d=1.5,aformat=sample_rates=48000:channel_layouts=stereo[a]`, "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "128k"]
         : ["-map", "0:v", ...(avecSon ? ["-map", "1:a", "-c:a", "aac", "-b:a", "64k"] : [])]),
       "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p",
       "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "19", "-tune", "animation",

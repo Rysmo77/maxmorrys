@@ -363,3 +363,180 @@ body {
 .grille .scene--bas .display { font-size: 112px; }
 /* Le grand nombre a une ascendante haute : de l'air au-dessus pour ne pas toucher l'étiquette. */
 .grille .scene--centre .chiffre-pose { margin-top: 48px; }
+
+/* ═══ VERSION 3 « RICHE ET ORGANISÉ » (29/11/2026) ═══════════════════════
+   Même grille ; on ajoute la profondeur (3 plans, parallaxe, travelling avant), le mouvement
+   (typographie cinétique, mini-scènes d'interface) et la matière (grain, verre dépoli, flou de
+   mouvement, fil de l'arc de marque). Courbes : arrivées expo amorties, sorties expo rapides. */
+:root { --expo-out: cubic-bezier(.16,1,.3,1); --expo-in: cubic-bezier(.7,0,.84,0); --rebond: cubic-bezier(.34,1.56,.64,1); }
+
+/* Plan arrière 1 : dégradé de marque animé (jamais un aplat rose uni). */
+.fond-anime { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 20% 18%, color-mix(in srgb, var(--teinte) 34%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 85% 30%, color-mix(in srgb, var(--teinte-2) 26%, transparent), transparent 70%),
+    radial-gradient(70% 50% at 50% 95%, color-mix(in srgb, var(--mm-corail) 18%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--pastel-1), #fff 70%);
+  background-size: 160% 160%, 170% 170%, 150% 150%, 100% 100%;
+  animation: mm-derive-fond var(--d, 20s) linear 0s both; }
+@keyframes mm-derive-fond { from { background-position: 0% 0%, 100% 0%, 50% 100%, 0 0; } to { background-position: 60% 30%, 40% 40%, 20% 60%, 0 0; } }
+
+/* Plan arrière 2 : photo du même univers, floutée sous un lavis de la teinte. */
+.fond-flou { position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  animation: mm-apparait 500ms var(--ease) var(--t, 0s) both, mm-disparait 300ms var(--ease) var(--fin, 999s) forwards; }
+.fond-flou img { width: 100%; height: 100%; object-fit: cover; filter: blur(38px) saturate(1.15);
+  animation: mm-push-flou var(--d, 4s) linear var(--t, 0s) both; }
+.fond-flou .lavis { position: absolute; inset: 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pastel-1) 84%, transparent) 0%, color-mix(in srgb, #fff 80%, transparent) 55%, color-mix(in srgb, var(--pastel-2) 78%, transparent) 100%); }
+@keyframes mm-push-flou { from { transform: scale(1.15); } to { transform: scale(1.22); } }
+/* Photo plein cadre : travelling avant continu 1,00 → 1,06. */
+@keyframes mm-kenburns { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.06) translate(var(--kb-x, 20px), -16px); } }
+
+/* Plan moyen : légère dérive (parallaxe contre le texte, qui reste fixe et lisible). */
+.derive { animation: mm-derive var(--d, 4s) linear var(--t0, 0s) both; }
+@keyframes mm-derive { from { transform: translateY(18px) scale(1); } to { transform: translateY(-18px) scale(1.025); } }
+
+/* Premier plan : titres révélés mot par mot (masque), mot-clé surligné à la teinte. */
+.mm { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .04em 0 .14em; margin: -.04em 0 -.14em; }
+.mm > span { display: inline-block; animation: mm-revele 650ms var(--expo-out) var(--t, 0s) both, mm-masque 260ms var(--expo-in) var(--fin, 999s) forwards; }
+.surligne { background-image: linear-gradient(color-mix(in srgb, var(--teinte) 30%, transparent), color-mix(in srgb, var(--teinte) 30%, transparent));
+  background-repeat: no-repeat; background-position: 0 86%; background-size: 0% .3em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  animation: mm-surligne 600ms var(--expo-out) var(--ts, 1s) both; }
+@keyframes mm-surligne { to { background-size: 100% .3em; } }
+.sur-photo .surligne { background-image: linear-gradient(color-mix(in srgb, var(--teinte) 55%, transparent), color-mix(in srgb, var(--teinte) 55%, transparent)); }
+
+/* Numéros en mono qui défilent : colonne 0-9 en pseudo-élément. */
+.roue { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; line-height: 1; }
+.roue::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; white-space: pre; display: block; line-height: 1;
+  animation: mm-roue 900ms var(--expo-out) var(--t, 0s) both; }
+@keyframes mm-roue { from { transform: translateY(0); } to { transform: translateY(calc(var(--n) * -1em)); } }
+
+/* Pastilles d'étiquette : léger rebond à l'entrée. */
+.grille .pastille-etiquette { align-self: flex-start; display: inline-flex; padding: 14px 24px; border-radius: 999px;
+  background: rgba(255,255,255,.82); box-shadow: 0 8px 24px rgba(14,17,22,.08); backdrop-filter: blur(14px); }
+.grille .sur-photo .pastille-etiquette { background: rgba(14,17,22,.62); box-shadow: none; }
+.rebond { animation: mm-rebond 620ms var(--rebond) var(--t, 0s) both, mm-sort 260ms var(--expo-in) var(--fin, 999s) forwards; }
+@keyframes mm-rebond { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+
+/* Flou de mouvement sur les déplacements, sorties rapides. */
+@keyframes mm-monte  { from { opacity: 0; transform: translateY(44px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes mm-sort   { to { opacity: 0; transform: translateY(-30px); filter: blur(6px); } }
+.monte { animation: mm-monte 650ms var(--expo-out) var(--t, 0s) both, mm-sort 260ms var(--expo-in) var(--fin, 999s) forwards; }
+.arrive { animation: mm-arrive 900ms var(--expo-out) var(--t, 0s) both, mm-sort 300ms var(--expo-in) var(--fin, 999s) forwards; }
+
+/* Matière : grain très léger, fil de l'arc de marque d'une scène à l'autre. */
+.grain { position: absolute; inset: -60px; z-index: 8; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  animation: mm-grain .6s steps(3) infinite; }
+@keyframes mm-grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-30px, 20px); } 66% { transform: translate(20px, -25px); } 100% { transform: translate(0, 0); } }
+.fil-arc { position: absolute; left: 96px; right: 96px; top: 1506px; height: 6px; z-index: 6; border-radius: 6px;
+  background: linear-gradient(90deg, #0057BC, #6C23DD, #FF6E7F, #F38B0A, #02AC9C); transform-origin: left; box-shadow: 0 0 18px rgba(108,35,221,.35);
+  animation: mm-trace var(--d, 20s) linear 0s both; }
+
+/* Corps sous les titres des réflexes : plus grand, encre principale. */
+.grille .scene--haut-bas .pile .corps--fort { font-size: 46px; line-height: 1.3; font-weight: 500; color: var(--ink); }
+
+/* ── Mini-scènes d'interface (téléphone générique, aucun logo) ── */
+.grille .support--ecran { flex: 1; min-height: 0; overflow: hidden; position: relative; align-items: center; justify-content: flex-start; max-width: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); mask-image: linear-gradient(to bottom, #000 80%, transparent 100%); }
+.grille .support--ecran .tel { width: 460px; height: 980px; border-radius: 76px; padding: 15px; }
+.grille .support--ecran .ecran { border-radius: 62px; }
+.vibreur { position: relative; }
+.vibre { animation: mm-vibre 70ms linear var(--tv, 999s) 12 alternate both; }
+@keyframes mm-vibre { from { transform: translateX(-7px) rotate(-1.2deg); } to { transform: translateX(7px) rotate(1.2deg); } }
+.ondes { position: absolute; left: 50%; top: 250px; width: 0; height: 0; z-index: 0;
+  animation: mm-apparait 200ms var(--ease) var(--t, 0s) both, mm-disparait 300ms var(--ease) var(--fin, 999s) forwards; }
+.ondes i { position: absolute; left: -200px; top: -200px; width: 400px; height: 400px; border-radius: 50%; border: 6px solid var(--teinte); opacity: 0;
+  animation: mm-onde 1.1s var(--expo-out) infinite; }
+.ondes i:nth-child(2) { animation-delay: .36s; } .ondes i:nth-child(3) { animation-delay: .72s; }
+@keyframes mm-onde { from { transform: scale(.55); opacity: .55; } to { transform: scale(1.6); opacity: 0; } }
+.grille .support--ecran .appel { padding-top: 150px; }
+.grille .support--ecran .appel-boutons { top: 560px; bottom: auto; }
+.grille .support--ecran .tampon { top: 380px; }
+.tampon--doux span { transform: rotate(-4deg); }
+.imprime { animation: mm-imprime 420ms var(--rebond) var(--t, 0s) both, mm-sort 260ms var(--expo-in) var(--fin, 999s) forwards; }
+@keyframes mm-imprime { from { opacity: 0; transform: scale(1.8) rotate(-10deg); } to { opacity: 1; transform: scale(1) rotate(-10deg); } }
+
+.fil--haut { top: 120px; }
+.piece { align-self: flex-start; font-family: var(--f-mono); font-size: 36px; background: #fff; color: var(--ink); padding: 18px 24px; border-radius: 22px; box-shadow: 0 2px 6px rgba(14,17,22,.06); }
+.fiche { position: absolute; left: 22px; right: 22px; top: 420px; padding: 30px; border-radius: 40px; background: rgba(255,255,255,.97); box-shadow: 0 -10px 40px rgba(14,17,22,.14); }
+.glisse-haut { animation: mm-glisse-haut 700ms var(--expo-out) var(--t, 0s) both, mm-sort 260ms var(--expo-in) var(--fin, 999s) forwards; }
+@keyframes mm-glisse-haut { from { opacity: 0; transform: translateY(160px); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+.fiche-tete { display: flex; gap: 24px; align-items: center; }
+.appli-icone { width: 104px; height: 104px; border-radius: 28px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--teinte), var(--teinte-2)); flex: none; }
+.appli-icone svg { width: 58px; height: 58px; }
+.fiche-nom { font-weight: 700; font-size: 40px; color: var(--ink); }
+.fiche-meta { font-size: 36px; color: var(--ink-2); }
+.grille .bouton-ecran--fiche { position: static; display: grid; margin-top: 26px; height: 100px; font-size: 40px; }
+
+.bulle-piege { position: relative; align-self: flex-start; max-width: 92%;
+  animation: mm-monte 650ms var(--expo-out) var(--t, 0s) both, mm-sort-gauche 480ms var(--expo-in) var(--ts, 999s) forwards; }
+@keyframes mm-sort-gauche { to { opacity: 0; transform: translateX(-130%); filter: blur(10px); } }
+.bulle--lien { max-width: 100%; }
+.lien { display: block; margin-top: 10px; font-size: 36px; color: var(--teinte-texte); text-decoration: underline; text-underline-offset: 6px; }
+.tampon-arnaque { position: absolute; left: 50%; top: 50%; margin: -52px 0 0 -170px; width: 340px; height: 104px; display: grid; place-items: center;
+  border: 7px solid var(--stop, #B4231F); border-radius: 18px; color: var(--stop, #B4231F); background: rgba(255,255,255,.9);
+  font-family: var(--f-body); font-weight: 700; font-size: 48px; letter-spacing: .12em; text-transform: uppercase; }
+:root { --stop: #B4231F; }
+
+.pin { position: absolute; inset: 0; padding-top: 120px; text-align: center; }
+.pin-titre { font-weight: 600; font-size: 40px; color: var(--ink); }
+.pin-cases { display: flex; justify-content: center; gap: 22px; margin-top: 30px; }
+.pin-case { position: relative; width: 64px; height: 76px; border-bottom: 5px solid rgba(14,17,22,.2); }
+.pin-chiffre { position: absolute; inset: 0; font-style: normal; font-size: 56px; color: var(--ink);
+  animation: mm-apparait 160ms linear var(--t, 999s) both, mm-disparait 160ms linear var(--tf, 999s) forwards; }
+.pin-point { position: absolute; left: 50%; top: 50%; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: var(--ink);
+  animation: mm-point 240ms var(--rebond) var(--t, 999s) both; }
+@keyframes mm-point { from { transform: scale(0); } to { transform: scale(1); } }
+.pave { display: grid; grid-template-columns: repeat(3, 108px); gap: 18px 30px; justify-content: center; margin-top: 46px; }
+.touche { width: 108px; height: 108px; border-radius: 50%; display: grid; place-items: center; background: rgba(14,17,22,.06); font-size: 46px; color: var(--ink); font-style: normal; }
+.frappe { animation: mm-frappe 300ms var(--ease) var(--tp, 999s) both; }
+@keyframes mm-frappe { 0% { background: rgba(14,17,22,.06); transform: scale(1); } 40% { background: color-mix(in srgb, var(--teinte) 40%, #fff); transform: scale(.9); } 100% { background: rgba(14,17,22,.06); transform: scale(1); } }
+.verrou { position: absolute; left: 50%; top: 250px; width: 300px; height: 300px; margin-left: -150px; border-radius: 50%; display: grid; place-items: center; z-index: 3;
+  color: var(--teinte-texte); background: rgba(255,255,255,.92); box-shadow: 0 30px 70px rgba(14,17,22,.22); backdrop-filter: blur(10px); }
+.verrou svg { width: 170px; height: 170px; overflow: visible; }
+.ferme { animation: mm-imprime-doux 520ms var(--rebond) var(--t, 0s) both, mm-sort 260ms var(--expo-in) var(--fin, 999s) forwards; }
+@keyframes mm-imprime-doux { from { opacity: 0; transform: scale(1.4); } to { opacity: 1; transform: none; } }
+.anse { animation: mm-anse 380ms var(--rebond) calc(var(--t, 0s) + .5s) both; }
+@keyframes mm-anse { from { transform: translateY(-4px); } to { transform: none; } }
+
+.histo { position: absolute; inset: 0; padding: 110px 26px 0; }
+.histo-titre { font-weight: 700; font-size: 44px; color: var(--ink); padding: 0 8px 18px; }
+.histo-liste { animation: mm-defile 1.3s var(--expo-out) var(--t, 0s) both; }
+@keyframes mm-defile { from { transform: translateY(160px); } to { transform: translateY(var(--dy, 0px)); } }
+.histo-ligne { display: flex; justify-content: space-between; align-items: center; gap: 14px; height: 132px; padding: 0 20px; border-bottom: 2px solid rgba(14,17,22,.07); border-radius: 22px; font-size: 36px; color: var(--ink); }
+.histo-montant { font-size: 36px; white-space: nowrap; }
+.surbrille { background-image: linear-gradient(color-mix(in srgb, var(--teinte) 26%, #fff), color-mix(in srgb, var(--teinte) 26%, #fff)); background-repeat: no-repeat; background-size: 0% 100%;
+  animation: mm-surbrille 520ms var(--expo-out) var(--ts, 1s) both; box-shadow: inset 8px 0 0 transparent; }
+@keyframes mm-surbrille { to { background-size: 100% 100%; box-shadow: inset 8px 0 0 var(--teinte); } }
+.pastille-alerte { position: absolute; right: 30px; top: 112px; padding: 10px 22px; border-radius: 999px; background: var(--stop); color: #fff; font-weight: 700; font-size: 36px; }
+
+/* Fenêtre de l'historique : la liste défile SOUS un cadre, pas sous le titre. */
+.histo-fenetre { overflow: hidden; height: 560px; }
+.grille .scene--centre .chiffre-pose { margin-bottom: 40px; }
+
+/* Historique : libellé en haut, montant dessous à droite (le téléphone est étroit) ; pastille
+   d'alerte en mono à côté d'un titre plus court. Grain plus lent : moins de débit vidéo. */
+.histo-ligne { flex-direction: column; align-items: stretch; justify-content: center; gap: 6px; }
+.histo-lib { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.histo-montant { align-self: flex-end; }
+.histo-titre { font-size: 40px; }
+.pastille-alerte { font-family: var(--f-mono); font-size: 30px; letter-spacing: .06em; top: 114px; right: 28px; padding: 8px 18px; }
+.grain { opacity: .055; animation: mm-grain 1.2s steps(2) infinite; }
+
+/* Mots cinétiques : à 0,95 d'interligne, jambages et accents dépassent du masque ; l'entrée et
+   la sortie passent donc aussi par l'opacité (sinon un bout de « p » reste à l'écran). */
+.mm > span { animation: mm-revele-mot 650ms var(--expo-out) var(--t, 0s) both, mm-masque-mot 260ms var(--expo-in) var(--fin, 999s) forwards; }
+@keyframes mm-revele-mot { from { transform: translateY(125%); opacity: 0; } 40% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes mm-masque-mot { to { transform: translateY(-125%); opacity: 0; } }
+/* Écran d'appel resserré : tout tient dans la partie visible du téléphone. */
+.grille .support--ecran .appel { padding-top: 110px; }
+.grille .support--ecran .appel-nom { font-size: 54px; margin-top: 22px; }
+.grille .support--ecran .tampon { top: 330px; }
+.grille .support--ecran .appel-boutons { top: 460px; }
+/* Écran boutique : bulle et pièce jointe d'un seul tenant, fiche plus bas. */
+.piece { white-space: nowrap; }
+.grille .support--ecran .fiche { top: 400px; }
+/* Pastille d'alerte posée DANS la ligne inconnue (coin haut droit), plus sur le titre. */
+.histo-ligne--inconnue { position: relative; }
+.histo-ligne--inconnue .pastille-alerte { top: 14px; right: 14px; }

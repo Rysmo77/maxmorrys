@@ -52,6 +52,35 @@ mono, titre, une ligne de corps, illustration au tiers bas : même position d'un
 Un grand nombre POSÉ qui pulse légèrement : pour un numéro (« 17 ») ou un chiffre clé. Le
 `compteur` (nombre qui défile) est réservé à une quantité ; jamais pour un numéro d'urgence.
 
+## Version 3 « riche et organisé » (29/11/2026) — la grille reste, la profondeur arrive
+Max : v1 chargée mais brouillonne, v2 propre mais plate. La v3 garde la grille et ajoute :
+- **Trois plans par scène** : fond (dégradé de marque animé, ou `"fond": { scene, lieu }` =
+  photo du même univers floutée sous un lavis de la teinte — plus jamais un aplat), plan moyen
+  (téléphone, illustration) qui dérive légèrement, premier plan (texte) fixe et lisible. Les
+  photos plein cadre ont un travelling avant 1,00 → 1,06.
+- **Mini-scènes d'interface** dans un téléphone générique (aucun logo d'opérateur ni de
+  messagerie, noms, montants et numéros manifestement fictifs), via `"ecran"` sur une scène
+  `reflexe` ou `telephone` :
+  | `ecran` | Champs | Ce qui se joue |
+  |---|---|---|
+  | `boutique` | `boutique: { message, fichier, nom, boutique }` | la bulle « installe cette appli » se fait barrer, la fiche de la boutique officielle monte, « Installer » se presse |
+  | `lien` | `lien: { avant[], message, url, tampon }` | un message à lien piégé (« gagne 50 000 F », URL en `.example`) arrive, le tampon s'imprime, le message glisse hors cadre |
+  | `appel` | `appel: { nom, numero, tampon }` | le téléphone vibre, ondes de sonnerie, bouton rouge pressé, nom rayé, tampon |
+  | `pin` | `code` (4 chiffres fictifs) | les touches se pressent, les chiffres deviennent des points, un cadenas se ferme par-dessus |
+  | `historique` | `lignes: [{ libelle, montant, inconnu? }]`, `alerte` | la liste défile, la ligne inconnue s'allume en surbrillance de marque, pastille d'alerte |
+- **Typographie cinétique** : chaque titre se révèle mot par mot (masque) ; le mot entre
+  `[crochets]` prend la teinte et un trait de surligneur qui se trace ; les étiquettes sont des
+  pastilles qui rebondissent ; les numéros mono défilent.
+- **Rythme** : alterne photo plein cadre (ouverture, une respiration au milieu, fin), plan
+  d'interface et plan typographique. Avec `"musique"`, les durées sont arrondies à un nombre
+  entier de temps (`musique/<nom>.json` : BPM et phase) : les coupes tombent sur la musique.
+  Écris des durées de 2,5 à 4,5 s, le générateur les cale.
+- **Matière** : grain léger, cartes en verre dépoli, flou de mouvement, arrivées amorties et
+  sorties rapides, fil de l'arc de marque (4 teintes) qui court d'une scène à l'autre.
+- Superposition voulue (tampon sur un message, cadenas sur un clavier) : `data-recouvre`, déjà
+  posé par le générateur — le vérificateur n'y voit pas une collision.
+Démo de référence : `design/studio/scripts/ton-argent-5-reflexes.json` (v3, 27,9 s, 57 temps à 122 BPM).
+
 ## Champs globaux
 | Champ | Valeurs | Règle |
 |---|---|---|
@@ -101,7 +130,7 @@ Jamais une personne présentée comme un client, un élève ou Max.
 |---|---|---|
 | **Astuce** | 15 s | `titre` (ou `photo`) → `etapes` ou `erreur` → `cta` |
 | **Décryptage** | 20 s | `photo` → `compteur` ou `chiffre` (source) → `etapes` « ce que ça change » → `cta` |
-| **Ton argent** | 25-28 s | `photo` → 5 × `reflexe` (glyphes, un téléphone avec faux appel barré) → `chiffre` « 17 » avec `pulse` → `cta` sur photo — démo : `design/studio/scripts/ton-argent-5-reflexes.json` |
+| **Ton argent** | 25-28 s | `photo` plein cadre → `reflexe` × 3 (écrans `boutique`, `lien`, `appel`) → `photo` respiration → `reflexe` × 2 (`pin`, `historique`) → `chiffre` « 17 » `pulse` → `cta` sur photo — démo : `design/studio/scripts/ton-argent-5-reflexes.json` |
 | **Mythe ou réalité** | 12 s | `titre` → `mythe_realite` → `cta` |
 | **Erreur** | 15 s | `titre` → `erreur` (affiche) → `cta` |
 | **Scène de quartier** | 25 s | `photo` → `telephone` (conversation client) → `erreur` ou `etapes` → `photo` + `cta` |

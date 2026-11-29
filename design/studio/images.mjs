@@ -28,13 +28,17 @@ export const MEDIAS = join(ICI, "medias");
 const API = (process.env.MEDIA_API_URL || "https://media-api.maxmorrys.me").replace(/\/$/, "") + "/internal/generate-image";
 
 /** Prompt anglais, déterministe, d'une photo verticale de Reel. */
-export function promptReel(scene, lieu = "Dakar, Senegal") {
+export function promptReel(scene, lieu = "Dakar, Senegal", { plein = false } = {}) {
   return [
     "Realistic vertical photograph for a short educational social media video.",
     `Scene: ${String(scene).trim().replace(/\.$/, "")}.`,
     `Location: ${String(lieu).trim().replace(/\.$/, "")}, in Dakar, Senegal.`,
     "Any person is fictional, West African, natural and calm, not looking at the camera.",
-    "Soft natural daylight, warm tones, shallow depth of field, 35mm lens, uncluttered composition, generous empty space in the upper third.",
+    // plein : la photo remplit le cadre de bord à bord (ouverture plein cadre réel) ; sinon on
+    // garde un tiers haut dégagé pour le texte.
+    plein
+      ? "Soft natural daylight, warm tones, shallow depth of field, 35mm lens; the scene fills the whole frame edge to edge, rich detail from top to bottom, no blank sky or empty wall."
+      : "Soft natural daylight, warm tones, shallow depth of field, 35mm lens, uncluttered composition, generous empty space in the upper third.",
     "Phones and screens show only abstract shapes. No brand, no shop sign, no mobile money logo.",
   ].join(" ");
 }

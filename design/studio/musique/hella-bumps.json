@@ -1,0 +1,9 @@
+{
+  "titre": "Hella Bumps",
+  "auteur": "The Cynic Project",
+  "licence": "CC0",
+  "bpm": 122.4,
+  "phase": 0.12,
+  "boucleTemps": 44,
+  "mesure": "tempo estimé le 29/11/2026 par autocorrélation de l'enveloppe d'attaque (fenêtres de 10 ms) ; boucle recalée sur 44 temps (11 mesures) pour une jointure sur le temps"
+}

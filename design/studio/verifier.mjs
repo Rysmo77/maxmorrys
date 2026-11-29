@@ -112,12 +112,14 @@ function marquerTextes() {
       garde: el.closest("[data-garde]") !== null,
       illustration: el.closest("[data-illustration]") !== null,
       habillage: el.closest(".progression, .entete-scene, .entete, .pied") !== null,
+      // Superposition voulue (tampon posé sur un message, cadenas sur un clavier) : pas une collision.
+      recouvre: el.closest("[data-recouvre]") !== null,
     });
   }
   for (const el of document.body.querySelectorAll("[data-garde]")) {
     if (el.dataset.vt === undefined) {
       el.dataset.vt = String(textes.length);
-      textes.push({ id: textes.length, texte: "", garde: true, objet: true, habillage: el.closest(".progression, .entete-scene, .entete, .pied") !== null });
+      textes.push({ id: textes.length, texte: "", garde: true, objet: true, recouvre: el.closest("[data-recouvre]") !== null, habillage: el.closest(".progression, .entete-scene, .entete, .pied") !== null });
     }
   }
   return textes;
@@ -157,7 +159,7 @@ function releverGeometrie() {
       }
     }
     const masque = x2 - x1 < 2 || y2 - y1 < 2 || (y2 - y1) < 0.25 * (r.bottom - r.top);
-    out[el.dataset.vt] = { o: visible && !masque ? o : 0, r: [r.left, r.top, r.right, r.bottom].map((v) => Math.round(v)) };
+    out[el.dataset.vt] = { o: visible && !masque ? o : 0, r: [r.left, r.top, r.right, r.bottom].map((v) => Math.round(v)), rc: [x1, y1, x2, y2].map((v) => Math.round(v)) };
   }
   return out;
 }
@@ -200,7 +202,7 @@ function mesurerTextes(ids) {
       const s = getComputedStyle(n);
       const bg = rgba(s.backgroundColor);
       // Le trait qui barre (.barre) est un fond en dégradé décoratif : ce n'est pas le fond du texte.
-      const img = n.classList && n.classList.contains("barre") ? "none" : s.backgroundImage;
+      const img = n.classList && ["barre", "surligne", "surbrille"].some((c) => n.classList.contains(c)) ? "none" : s.backgroundImage;
       if (img && img !== "none") {
         if (/url\(/.test(img)) return { inconnu: true };
         const cs = couleursDe(img);
@@ -335,11 +337,15 @@ export async function verifierCrea({ page, format, duree }) {
       for (let y = x + 1; y < lisibles.length; y++) {
         const [a, b] = [lisibles[x], lisibles[y]];
         if (parente.has(`${a.id}>${b.id}`) || parente.has(`${b.id}>${a.id}`)) continue;
+        if (a.recouvre || b.recouvre) continue;
         const ra = releves[i][a.id];
         const rb = releves[i][b.id];
         if (ra.o < 0.3 || rb.o < 0.3) continue;
-        const ix = Math.min(ra.r[2], rb.r[2]) - Math.max(ra.r[0], rb.r[0]);
-        const iy = Math.min(ra.r[3], rb.r[3]) - Math.max(ra.r[1], rb.r[1]);
+        // Partie VISIBLE (rognée par les ancêtres qui masquent) : une ligne à moitié sortie d'une
+        // fenêtre de défilement ne chevauche que par ce qu'on en voit.
+        const A = ra.rc || ra.r, Bx = rb.rc || rb.r;
+        const ix = Math.min(A[2], Bx[2]) - Math.max(A[0], Bx[0]);
+        const iy = Math.min(A[3], Bx[3]) - Math.max(A[1], Bx[1]);
         // Deux lignes de titre serrées (interligne < 1) se recouvrent par leur
         // boîte de glyphes, pas par leur encre : on tolère 35 % de la hauteur.
         const hMin = Math.min(ra.r[3] - ra.r[1], rb.r[3] - rb.r[1]);
