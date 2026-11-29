@@ -160,3 +160,10 @@ Toute dépense NAYO : devis montré à Max avant, comme pour Higgsfield et Canva
 - **Export PNG NAYO en panne en production** (export payant et brouillon gratuit → 500). La 9:16 recomposée écrase les retouches faites en 4:5 ; titres rognés sans alerte ; directions génériques en mode mock (fonds nuit, vocabulaire de culte).
 - Bien : la charte s'applique d'office, les faits du brief (prix) sont verrouillés, la barrière qualité bloque réellement, l'éditeur direct est riche, les retouches par format sont gratuites.
 - Verdict : **render-card au kit DS** pour les visuels courants ET pour ce post phare (direction « Le test ») ; NAYO à réévaluer après correction de ses 4 défauts. Fichiers : `_bmad-output/growth/crea-158/`.
+
+## 3 quater. Reels animés — le studio vidéo (29/11/2026)
+
+- **Quoi** : `design/studio/` fabrique des Reels et stories en **motion design**, sans rien filmer. Un script JSON (`design/studio/scripts/<slug>.json`) devient une page HTML animée en CSS, filmée image par image par Chrome headless (30 i/s, horloge pilotée : même script, même vidéo) puis encodée par ffmpeg (H.264, BT.709, piste muette). Mode d'emploi : `design/studio/README.md` ; écriture du JSON : `.claude/skills/mm-agent-kader/references/video-motion.md`.
+- **Charte** : socle `design/studio/socle/marque.css` recopié du DS produit (jamais du kit marketing), polices `mobile/assets/fonts/` en local, teinte = territoire. `design/studio/verifier.mjs` bloque emoji, point d'exclamation, lexique interdit, texte < 36 px, contraste, chevauchements et texte sous l'interface du Reel (haut 220 px, bas 420 px, colonne de droite).
+- **Circuit** : rendu → `design/studio/deposer.mjs` (MP4 sur `media.maxmorrys.me/social-videos/`, route `/internal/upload` du Worker media) → ligne `Format_Post = reel` en `prêt_à_valider` avec l'URL dans `Visuels_URLs` → WF-SOCIAL-07 envoie la vidéo puis la carte → ✅ → WF-SOCIAL-05 publie un Reel Instagram (`media_type = REELS`, attente du conteneur) et une vidéo Facebook (`/videos`, `file_url`). WF-SOCIAL-04 ne rend jamais une carte par-dessus un MP4.
+- **Règles** : 1 Reel animé par semaine au plus pour commencer ; ⛔ aucun Reel filmé.

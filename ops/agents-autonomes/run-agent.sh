@@ -61,7 +61,9 @@ DEPOT_POSTS=( "Bash(node scripts/growth/nocodb.mjs create contenus *)" "Bash(nod
 case "$TACHE" in
   veille)          AGENT="🔎 Thierry — veille et Flash du lundi"; TOURS=150; EXTRA=( "${DEPOT_POSTS[@]}" "${WEB[@]}"
                            "Bash(node scripts/growth/nocodb.mjs create idees-posts *)" "${DECIDER[@]}" "Bash(node $B/mm-idees.mjs lier *)" ) ;;
-  lot-social)      AGENT="🗓 Mariam, Salimata & Kader — lot social";     TOURS=200; EXTRA=( "${DEPOT_POSTS[@]}" "${WEB[@]}" "${MOTIFS[@]}" "Bash(node $B/mm-idees.mjs *)" ) ;;
+  lot-social)      AGENT="🗓 Mariam, Salimata & Kader — lot social";     TOURS=200; EXTRA=( "${DEPOT_POSTS[@]}" "${WEB[@]}" "${MOTIFS[@]}" "Bash(node $B/mm-idees.mjs *)"
+                           "Bash(node design/studio/scene.mjs *)" "Bash(node design/studio/rendre.mjs *)" "Bash(node design/studio/verifier.mjs *)"
+                           "Bash(node design/studio/deposer.mjs *)" "Bash(ffmpeg -loglevel error -y -ss *)" "Edit(./design/studio/scripts/**)" "Write(./design/studio/scripts/**)" ) ;;
   article)         AGENT="🗞️ Rédaction — article (jeudi et dimanche)"; TOURS=250; ECRITURE=( "content/blog/**" )
                    EXTRA=( "${WEB[@]}" "Bash(node scripts/growth/blog-lint.mjs *)" "Bash(node scripts/growth/blog-publish.mjs content/blog/*)"
                            "Bash(node $B/mm-firestore.mjs blog *)" "Bash(node $B/mm-firestore.mjs blog)" "${DECIDER[@]}" "${IDEES_USAGE[@]}"
@@ -182,6 +184,8 @@ else
   git -C "$MM_REPO_DIR" reset -q --hard "origin/${MM_BRANCH}"
   git -C "$MM_REPO_DIR" clean -fdq
   [ -d "$MM_STATE_DIR" ] && cp -Rn "$MM_STATE_DIR/." "$MM_REPO_DIR/"
+  # Studio vidéo : dépendances installées hors de la copie (install.sh § 5 bis).
+  [ -e "$MM_REPO_DIR/node_modules" ] || { [ -d "$MM_HOME/studio/node_modules" ] && ln -s "$MM_HOME/studio/node_modules" "$MM_REPO_DIR/node_modules"; }
   log "copie à jour : $(git -C "$MM_REPO_DIR" log -1 --format='%h %s' | cut -c1-90)"
 fi
 

@@ -35,8 +35,11 @@ const DONNEES = {
   signes: (s) => (s.signes || s.etapes || []).length >= 2,
   conversation: (s) => (s.messages || []).filter((m) => m && m.texte).length >= 2,
 };
-// Vidéo courte : un script à tourner, pas une carte. Déposée en `planifié` (WF-SOCIAL-04 ne la
-// rend pas) ; Max filme, pose la vidéo dans Visuels_URLs, puis valide.
+// Reel ANIMÉ (29/11/2026) : rendu par le studio vidéo (design/studio, motion design, rien à filmer),
+// déposé sur media.maxmorrys.me (design/studio/deposer.mjs) ; l'URL .mp4 est le visuel. Le post
+// part directement en `prêt_à_valider` (le visuel est complet ; WF-SOCIAL-04 ne rend jamais une
+// carte par-dessus un MP4) et Max le valide sur sa carte Telegram comme un autre post.
+// ⛔ Aucun Reel FILMÉ : Max n'a pas le temps de tourner (04/11/2026).
 const VIDEO = ['reel', 'short'];
 const REQUIS = ['Titre', 'Thematique', 'Pilier', 'Serie', 'Offre', 'Cible', 'Reseau', 'Format_Post', 'Date_Publication_Prevue', 'Brief', 'Texte', 'Visual_Strategy', 'Gabarit', 'Slides_JSON', 'Status'];
 const mots = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length;
@@ -50,14 +53,16 @@ const videos = [];
 
 rows.forEach((r, i) => {
   if (VIDEO.includes(String(r.Format_Post))) {
-    if (r.Status !== 'planifié') ko(r, i, `vidéo courte : Status « planifié » attendu (le rendu automatique ferait une image), pas « ${r.Status} »`);
+    if (r.Status !== 'prêt_à_valider') ko(r, i, `Reel animé : Status « prêt_à_valider » attendu (la vidéo est le visuel), pas « ${r.Status} »`);
     if (r.Id !== undefined) ko(r, i, 'porte un Id : une création ne doit pas viser une ligne existante');
+    let urls = []; try { urls = JSON.parse(r.Visuels_URLs || '[]'); } catch (e) { urls = []; }
+    if (!Array.isArray(urls) || urls.length !== 1 || !/^https:\/\/media\.maxmorrys\.me\/social-videos\/[^/]+\.mp4$/.test(String(urls[0]))) {
+      ko(r, i, 'Reel animé : Visuels_URLs doit être ["https://media.maxmorrys.me/social-videos/….mp4"] — rends-le (node design/studio/scene.mjs <script.json> --rendre) puis dépose-le (node design/studio/deposer.mjs <mp4>)');
+    }
     const b = String(r.Brief || '');
-    const plans = (b.match(/^\s*PLAN\s*\d/gim) || []).length;
-    if (plans < 3) ko(r, i, `vidéo courte : ${plans} plan(s) dans Brief (au moins 3 lignes « PLAN 1 (0-3 s) : … »)`);
-    const duree = /(\d{2})\s*s\b/.exec(b.match(/DUR[ÉE]E[^\n]*/i)?.[0] || '');
-    if (!duree || +duree[1] < 15 || +duree[1] > 30) ko(r, i, 'vidéo courte : une ligne « DURÉE : 15 à 30 s » est attendue dans Brief');
-    if (!String(r.Texte || '').trim()) ko(r, i, 'vidéo courte : légende (Texte) vide');
+    if (!/design\/studio\/scripts\/[a-z0-9-]+\.json/.test(b)) ko(r, i, 'Reel animé : Brief doit citer son script (design/studio/scripts/<slug>.json)');
+    if (/\b(tourn(e|er|age)|film(e|er)|face\s*cam(é|e)ra|caméra|vlog)\b/i.test(b + ' ' + String(r.Visual_Strategy || ''))) ko(r, i, 'Reel FILMÉ : refusé, Max ne tourne pas — seul un Reel animé par le studio est accepté');
+    if (!String(r.Texte || '').trim()) ko(r, i, 'Reel animé : légende (Texte) vide');
     videos.push(r);
     return;
   }
@@ -155,13 +160,13 @@ for (const res of ['fb', 'ig']) {
   for (const r of stories) cs[r.Gabarit || '(vide)'] = (cs[r.Gabarit || '(vide)'] || 0) + 1;
   // Stories : 3 au plus par semaine, réponses « en message » (décision de Max, 04/11/2026).
   if (lundi && stories.length >= 2 && Object.keys(cs).length < 2) defauts.push(`variété des stories : une seule famille pour ${stories.length} stories (au moins 2 : quiz, question, mythe_realite, signes, erreur…)`);
-  // Pas de Reel obligatoire : Max n'a pas le temps de tourner (04/11/2026). Un script reste accepté s'il est demandé.
-  if (lundi && videos.length > 0) defauts.push(`vidéo courte : ${videos.length} script(s) de Reel alors que Max ne tourne pas (04/11/2026) — retire-les sauf demande explicite`);
+  // Reels animés : 1 par semaine au plus pour commencer (29/11/2026). Aucun n'est obligatoire.
+  if (videos.length > 1) defauts.push(`Reels animés : ${videos.length} dans le lot (1 au plus par semaine pour commencer)`);
 }
 
 const nPosts = posts.length, nStories = rows.filter((r) => r.Format_Post === 'story').length;
 const nOffre = posts.filter(({ r }) => r.Serie === 'OFFRE').length;
-console.log(`${nPosts} post(s), ${nStories} story(ies), ${videos.length} vidéo(s) courte(s), ${nOffre} OFFRE`);
+console.log(`${nPosts} post(s), ${nStories} story(ies), ${videos.length} Reel(s) animé(s), ${nOffre} OFFRE`);
 if (lundi && (nPosts < 8 || nPosts > 10)) defauts.push(`cadence : ${nPosts} posts (attendu 8 à 10)`);
 if (nStories > 3) defauts.push(`cadence : ${nStories} stories (3 au plus par semaine, décision du 04/11/2026)`);
 if (nOffre > 1) defauts.push(`${nOffre} OFFRE (1 au plus par semaine, décision du 04/11/2026)`);

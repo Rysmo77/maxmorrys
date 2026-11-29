@@ -202,6 +202,11 @@ async function handleDelete(
  */
 const INTERNAL_PREFIX = 'social-cards/';
 const INTERNAL_MAX_BYTES = 10 * 1024 * 1024;
+// Reels animés du studio vidéo (design/studio, 29/11/2026) : MP4 seulement, préfixe à part.
+// 40 Mo laissent de la marge (un Reel de 16 s pèse ≈ 2 Mo) sans ouvrir la porte à des fichiers
+// lourds ; Meta exige une URL publique pour `video_url`.
+const INTERNAL_VIDEO_PREFIX = 'social-videos/';
+const INTERNAL_VIDEO_MAX_BYTES = 40 * 1024 * 1024;
 
 async function handleInternalUpload(
   req: Request,
@@ -216,15 +221,17 @@ async function handleInternalUpload(
   }
 
   const contentType = req.headers.get('Content-Type') ?? '';
-  if (!contentType.startsWith('image/')) {
+  const video = contentType === 'video/mp4';
+  if (!contentType.startsWith('image/') && !video) {
     return json({ error: `Type de fichier non autorisé : ${contentType}` }, 415, cors);
   }
-  if (Number(req.headers.get('Content-Length') ?? '0') > INTERNAL_MAX_BYTES) {
+  if (Number(req.headers.get('Content-Length') ?? '0') > (video ? INTERNAL_VIDEO_MAX_BYTES : INTERNAL_MAX_BYTES)) {
     return json({ error: 'Fichier trop volumineux' }, 413, cors);
   }
 
-  const extension = contentType === 'image/jpeg' ? 'jpg' : contentType.slice('image/'.length);
-  const key = `${INTERNAL_PREFIX}${crypto.randomUUID()}.${extension.replace(/[^a-z0-9]/g, '') || 'png'}`;
+  const key = video
+    ? `${INTERNAL_VIDEO_PREFIX}${crypto.randomUUID()}.mp4`
+    : `${INTERNAL_PREFIX}${crypto.randomUUID()}.${(contentType === 'image/jpeg' ? 'jpg' : contentType.slice('image/'.length)).replace(/[^a-z0-9]/g, '') || 'png'}`;
 
   try {
     await env.BUCKET.put(key, req.body, {

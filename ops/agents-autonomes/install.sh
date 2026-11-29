@@ -144,6 +144,9 @@ ranger "$ICI/secrets/marketing.key" marketing.key 1
 
 etape "Environnement $ETC/env"
 RKEY="$( [ -r "$RENDER_ENV" ] && sed -n 's/^RENDER_KEY=//p' "$RENDER_ENV" | tail -1 || true)"
+# Clé de dépôt des Reels animés (design/studio/deposer.mjs → Worker media /internal/upload).
+MKEY="$( [ -r "$RENDER_ENV" ] && sed -n 's/^MEDIA_INTERNAL_KEY=//p' "$RENDER_ENV" | tail -1 || true)"
+CHROME_VPS="$(command -v chrome-headless-shell || true)"
 umask 027
 TMP="$(mktemp "$ETC/.env.XXXXXX")"
 {
@@ -156,6 +159,9 @@ TMP="$(mktemp "$ETC/.env.XXXXXX")"
   echo "NAYO_RENDER_LOCAL=1"
   echo "NAYO_RENDER_URL=http://127.0.0.1:8787/render"
   [ -n "$RKEY" ] && echo "RENDER_KEY=$RKEY"
+  echo "# Studio vidéo (Reels animés, design/studio) : Chrome headless et clé de dépôt."
+  [ -n "$CHROME_VPS" ] && echo "MM_CHROME_PATH=$CHROME_VPS"
+  [ -n "$MKEY" ] && echo "MEDIA_INTERNAL_KEY=$MKEY"
   echo "# Secrets des outils (absents → l'outil le dit, la mission le rapporte)."
   echo "GOOGLE_APPLICATION_CREDENTIALS=$ETC/firebase-sa.json"
   echo "MM_GSC_SA=$ETC/gsc-sa.json"
@@ -164,6 +170,22 @@ TMP="$(mktemp "$ETC/.env.XXXXXX")"
 chown root:"$USR" "$TMP"; chmod 640 "$TMP"; mv -f "$TMP" "$ETC/env"
 umask 022
 ok "écrit (root:$USR 640, jeton NocoDB non affiché)"
+
+# ── 5 bis. Studio vidéo : dépendances hors de la copie jetable ─────────────────
+# run-agent.sh remet la copie à zéro (git reset --hard + git clean -fd) : node_modules, ignoré
+# par git, y survit, mais l'installer là tirerait tout le package.json du site. On installe
+# seulement ce que le studio importe (puppeteer-core, sharp) dans /opt/mm-agents/studio, et un
+# lien node_modules dans la copie (les imports ESM ignorent NODE_PATH ; run-agent.sh le recrée).
+etape "Studio vidéo (Reels animés)"
+STUDIO=$MM_HOME/studio
+install -d -o root -g root -m 755 "$STUDIO"
+if [ ! -d "$STUDIO/node_modules/puppeteer-core" ] || [ ! -d "$STUDIO/node_modules/sharp" ]; then
+  printf '{ "name": "mm-studio-deps", "private": true, "dependencies": { "puppeteer-core": "24.43.1", "sharp": "0.34.5" } }\n' > "$STUDIO/package.json"
+  (cd "$STUDIO" && PUPPETEER_SKIP_DOWNLOAD=1 npm install --omit=dev --no-audit --no-fund --loglevel=error) && ok "puppeteer-core et sharp installés dans $STUDIO"
+else ok "dépendances déjà présentes dans $STUDIO"; fi
+[ -e "$COPIE/node_modules" ] || sudo -u "$USR" ln -s "$STUDIO/node_modules" "$COPIE/node_modules"
+command -v ffmpeg >/dev/null && ok "ffmpeg : $(ffmpeg -version | head -1 | cut -d' ' -f1-3)" || printf '  ⚠ ffmpeg absent : le studio ne pourra pas encoder\n'
+[ -n "$CHROME_VPS" ] && ok "Chrome headless : $CHROME_VPS" || printf '  ⚠ chrome-headless-shell absent : le studio ne pourra pas rendre\n'
 
 # ── 6. Unités systemd ───────────────────────────────────────────────────────────
 etape "Unités systemd"

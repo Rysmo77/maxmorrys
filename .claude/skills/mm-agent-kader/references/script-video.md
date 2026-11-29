@@ -1,34 +1,46 @@
-# Script de Reel ou de Story vidéo (15 à 30 s)
+# Reel animé (motion design), 7 à 20 s — rien à filmer
 
-**Réussite :** Max peut tourner la vidéo seul, au téléphone, en moins de 20 minutes, sans matériel ni figurant, et elle apprend une chose concrète dès les 3 premières secondes.
+**Réussite :** un Reel qui apprend une chose concrète dès les 2 premières secondes, entièrement
+produit par le studio vidéo (`design/studio/`) aux couleurs du site, sans que Max ait à tourner,
+monter ou poser sa voix.
 
-## Contraintes de tournage
-- Un lieu, la lumière du jour, le téléphone tenu ou posé ; Max face caméra, ou ses mains et l'écran de son téléphone. Aucun figurant, aucun client, aucune enseigne identifiable sans accord.
-- Sous-titres incrustés au montage (beaucoup regardent sans le son), en phrases courtes ; aucun emoji dans les sous-titres.
-- Musique : seulement celle proposée par l'application au moment de publier (droits) ; jamais une musique ajoutée au montage.
-- Aucun chiffre sans source, aucun prix de mémoire, paiement cité en entier (Wave, Orange Money ou carte).
+> ⛔ **Aucun Reel FILMÉ** : Max n'a pas le temps de tourner (décision du 04/11/2026). Le studio
+> (29/11/2026) lève l'objection : la vidéo est une page animée filmée image par image. Un script
+> qui demande un tournage, une caméra ou Max face caméra est refusé par `qa-lot.mjs`.
 
-## Formes qui marchent
-| Forme | Accroche (0-3 s) | Corps | Fin |
-|---|---|---|---|
-| **Le réglage en 20 s** | « Ce réglage WhatsApp, active-le ce soir. » | écran filmé, 3 gestes | « Enregistre pour le refaire. » |
-| **L'erreur en 2 temps** | « Tu fais ça ? » (l'erreur montrée) | « Fais plutôt ça » (la bonne version) | « Envoie-le à un ami commerçant. » |
-| **Mythe en 15 s** | « On t'a dit qu'il faut poster tous les jours ? » | la réalité, une raison | « Mythe ou réalité, dis-moi en commentaire. » |
-| **Le mot du digital** | le mot à l'écran, Max le prononce | définition en une phrase + exemple d'ici | « Tu connaissais ? » |
-| **La conversation jouée** | « Le client écrit : "C'est combien ?" » | la mauvaise réponse, puis la bonne | « Copie-colle ma réponse. » |
+## La chaîne, de l'idée au post
+1. **Le script JSON** dans `design/studio/scripts/<slug>.json` — mode d'emploi complet, types de
+   scène et exemples : `video-motion.md` (même dossier).
+2. **Le rendu** : `node design/studio/scene.mjs design/studio/scripts/<slug>.json --rendre`.
+   Le vérificateur passe d'abord (emoji, point d'exclamation, lexique de la charte, contraste,
+   taille de texte, chevauchements, zone de l'interface du Reel) : un défaut bloquant = corriger
+   le JSON et relancer. Sortie : `_bmad-output/growth/videos/<date>-<slug>/story.mp4` (+ affiche).
+3. **Le regard** : extraire 3 images clés (`ffmpeg -ss <s> -i story.mp4 -frames:v 1 f.png`) et les
+   lire. Le texte tient-il dans la zone ? Chaque scène se lit-elle en entier ? Sinon, raccourcir.
+4. **Le dépôt du fichier** : `node design/studio/deposer.mjs <story.mp4>` → `URL=https://media.maxmorrys.me/social-videos/….mp4`.
+5. **Le post** (NocoDB `Contenus`, via `nocodb.mjs create contenus`) :
+   - `Format_Post = reel`, `Reseau = ig` (le même Reel peut avoir une ligne `fb`), un créneau du soir ;
+   - **`Status = prêt_à_valider`** (la vidéo est le visuel complet ; WF-SOCIAL-04 ne rend jamais une
+     carte par-dessus un MP4) ;
+   - `Visuels_URLs = ["<URL du MP4>"]` ;
+   - `Brief` = le chemin du script (`design/studio/scripts/<slug>.json`) et ses sources ;
+   - `Texte` = la légende (`10-community-management.md` : accroche, 1 à 3 emojis, un seul appel à
+     l'action), `Hashtags` selon le réseau ; `Slides_JSON` et `Gabarit` vides.
+   Max reçoit la vidéo puis la carte sur Telegram (WF-SOCIAL-07) et valide ; WF-SOCIAL-05 publie un
+   Reel Instagram et une vidéo Facebook.
 
-## Format de dépôt (NocoDB `Contenus`)
-- `Format_Post = reel`, `Reseau = ig` (Facebook accepte aussi les Reels), **`Status = planifié`**, `Date_Publication_Prevue` = un créneau du soir.
-- `Brief` = le script, avec obligatoirement :
-  ```
-  DURÉE : 25 s
-  LIEU : bureau, lumière du jour · MATÉRIEL : téléphone, trépied si possible
-  PLAN 1 (0-3 s) : … — à l'écran : « … » — Max dit : « … »
-  PLAN 2 (3-12 s) : …
-  PLAN 3 (12-22 s) : …
-  PLAN 4 (22-25 s) : appel à l'action — « … »
-  SOUS-TITRES : oui, phrases de 6 mots au plus
-  ```
-- `Texte` = la légende (règles de `10-community-management.md` : accroche, 1 à 3 emojis, un seul appel à l'action), `Hashtags` selon le réseau.
-- `Slides_JSON` et `Gabarit` : vides. `Visuels_URLs` : vide — Max y pose l'URL de la vidéo après tournage, puis valide.
-- `qa-lot.mjs` vérifie le statut, la ligne DURÉE (15 à 30 s) et au moins 3 lignes PLAN.
+## Formes qui marchent (et leurs scènes)
+| Forme | Scènes | Fin |
+|---|---|---|
+| **Le réglage en 3 gestes** | `titre` → `etapes` → `cta` | « Enregistre ce Reel » |
+| **L'erreur en 2 temps** | `titre` → `erreur` (affiche) → `cta` | « Envoie-le à un ami commerçant » |
+| **Mythe ou réalité** | `titre` → `mythe_realite` → `cta` | « Dis-moi en commentaire » |
+| **Le chiffre décrypté** | `chiffre` (source !) → `etapes` « ce que ça change » → `cta` | « Enregistre pour plus tard » |
+| **Le duel** | `titre` → `comparatif` → `cta` | « Toi, c'est A ou B ? » |
+| **Le quiz** | `quiz` (réponse révélée à mi-scène) → `cta` | « Tu avais trouvé ? » |
+
+## Règles
+- 1 Reel animé par semaine au plus pour commencer (`qa-lot.mjs` le compte).
+- Les faits viennent d'une source datée (citée dans `sources` et dans `Brief`) ; un prix se lit dans
+  le code ; aucune preuve sociale chiffrée ; aucun client identifiable.
+- La musique se choisit dans l'appli au moment de publier ; le MP4 porte une piste muette.

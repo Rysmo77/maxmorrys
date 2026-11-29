@@ -6,7 +6,7 @@
 1. **Jamais la même famille deux fois de suite sur un même réseau** (posts, dans l'ordre des dates).
 2. **Au plus 25 % de la semaine** pour une famille (2 posts sur 8 à 10).
 3. **Au moins 6 familles distinctes** pour 9-10 posts (5 pour 6-8).
-4. ⛔ **Pas de Reel** : Max n'a pas le temps de tourner (04/11/2026). Aucun script vidéo dans les lots, sauf demande explicite.
+4. ⛔ **Pas de Reel FILMÉ** (Max ne tourne pas, 04/11/2026). ✅ **Reel animé par le studio vidéo autorisé** (29/11/2026) : 1 par semaine au plus pour commencer, conçu par Kader (`mm-agent-kader/references/script-video.md`, `video-motion.md`), rendu par `design/studio`, déposé en `prêt_à_valider` avec son MP4.
 5. **Stories** : au moins 2 familles pour les 3 stories ; aucun rappel d'offre.
 6. Chaque nouvelle famille exige ses données dans `Slides_JSON` (sinon render-card retombe sur l'affiche, et `qa-lot` le refuse) : `docs/growth-kb/11-visuels-nayo.md` § 3 ter.
 
@@ -16,4 +16,4 @@
 - **Max** choisit sur planche les formats qui entrent en rotation.
 
 ## Paragraphe à ajouter à la mission `lot-social` (fichier tenu par le chantier « idées de posts »)
-> **Variété des formats (décision de Max, 04/11/2026).** Choisis la famille de chaque post par le geste attendu du lecteur (répertoire : `.claude/skills/mm-agent-kader/references/repertoire-formats.md`) : jamais la même famille deux fois de suite sur un réseau, au plus 25 % de la semaine pour une famille, au moins 6 familles pour 9-10 posts, au moins 2 familles pour les 3 stories (au plus) de la semaine. Puise d'abord dans les familles les moins utilisées des deux semaines précédentes (`mythe_realite`, `comparatif`, `erreur`, `quiz`, `signes`, `conversation`), avec leurs données dans `Slides_JSON` (`docs/growth-kb/11-visuels-nayo.md` § 3 ter). ⛔ Pas de Reel : Max n'a pas le temps de tourner (04/11/2026). `qa-lot.mjs --semaine <lundi>` doit passer sans défaut avant tout dépôt.
+> **Variété des formats (décision de Max, 04/11/2026).** Choisis la famille de chaque post par le geste attendu du lecteur (répertoire : `.claude/skills/mm-agent-kader/references/repertoire-formats.md`) : jamais la même famille deux fois de suite sur un réseau, au plus 25 % de la semaine pour une famille, au moins 6 familles pour 9-10 posts, au moins 2 familles pour les 3 stories (au plus) de la semaine. Puise d'abord dans les familles les moins utilisées des deux semaines précédentes (`mythe_realite`, `comparatif`, `erreur`, `quiz`, `signes`, `conversation`), avec leurs données dans `Slides_JSON` (`docs/growth-kb/11-visuels-nayo.md` § 3 ter). ⛔ Pas de Reel filmé ; un Reel animé par le studio vidéo (1 par semaine au plus) est permis : `mm-agent-kader/references/script-video.md`. `qa-lot.mjs --semaine <lundi>` doit passer sans défaut avant tout dépôt.

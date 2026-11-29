@@ -22,7 +22,7 @@ Justifie chaque déclinaison en une demi-ligne dans `Notes`. Critères :
 - **lettre** — utile à tous les abonnés ou lié à un temps fort ; une alerte (arnaque, changement d'outil) ou une coulisse s'y prête bien.
 - **lecon** — une situation locale concrète qui illustrerait une leçon d'une formation **publiée** ; jamais une leçon nouvelle.
 - **story** — le sujet se joue (question A/B, quiz, mythe ou réalité) avec une réponse **en message** ; 3 stories au plus par semaine.
-- ⛔ **reel** : ne plus le proposer (Max ne tourne pas, 04/11/2026).
+- **reel** — Reel ANIMÉ par le studio vidéo (motion design, rien à filmer, 29/11/2026) : un sujet qui tient en 3 ou 4 écrans (un réglage, une erreur et sa correction, un mythe, un chiffre sourcé). ⛔ Jamais un sujet qui demande de filmer Max ou un lieu.
 - Par défaut : le format principal de l'idée seulement. Mieux vaut deux déclinaisons justes que sept forcées.
 ⛔ Jamais `Statut: "retenu"` : l'outil le refuse, c'est le bouton de Max qui retient.
 

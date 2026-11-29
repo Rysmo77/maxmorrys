@@ -1,0 +1,159 @@
+/* Studio vidéo Max-Morrys — le socle de marque.
+
+   Les couleurs, rayons et courbes sont RECOPIÉS du design system PRODUIT
+   (src/design-system/css/tokens/colors.css, radius.css, motion.css), jamais du kit
+   marketing (Max-Morrys_BrandKit_Complet/…/brand-tokens.json : autres couleurs, autres
+   polices). Si une valeur change là-bas, elle change ici : ce fichier ne choisit aucune
+   couleur. Les quatre teintes portent chacune un TERRITOIRE : bleu « Je te forme »,
+   orange « Je t'informe », violet « Je te transforme », teal « Je te digitalise ». La
+   teinte d'une créa est donc une information, pas un goût.
+
+   Le canevas fait 1080 px de large quand un téléphone en affiche ≈ 390 : un pixel
+   d'interface vaut ≈ 2,5 pixels de créa (--k). Le rendu visuel suit les stories déjà
+   validées par Max (render-card, kit « ds ») : dégradé pastel du territoire en haut,
+   sourcil mono en capitales, titre Fraunces 900 avec un mot accentué, cartes blanches.
+
+   Mode d'emploi : design/studio/README.md. */
+
+/* ── Polices : les fichiers du dépôt (mobile/assets/fonts, OFL), jamais un CDN ─── */
+@font-face { font-family: "Fraunces"; src: url("../../../mobile/assets/fonts/Fraunces_900Black.ttf") format("truetype"); font-weight: 900; font-display: block; }
+@font-face { font-family: "Fraunces"; src: url("../../../mobile/assets/fonts/Fraunces_700Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../../../mobile/assets/fonts/SchibstedGrotesk_400Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../../../mobile/assets/fonts/SchibstedGrotesk_500Medium.ttf") format("truetype"); font-weight: 500; font-display: block; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../../../mobile/assets/fonts/SchibstedGrotesk_600SemiBold.ttf") format("truetype"); font-weight: 600; font-display: block; }
+@font-face { font-family: "Schibsted Grotesk"; src: url("../../../mobile/assets/fonts/SchibstedGrotesk_700Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../../mobile/assets/fonts/JetBrainsMono_400Regular.ttf") format("truetype"); font-weight: 400; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../../mobile/assets/fonts/JetBrainsMono_700Bold.ttf") format("truetype"); font-weight: 700; font-display: block; }
+
+:root {
+  --k: 2.5;
+
+  /* colors.css */
+  --mm-bleu: #0057BC; --mm-orange: #F38B0A; --mm-violet: #6C23DD; --mm-teal: #02AC9C; --mm-corail: #FF6E7F;
+  --mm-teal-t: #00695E; --mm-orange-t: #8A4B00; --mm-violet-t: #5A17BE;
+  --mm-bleu-n: #6FB1FF; --mm-violet-n: #B98CFF; --mm-orange-n: #FFB24D; --mm-teal-n: #3FD9C6;
+  --ink: #0E1116; --ink-2: #5A6472; --ink-3: #98A1AE;
+  --paper: #FFFFFF; --paper-2: #F5F7F9; --paper-3: #EDF0F4; --line: #E2E7EC;
+  --night: #0A0D11; --night-2: #0B0E13; --night-3: #0F151B;
+  --g-forme-1: #D6E8FF; --g-forme-2: #E4D8FF;
+  --g-informe-1: #FFE6BC; --g-informe-2: #FFD2D6;
+  --g-transforme-1: #E5D8FF; --g-transforme-2: #D2E4FF;
+  --g-digitalise-1: #BEF2EA; --g-digitalise-2: #D8ECFF;
+
+  /* radius.css, en pixels d'interface × --k */
+  --r-m: calc(16px * var(--k)); --r-l: calc(24px * var(--k)); --r-xl: calc(30px * var(--k)); --r-pill: 999px;
+
+  /* motion.css : mêmes courbes, rythme de lecture vidéo (plus lent que l'interface). */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --v-court: 320ms; --v-entree: 700ms; --v-lent: 1100ms;
+  --decalage: 120ms;
+
+  /* Typographie, en pixels de canevas. Plancher vérifié : 36 px (≈ 13 px sur 390). */
+  --t-geant: 150px; --t-titre: 112px; --t-sous-titre: 68px; --t-corps: 46px; --t-legende: 40px; --t-sourcil: 36px;
+  --f-display: "Fraunces", Georgia, serif;
+  --f-body: "Schibsted Grotesk", -apple-system, system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", Menlo, monospace;
+
+  /* Territoire par défaut : forme. Une classe .t-<territoire> sur <body> le change. */
+  --teinte: var(--mm-bleu); --teinte-texte: var(--mm-bleu); --teinte-2: var(--mm-violet);
+  --pastel-1: var(--g-forme-1); --pastel-2: var(--g-forme-2);
+}
+.t-forme      { --teinte: var(--mm-bleu);   --teinte-texte: var(--mm-bleu);     --teinte-2: var(--mm-violet); --pastel-1: var(--g-forme-1);      --pastel-2: var(--g-forme-2); }
+.t-informe    { --teinte: var(--mm-orange); --teinte-texte: var(--mm-orange-t); --teinte-2: var(--mm-corail); --pastel-1: var(--g-informe-1);    --pastel-2: var(--g-informe-2); }
+.t-transforme { --teinte: var(--mm-violet); --teinte-texte: var(--mm-violet-t); --teinte-2: var(--mm-bleu);   --pastel-1: var(--g-transforme-1); --pastel-2: var(--g-transforme-2); }
+.t-digitalise { --teinte: var(--mm-teal);   --teinte-texte: var(--mm-teal-t);   --teinte-2: var(--mm-bleu);   --pastel-1: var(--g-digitalise-1); --pastel-2: var(--g-digitalise-2); }
+
+/* ── Le canevas ─────────────────────────────────────────────────────────── */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; }
+body {
+  position: relative;
+  font-family: var(--f-body); font-size: var(--t-corps); line-height: 1.38; color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-kerning: normal;
+}
+.format-story { width: 1080px; height: 1920px; }
+.format-feed  { width: 1080px; height: 1350px; }
+
+/* Le fond : le dégradé pastel du territoire en haut, qui s'éteint sur le papier. */
+.fond {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(900px 700px at 15% -5%, color-mix(in srgb, var(--teinte) 55%, var(--pastel-1)), transparent 70%),
+    radial-gradient(900px 760px at 100% 0%, color-mix(in srgb, var(--teinte-2) 45%, var(--pastel-2)), transparent 72%),
+    radial-gradient(1100px 900px at 50% 40%, var(--pastel-2), transparent 75%),
+    linear-gradient(180deg, transparent 55%, var(--paper) 82%),
+    var(--paper);
+}
+.calque { position: absolute; z-index: 1; }
+
+/* L'en-tête : logo sur pastille blanche + nom, et le territoire en mono. */
+.entete { left: 80px; right: 80px; top: 240px; display: flex; align-items: center; justify-content: space-between; }
+.bloc-marque { display: flex; align-items: center; gap: 22px; }
+.pastille { width: 84px; height: 84px; border-radius: 24px; background: #fff; display: grid; place-items: center; box-shadow: 0 6px 18px rgba(14,17,22,.12); }
+.pastille img { width: 70px; height: 70px; display: block; }
+.nom-marque { font-family: var(--f-display); font-weight: 900; font-size: 46px; letter-spacing: -0.01em; color: var(--ink); }
+.territoire { font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; text-transform: uppercase; color: var(--teinte-texte); }
+
+/* ── Typographie ────────────────────────────────────────────────────────── */
+.sourcil { font-family: var(--f-mono); font-weight: 700; font-size: var(--t-sourcil); letter-spacing: .14em; text-transform: uppercase; color: var(--teinte-texte); }
+.titre-geant, .titre, .sous-titre, .chiffre { font-family: var(--f-display); font-weight: 900; text-transform: none; text-wrap: balance; color: var(--ink); }
+.titre-geant { font-size: var(--t-geant); line-height: .98; letter-spacing: -0.03em; }
+.titre       { font-size: var(--t-titre); line-height: 1.02; letter-spacing: -0.025em; }
+.sous-titre  { font-size: var(--t-sous-titre); line-height: 1.08; letter-spacing: -0.015em; font-weight: 700; }
+.chiffre     { font-size: 360px; line-height: .9; letter-spacing: -0.04em; color: var(--teinte-texte); font-variant-numeric: tabular-nums; }
+.accent      { color: var(--teinte-texte); }
+.corps       { font-size: var(--t-corps); font-weight: 400; color: var(--ink-2); text-wrap: pretty; }
+.corps--fort { color: var(--ink); font-weight: 600; }
+.legende     { font-size: var(--t-legende); font-weight: 500; color: var(--ink-2); }
+.mono        { font-family: var(--f-mono); }
+
+/* ── Composants ─────────────────────────────────────────────────────────── */
+.carte { background: rgba(255,255,255,.92); border-radius: var(--r-l); box-shadow: 0 3px 8px rgba(14,17,22,.05), 0 20px 50px rgba(14,17,22,.08); padding: 44px 48px; }
+.carte--teinte { background: color-mix(in srgb, var(--pastel-1) 70%, #fff); }
+.carte--nuit { background: var(--ink); color: #fff; }
+.carte--nuit .corps, .carte--nuit .legende { color: rgba(255,255,255,.78); }
+.etape { display: flex; gap: 34px; align-items: flex-start; }
+.etape .num { font-family: var(--f-mono); font-weight: 700; font-size: 48px; color: var(--teinte-texte); flex: none; padding-top: 2px; }
+.etape .txt { font-size: 50px; line-height: 1.25; font-weight: 500; color: var(--ink); }
+.etiquette { font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+.croix, .coche { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+.croix { background: var(--ink); }
+.coche { background: var(--teinte); }
+.croix svg, .coche svg { width: 36px; height: 36px; }
+/* Le bouton : UN par créa, encre pleine (action primaire du DS), libellé blanc. */
+.bouton { display: inline-flex; align-items: center; gap: 22px; height: 128px; padding: 0 60px; border-radius: var(--r-pill); background: var(--ink); color: #fff; font-family: var(--f-body); font-size: 48px; font-weight: 600; white-space: nowrap; box-shadow: 0 18px 40px rgba(14,17,22,.22); }
+.bouton::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--teinte); flex: none; }
+.pied { left: 80px; right: 80px; bottom: 424px; font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+
+/* Une lueur décorative de la teinte, floue. */
+.lueur { position: absolute; z-index: 0; width: var(--taille, 700px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, var(--teinte), transparent 68%); filter: blur(40px); opacity: var(--opacite, .28); pointer-events: none; }
+
+/* ═══ MOUVEMENT ═══════════════════════════════════════════════════════════
+   Chaque primitive lit --t (entrée, en secondes depuis 0) et --fin (début de la
+   sortie). Tout part du chargement : le rendu pilote le temps par
+   Animation.currentTime. AUCUNE animation déclenchée par du JavaScript. */
+.monte  { animation: mm-monte var(--v-entree) var(--ease-out) var(--t, 0s) both, mm-sort var(--v-court) var(--ease) var(--fin, 999s) forwards; }
+.arrive { animation: mm-arrive var(--v-lent) var(--ease-out) var(--t, 0s) both, mm-sort var(--v-entree) var(--ease) var(--fin, 999s) forwards; }
+.ligne  { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
+.ligne > span { display: inline-block; animation: mm-revele var(--v-entree) var(--ease-out) var(--t, 0s) both, mm-masque var(--v-court) var(--ease) var(--fin, 999s) forwards; }
+.liste > * { animation: mm-monte var(--v-entree) var(--ease-out) calc(var(--t, 0s) + var(--i, 0) * var(--decalage)) both, mm-sort var(--v-court) var(--ease) var(--fin, 999s) forwards; }
+.liste > :nth-child(2) { --i: 1; } .liste > :nth-child(3) { --i: 2; } .liste > :nth-child(4) { --i: 3; } .liste > :nth-child(5) { --i: 4; } .liste > :nth-child(6) { --i: 5; }
+.barre { position: relative; }
+.barre::after { content: ""; position: absolute; left: -2%; right: -2%; top: 52%; height: 8px; border-radius: 8px; background: var(--ink); transform-origin: left center; animation: mm-trace 500ms var(--ease-out) var(--tb, 1s) both; }
+.trait { display: block; height: 12px; border-radius: var(--r-pill); background: linear-gradient(90deg, var(--teinte), var(--teinte-2)); transform-origin: left center; animation: mm-trace var(--v-lent) var(--ease-out) var(--t, 0s) both; }
+.flotte { animation: mm-flotte var(--duree-boucle, 9s) cubic-bezier(.42,0,.58,1) calc(-1 * var(--phase, 0s)) infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .flotte { animation: none; } }
+
+@keyframes mm-monte  { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: none; } }
+@keyframes mm-sort   { to { opacity: 0; transform: translateY(-30px); } }
+@keyframes mm-arrive { from { opacity: 0; transform: translateY(140px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes mm-revele { from { transform: translateY(112%); } to { transform: none; } }
+@keyframes mm-masque { to { transform: translateY(-112%); } }
+@keyframes mm-trace  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes mm-flotte { from { transform: translate(0, 0); } to { transform: translate(var(--dx, 40px), var(--dy, -50px)); } }
+
+/* Format feed (4:5, 1350 px) : pas d'interface par-dessus, simples marges de 54 px. */
+.format-feed .entete { top: 64px; }
+.format-feed .pied { bottom: 64px; }
