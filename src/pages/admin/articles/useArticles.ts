@@ -6,6 +6,7 @@ import { useToast } from '@ds';
 import { getAllPosts, savePost } from '../../../lib/firestore';
 import { slugify, calculateReadTime } from '../../../lib/utils';
 import { generateSlugEn } from '../../../lib/slugEn';
+import { produireVersionAnglaise } from '../../../lib/blogEn';
 import { BLOG_POLES, categoryToPole } from '../../../lib/blogCategories';
 import { captureError } from '../../../lib/sentry';
 import { useConfirmDialog } from '../../../hooks/useConfirmDialog';
@@ -44,6 +45,19 @@ const notifyOnPublish = httpsCallable<
   { kind: 'formation' | 'article'; id: string },
   { ok: boolean; notified: number; alreadyNotified: boolean }
 >(functions, 'notifyOnPublish');
+
+/**
+ * Version anglaise STOCKÉE de l'article (`en`), produite côté serveur une fois pour toutes —
+ * la page `/en/blog/:slug` et le pré-rendu la lisent au lieu de traduire à chaque visite.
+ *
+ * 120 s et pas les 70 s par défaut : à froid, Gemini peut prendre jusqu'à 45 s sur un corps
+ * long, et Claude autant en secours. Un échec ne défait pas la publication : le cron de
+ * 08:00 rattrape tout article publié sans `en` à jour.
+ */
+const traduireArticle = httpsCallable<
+  { id: string },
+  { traduits: number; echecs: number; restants: number }
+>(functions, 'traduireArticle', { timeout: 120_000 });
 
 export type ArticleStage = 'all' | 'published' | 'draft';
 
@@ -192,10 +206,11 @@ export function useArticles() {
         twitterImage: form.twitterImage.trim(),
         noIndex: form.noIndex,
         canonicalUrl: form.canonicalUrl.trim(),
-      } as Omit<BlogPost, 'id'>;
+      } as Omit<BlogPost, 'id' | 'en'>;
       const before = editingId ? posts.find((p) => p.id === editingId)?.status : undefined;
       const savedId = await audited(
         (id) => ({ action: `blog.${saveVerb(!!editingId, before, status)}`, targetCollection: 'blog', targetId: id, space: 'hub', summary: postData.title }),
+        // L'anglais stocké décrit l'ANCIEN texte : effacé dans la même écriture, puis régénéré.
         () => savePost(postData, editingId ?? undefined),
       );
       addToast('success', editingId ? t('articles.toastUpdated') : t('articles.toastCreated'));
@@ -219,6 +234,20 @@ export function useArticles() {
           captureError(error, { context: 'Notify on article publish failed' });
           addToast('error', t('articles.toastNotifyError'));
         }
+      }
+
+      /*
+        LA VERSION ANGLAISE, APRÈS l'enregistrement et APRÈS l'alerte — et SANS L'ATTENDRE.
+        Un corps neuf peut prendre des dizaines de secondes à traduire : la fenêtre se ferme
+        tout de suite. Fermer l'onglet avant la réponse PEUT annuler la traduction ; rien n'est
+        alors écrit, et le cron de 08:00 rattrape. Un échec (ou une traduction incomplète, que
+        le serveur n'écrit pas) se DIT par un toast. La publication, elle, est acquise quoi qu'il arrive ici.
+      */
+      if (status === 'published' && savedId) {
+        void produireVersionAnglaise(savedId, traduireArticle, (error) => {
+          if (error) captureError(error, { context: 'Translate article to English failed' });
+          addToast('warning', t('articles.toastTranslateError'));
+        });
       }
 
       setShowModal(false);

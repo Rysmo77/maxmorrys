@@ -115,14 +115,45 @@ export function publierMeta(meta: PageMeta): PageMeta {
 }
 
 /**
+ * L'ADRESSE CANONIQUE DE L'HÔTE : `https://`, sans `www.`.
+ *
+ * `http://maxmorrys.me`, `www.maxmorrys.me` et `http://edu.maxmorrys.me` répondaient 200 avec
+ * la page complète. La balise `canonical` pointait bien vers l'apex, mais ce n'est qu'un
+ * indice : Search Console attribuait des impressions à `https://www.maxmorrys.me/a-propos` et
+ * à `http://maxmorrys.me/contact` (relevé le 08/12/2026), signaux dispersés sur quatre
+ * variantes. Une 301 les ramène à une seule.
+ *
+ * Ne touche qu'aux hôtes `maxmorrys.me` (ni `localhost`, ni `*.workers.dev` des previews)
+ * et laisse passer `/.well-known/`, qui sert aux validations de certificats.
+ */
+export function adresseCanonique(url: URL): string | null {
+  const hote = url.hostname.toLowerCase();
+  if (hote !== 'maxmorrys.me' && !hote.endsWith('.maxmorrys.me')) return null;
+  if (url.pathname.startsWith('/.well-known/')) return null;
+  const sansWww = hote.startsWith('www.') ? hote.slice(4) : hote;
+  if (url.protocol === 'https:' && sansWww === hote) return null;
+  return `https://${sansWww}${url.pathname}${url.search}`;
+}
+
+/**
  * Le `robots.txt` d'edu. ou de club. Celui du hub reste le fichier de l'hébergement
  * (`public/robots.txt`). Les chemins privés viennent de la table (`prive: true`).
+ *
+ * ⛔ UNE RÈGLE `Disallow` EST UN PRÉFIXE. `Disallow: /en/members` fermait aussi
+ * `/en/membership` — la page d'adhésion du Club, relevée « Bloquée par robots.txt » dans
+ * Search Console le 08/12/2026 — et `Disallow: /r` fermait toute adresse commençant par « r ».
+ * Chaque chemin privé est donc fermé EXACTEMENT : lui-même (`$`), ses sous-pages (`/`) et ses
+ * variantes à paramètres (`?`), rien de ce qui ne fait que lui ressembler.
  */
+function fermer(chemin: string): string[] {
+  return [`Disallow: ${chemin}$`, `Disallow: ${chemin}/`, `Disallow: ${chemin}?`];
+}
+
 export function robotsTxt(espace: Espace, origine: string): string {
   const prives = [...cheminsPrives(espace), '/403'];
   const lignes = ['User-agent: *', 'Allow: /'];
-  for (const p of prives) lignes.push(`Disallow: ${p}`);
-  for (const p of prives) lignes.push(`Disallow: ${enPath(p)}`);
+  for (const p of prives) lignes.push(...fermer(p));
+  for (const p of prives) lignes.push(...fermer(enPath(p)));
   lignes.push(`Sitemap: ${origine}/sitemap.xml`);
   return `${lignes.join('\n')}\n`;
 }

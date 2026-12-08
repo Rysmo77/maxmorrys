@@ -3,7 +3,9 @@
 > Décidé en comité « contenu 360 » (Awa, Aminata, Thierry, Rokia) le 29/10/2026. Statut : proposition, **en attente de la validation de Max** (plan complet : `_bmad-output/growth/2026-10-29-plan-editorial-nov-jan.md`). Pour Mariam (lots), Aminata (calendrier), Cheikh (plume), Salimata (visuels).
 > Les règles de `00-essentiel.md` et de `10-community-management.md` restent valables ; ce fichier n'ajoute que les rubriques.
 
-> **Cadence décidée par Max le 29/10/2026 : 8 à 10 posts par semaine + 7 stories.** Les rubriques gardent leur rendez-vous ; on réduit d'abord COULISSES et CERCLE ; OFFRE ≤ 2 par semaine.
+> ⭐ **Ligne éditoriale d'abord éducative (décision de Max, 04/11/2026).** Max ne validait pas les posts parce qu'ils étaient « trop orientés business et pas très éducatifs ». Désormais : **au moins 80 % des posts enseignent quelque chose de concret et immédiatement utile** (une notion expliquée simplement, un réglage pas à pas, une astuce testable ce soir, une actu décryptée avec ce qu'elle change, une erreur fréquente et comment l'éviter, un exemple local avant/après). **Au plus 1 post d'offre par semaine**, et lui aussi apprend quelque chose avant de citer l'offre. CTA d'engagement (enregistre, partage, commente, essaie et dis-moi) plutôt que de vente ; pas de « Trouve ton pack » / « Rejoins le Club » au bout d'un post éducatif. Commerçants : des tutoriels, pas des arguments de vente. Stories : quiz, sondages, astuces express, « le saviez-tu » sourcé — pas de rappels d'offre.
+
+> **Cadence décidée par Max le 29/10/2026 : 8 à 10 posts par semaine + 3 stories au plus (décision du 04/11/2026).** Les rubriques gardent leur rendez-vous ; on réduit d'abord COULISSES et CERCLE ; OFFRE ≤ 2 par semaine.
 
 ## Principe
 
@@ -20,8 +22,8 @@ Une rubrique est un **sous-format** rangé dans une des six séries NocoDB, qui 
 |---|---|---|---|---|
 | **Le Flash du lundi** | 3 actus marketing de la semaine, et ce que ça change pour toi | RADAR | hebdo, lun. 19 h IG | carrousel 5 slides : couverture, 1 actu par slide, « Ce que je ferais cette semaine » |
 | **Nouveau sur…** | une nouveauté Meta, Google, TikTok ou WhatsApp, testée, avec « Dispo chez nous ? » | RADAR | toutes les 2 sem., jeu. 12 h FB | `affiche` ou `etapes` |
-| **Le mot du digital** | un mot du métier expliqué en 3 lignes, avec un exemple d'ici | ATELIER | hebdo, mar. 19 h IG + story du mercredi | `affiche` ; parfois un carrousel de 3 mots |
-| **Mythe ou réalité ?** | une idée reçue, la vraie réponse, la source | PREUVE | toutes les 2 sem., mar. 12 h FB (sondage en story la veille) | `avant_apres` (« Mythe » / « Réalité ») |
+| **Le mot du digital** | un mot du métier expliqué en 3 lignes, avec un exemple d'ici | ATELIER | hebdo, mar. 19 h IG + story du mercredi | `affiche` (le mot en titre, définition et exemple en corps) ; parfois un carrousel de 3 mots, une `affiche` par slide — ⛔ le `glossaire` a été écarté par Max le 04/11/2026 |
+| **Mythe ou réalité ?** | une idée reçue, la vraie réponse, la source | PREUVE | toutes les 2 sem., mar. 12 h FB (sondage en story la veille) | `mythe_realite` (depuis le 04/11/2026) |
 | **Le vrai prix de…** | ce que ça coûte vraiment : FCFA, temps, data | PREUVE | toutes les 2 sem., mar. 12 h FB (alterne avec Mythe ou réalité) | `chiffre` (source obligatoire) |
 | **L'outil à 0 F** | un outil gratuit, un réglage, un gain ; testé sur un Android d'entrée de gamme, sans carte bancaire | ATELIER | hebdo, jeu. 19 h IG | carrousel `etapes`, champ `Outil` rempli |
 | **Ta question, ma réponse** | tu demandes, je réponds en public | CERCLE | hebdo : boîte à questions en story le vendredi, réponse le mer. 19 h IG | `citation` (question anonyme) ou `question` |

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>GABARIT — feed</title>
+<!--
+  GABARIT : de préférence, écrire un JSON et lancer scene.mjs. Pour une créa à la main, copier ce fichier dans creas/<slug>/feed.html
+  corriger le JSON et regénérer.
+  Sources : post NocoDB 185 « Écris ton prix », validé et publié par Max le 06/11/2026 · story « À la une » Astuces n° 5
+-->
+<link rel="stylesheet" href="../../socle/marque.css">
+</head>
+<body class="format-feed t-forme" data-duree="8" data-affiche="7.50" data-cible="marges">
+  <div class="fond"></div>
+  <div class="lueur flotte" style="left:-260px; top:120px; --taille:760px; --opacite:.22; --dx:60px; --dy:40px"></div>
+  <div class="lueur flotte" style="right:-300px; bottom:-260px; --taille:900px; --opacite:.18; --dx:-50px; --dy:-40px; --phase:3s"></div>
+  <header class="calque entete monte" style="--t:0s">
+    <div class="bloc-marque"><span class="pastille"><img src="../../../../public/icone-mm.png" alt=""></span><span class="nom-marque">Max-Morrys</span></div>
+    <span class="territoire">Je te forme</span>
+  </header>
+  <section class="calque" style="left:80px; top:190px; width:920px">
+        <p class="sourcil monte" style="--t:0.05s; --fin:2.65s">Astuce · Exemple fictif</p><h1 class="titre-geant monte" style="--t:0.15s; --fin:2.65s; margin-top:28px">Écris ton <span class="accent">prix</span></h1>
+        <p class="corps monte" style="--t:0.70s; --fin:2.65s; margin-top:40px">Le petit détail qui évite de perdre un client.</p>
+  </section>
+  <section class="calque" style="left:80px; top:190px; width:920px">
+        <p class="sourcil monte" style="--t:3.05s; --fin:999s">Astuce · Exemple fictif</p>
+        <div class="carte monte" style="--t:3.60s; --fin:999s; margin-top:44px; display:flex; gap:30px; align-items:center">
+          <span class="croix"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+          <div><p class="etiquette">L'erreur</p><p class="corps corps--fort" style="margin-top:8px; font-size:50px"><span class="barre" style="--tb:4.40s">« Prix en inbox »</span></p></div>
+        </div>
+        <div class="carte carte--teinte arrive" style="--t:4.80s; --fin:999s; margin-top:30px">
+          <div style="display:flex; gap:24px; align-items:center"><span class="coche" style="width:60px;height:60px"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 7"/></svg></span><p class="etiquette" style="color:var(--teinte-texte)">Fais plutôt</p></div>
+          <p class="sous-titre" style="margin-top:22px; font-size:60px">« 12 000 F, livraison à Dakar comprise »</p>
+          <p class="corps" style="margin-top:22px">Un prix affiché, c'est une question en moins avant de commander.</p>
+        </div>
+  </section>
+  <footer class="calque pied">maxmorrys.me</footer>
+<script src="../../socle/apercu.js"></script>
+</body>
+</html>

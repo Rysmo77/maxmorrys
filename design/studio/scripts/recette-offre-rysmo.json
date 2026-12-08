@@ -1,0 +1,66 @@
+{
+  "slug": "offre-rysmo-bonne-question",
+  "format": "story",
+  "territoire": "transforme",
+  "etiquette": "Rysmo · Répétiteur IA",
+  "musique": "a-chill-fever",
+  "sources": [
+    "Prix lus dans le code : worker/apps/api/src/lib/bictorys.ts (packs 500 / 1 500 / 3 500 F) et docs/growth-kb/00-essentiel.md (2 questions gratuites par jour)",
+    "Post NocoDB 177 « Bien poser une question à une IA », validé et publié par Max le 14/11/2026"
+  ],
+  "scenes": [
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a student studying with a smartphone and a notebook at a table in a bright room",
+        "lieu": "a student room",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Une bonne question à l'[IA]",
+      "duree": 3.4
+    },
+    {
+      "type": "telephone",
+      "titre": "Floue ou [précise] ?",
+      "ecran": "ia",
+      "ia": {
+        "floue": "Explique-moi le marketing.",
+        "precise": "Je vends des tissus à Dakar, je débute. Le ciblage en 3 points ?",
+        "reponse": "1. Qui achète. 2. Où il est. 3. Quand il achète."
+      },
+      "duree": 3.9
+    },
+    {
+      "type": "etapes",
+      "titre": "Les [3 ingrédients]",
+      "etapes": [
+        "Qui tu es",
+        "Ce que tu veux",
+        "Sous quelle forme"
+      ],
+      "duree": 3.4
+    },
+    {
+      "type": "chiffre",
+      "etiquette": "Avec Rysmo",
+      "chiffre": "2",
+      "corps": "questions gratuites par jour.",
+      "source": "Max-Morrys, tarifs Rysmo",
+      "duree": 2.9
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "close-up of hands typing on a smartphone on a desk with a notebook, soft light",
+        "lieu": "a student room",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Essaie-le",
+      "corps": "Pose ta question à Rysmo, lien dans ma bio.",
+      "bouton": "Enregistre ce Reel",
+      "duree": 3.4
+    }
+  ]
+}
