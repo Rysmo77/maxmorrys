@@ -2,6 +2,7 @@ import { constantTimeEqual, json } from '@mm/shared';
 
 import { getFirestore } from './context';
 import type { Env } from './env';
+import { traduireArticles } from './lib/article-en';
 import { executerValidation, validerDemande, type ErreurValidation } from './lib/blog-validation';
 
 /**
@@ -39,7 +40,7 @@ const STATUT: Record<ErreurValidation, number> = {
 
 const PAS_DE_CACHE = { 'cache-control': 'no-store' };
 
-export async function handleBlogValidation(request: Request, env: Env): Promise<Response> {
+export async function handleBlogValidation(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== 'POST') return json({ ok: false, erreur: 'methode' }, 405, { ...PAS_DE_CACHE, allow: 'POST' });
 
   if (!env.BLOG_VALIDATION_KEY) {
@@ -62,7 +63,26 @@ export async function handleBlogValidation(request: Request, env: Env): Promise<
   if (!v.ok) return json({ ok: false, erreur: 'invalide', erreurs: v.erreurs }, 400, PAS_DE_CACHE);
 
   try {
-    const bilan = await executerValidation(getFirestore(env), v.demande);
+    const db = getFirestore(env);
+    /*
+      PUBLIÉ D'ICI, L'ARTICLE A AUSSI DROIT À SA VERSION ANGLAISE STOCKÉE — en arrière-plan,
+      la réponse à n8n n'attend pas. Un échec est seulement journalisé : le cron de 08:00
+      rattrape tout article publié sans `en` à jour.
+    */
+    const apresPublication = (id: string) => {
+      ctx.waitUntil(
+        traduireArticles(
+          db,
+          { baseUrl: env.GEMINI_BASE_URL, apiKey: env.GOOGLE_AI_API_KEY, anthropicApiKey: env.ANTHROPIC_API_KEY },
+          { id, limite: 1 },
+        )
+          .then((b) => {
+            if (b.erreurs.length) console.error('Validation article', id, ': version anglaise —', b.erreurs.join(' | '));
+          })
+          .catch((error: unknown) => console.error('Validation article', id, ': version anglaise en échec —', error)),
+      );
+    };
+    const bilan = await executerValidation(db, v.demande, undefined, apresPublication);
     // `lister` renvoie le corps des articles : on ne journalise que le compte.
     console.log('Validation article', v.demande.id, v.demande.decision,
       'articles' in bilan ? `${bilan.articles.length} article(s)` : JSON.stringify(bilan));

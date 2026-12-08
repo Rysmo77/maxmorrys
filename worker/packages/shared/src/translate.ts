@@ -18,6 +18,12 @@ export interface TranslateConfig {
    * comportement d'avant, Gemini seul.
    */
   anthropicApiKey?: string;
+  /**
+   * Délai par appel de modèle, en ms. Défaut : 8 s — sur le site, la traduction est dans le
+   * chemin de la requête. Les traductions faites HORS requête (article complet, côté api)
+   * peuvent attendre bien plus longtemps.
+   */
+  timeoutMs?: number;
 }
 
 /** Sous-ensemble traduisible d'une meta de page. */
@@ -48,6 +54,38 @@ const MODEL = 'gemini-2.5-flash';
 const CLAUDE_MODEL = 'claude-haiku-5-5';
 /** Même délai que Gemini : sur le site, la traduction est dans le chemin de la requête. */
 const TIMEOUT_MS = 8_000;
+
+function delai(config: TranslateConfig): number {
+  return config.timeoutMs && config.timeoutMs > 0 ? config.timeoutMs : TIMEOUT_MS;
+}
+
+/** Les cinq sources françaises d'un article qui ont une version anglaise stockée (`en`). */
+export interface SourcesArticleEn {
+  title?: unknown;
+  excerpt?: unknown;
+  content?: unknown;
+  metaTitle?: unknown;
+  metaDescription?: unknown;
+}
+
+/**
+ * Empreinte des sources FR d'un article : `en` n'est valable que tant qu'elle correspond.
+ *
+ * Le MÊME calcul côté api (qui l'écrit) et côté site (qui la vérifie) : c'est pour cela qu'il
+ * vit ici. Un champ absent ou non textuel compte comme chaîne vide.
+ */
+export function empreinteArticleEn(sources: SourcesArticleEn): Promise<string> {
+  const texte = (v: unknown) => (typeof v === 'string' ? v : '');
+  return sha256Hex(
+    JSON.stringify([
+      texte(sources.title),
+      texte(sources.excerpt),
+      texte(sources.content),
+      texte(sources.metaTitle),
+      texte(sources.metaDescription),
+    ]),
+  );
+}
 
 function cacheKey(text: string): Promise<string> {
   return sha256Hex(`en ${text}`);
@@ -99,7 +137,7 @@ async function viaGemini(texts: string[], config: TranslateConfig): Promise<Arra
         thinkingConfig: { thinkingBudget: 0 },
       },
     }),
-    signal: AbortSignal.timeout(TIMEOUT_MS),
+    signal: AbortSignal.timeout(delai(config)),
   });
 
   if (!response.ok) throw new Error(`Gemini a répondu ${response.status}`);
@@ -112,12 +150,13 @@ async function viaGemini(texts: string[], config: TranslateConfig): Promise<Arra
 async function viaClaude(
   texts: string[],
   apiKey: string,
+  timeoutMs: number,
   fetchImpl?: typeof fetch,
 ): Promise<Array<string | null>> {
   const client = new Anthropic({
     apiKey,
     maxRetries: 0,
-    timeout: TIMEOUT_MS,
+    timeout: timeoutMs,
     ...(fetchImpl ? { fetch: fetchImpl } : {}),
   });
   const message = await client.messages.create({
@@ -164,7 +203,7 @@ export async function translateBatchDetaille(
     'Traduction : Gemini indisponible, secours Claude.',
     erreurGemini instanceof Error ? erreurGemini.message : erreurGemini,
   );
-  return viaClaude(texts, config.anthropicApiKey, fetchImpl);
+  return viaClaude(texts, config.anthropicApiKey, delai(config), fetchImpl);
 }
 
 /**

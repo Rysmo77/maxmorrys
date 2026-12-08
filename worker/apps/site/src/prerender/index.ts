@@ -12,7 +12,7 @@ import {
 import type { Env } from '../env';
 import { getFirestore } from '../firestore';
 import { normalizePath } from '../routes';
-import { getContentMeta } from './content';
+import { enCouvreLaMeta, getContentMeta } from './content';
 import { withFaqIndexJsonLd } from './faq';
 import { ogCardTitle, ogEyebrow, ogImageUrl } from './og-url';
 import { injectMeta } from './rewriter';
@@ -184,7 +184,11 @@ export async function resolvePageMeta(
     if (!built) return { found: false };
 
     let repli = false;
-    if (lang === 'en' && !built.noIndex) {
+    /*
+      L'ANGLAIS STOCKÉ D'UN ARTICLE COUVRE DÉJÀ LES QUATRE CHAMPS TRADUITS : aucun appel au
+      modèle. Un champ que `en` ne couvre pas (et que la meta porte) garde la traduction.
+    */
+    if (lang === 'en' && !built.noIndex && !enCouvreLaMeta(built)) {
       const traduction = await translateMetaToEnDetaille(
         getFirestore(env),
         {

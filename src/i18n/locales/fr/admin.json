@@ -508,7 +508,8 @@
     },
     "toastNotified_one": "{{count}} personne prévenue.",
     "toastNotified_other": "{{count}} personnes prévenues.",
-    "toastNotifyError": "Article publié, mais l'alerte n'est pas partie. Réenregistre pour réessayer."
+    "toastNotifyError": "Article publié, mais l'alerte n'est pas partie. Réenregistre pour réessayer.",
+    "toastTranslateError": "Article publié, mais la version anglaise n'a pas pu être produite. Elle sera rattrapée au prochain passage automatique (chaque matin à 8 h), ou réenregistre l'article pour réessayer."
   },
   "formations": {
     "pageTitle": "Formations",

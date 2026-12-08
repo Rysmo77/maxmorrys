@@ -183,6 +183,24 @@ export interface BlogPost {
   twitterImage?: string;
   noIndex?: boolean;
   canonicalUrl?: string;
+  /**
+   * Version anglaise STOCKÉE, produite côté serveur (callable `traduireArticle`, cron 08:00).
+   * Jamais éditée à la main ; effacée à chaque enregistrement depuis l'admin. Absente =
+   * traduction à la volée.
+   */
+  en?: BlogPostEn;
+}
+
+/** Les cinq champs traduits d'un article, plus l'empreinte des sources FR. */
+export interface BlogPostEn {
+  title: string;
+  excerpt: string;
+  content: string;
+  metaTitle: string;
+  metaDescription: string;
+  /** Empreinte des cinq sources FR traduites : périmée dès qu'elle ne correspond plus. */
+  sourceHash: string;
+  translatedAt: string;
 }
 
 export interface Formation {

@@ -149,6 +149,12 @@ export async function executerValidation(
   db: Firestore,
   demande: Demande,
   maintenant = new Date(),
+  /**
+   * Appelé une fois l'article RÉELLEMENT mis en ligne (ni test, ni refus, ni conflit) : la
+   * route y planifie la version anglaise stockée (`lib/article-en.ts`). Ce chemin publie
+   * sans passer par l'admin, qui sinon serait le seul à la demander.
+   */
+  apresPublication?: (id: string) => void,
 ): Promise<Bilan | BilanListe> {
   const { id, decision } = demande;
   if (decision === 'lister') return listerAValider(db);
@@ -223,6 +229,7 @@ export async function executerValidation(
     console.error('Validation article', id, ': écriture refusée —', error);
     return { ok: false, erreur: 'conflit', id, titre };
   }
+  apresPublication?.(id);
 
   /*
    * L'article est en ligne : c'est acquis. Si la notification casse, on le DIT sans défaire

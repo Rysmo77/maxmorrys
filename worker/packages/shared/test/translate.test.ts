@@ -1,7 +1,12 @@
 import type { Firestore } from '@mm/firestore-rest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { translateBatchDetaille, translateCachedDetaille, translateMetaToEnDetaille } from '../src/translate';
+import {
+  empreinteArticleEn,
+  translateBatchDetaille,
+  translateCachedDetaille,
+  translateMetaToEnDetaille,
+} from '../src/translate';
 
 /**
  * La traduction FR→EN : Gemini d'abord, Claude Haiku en SECOURS, et un repli en français
@@ -122,5 +127,32 @@ describe('translateMetaToEnDetaille', () => {
     const { db } = fauxDb();
     const r = await translateMetaToEnDetaille(db, CONFIG, META);
     expect(r).toEqual({ meta: META, complete: false });
+  });
+});
+
+describe('timeoutMs', () => {
+  it('8 s par défaut, la valeur fournie sinon (Gemini)', async () => {
+    const espion = vi.spyOn(AbortSignal, 'timeout');
+    routeur({ gemini: () => gemini(['Hello']) });
+    await translateBatchDetaille(['Bonjour'], CONFIG);
+    await translateBatchDetaille(['Bonjour'], { ...CONFIG, timeoutMs: 45_000 });
+    expect(espion.mock.calls.map((c) => c[0])).toEqual([8_000, 45_000]);
+    espion.mockRestore();
+  });
+});
+
+describe('empreinteArticleEn', () => {
+  const SOURCES = { title: 'T', excerpt: 'E', content: 'C', metaTitle: '', metaDescription: 'D' };
+
+  it('stable, et sensible à chacune des cinq sources', async () => {
+    const base = await empreinteArticleEn(SOURCES);
+    expect(await empreinteArticleEn({ ...SOURCES, status: 'published' } as typeof SOURCES)).toBe(base);
+    for (const champ of Object.keys(SOURCES) as Array<keyof typeof SOURCES>) {
+      expect(await empreinteArticleEn({ ...SOURCES, [champ]: 'autre' })).not.toBe(base);
+    }
+  });
+
+  it('un champ absent compte comme chaîne vide', async () => {
+    expect(await empreinteArticleEn({ ...SOURCES, metaTitle: undefined })).toBe(await empreinteArticleEn(SOURCES));
   });
 });

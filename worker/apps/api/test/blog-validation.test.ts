@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import type { Firestore } from '@mm/firestore-rest';
 
@@ -190,5 +190,27 @@ describe('lister et marquer (WF-BLOG-NOTIFY)', () => {
 describe('dateDuJour', () => {
   it('écrit AAAA-MM-JJ, comme `todayIso()` de l’admin', () => {
     expect(dateDuJour(new Date('2026-01-09T23:59:59.000Z'))).toBe('2026-01-09');
+  });
+});
+
+describe('version anglaise après publication', () => {
+  it('une publication réelle la planifie, pour cet article seulement', async () => {
+    const b = fausseBase({ 'blog/a1': { ...BROUILLON } }, [ABONNE]);
+    const planifier = vi.fn();
+    await executerValidation(b.db, { id: 'a1', decision: 'publier' }, MAINTENANT, planifier);
+    expect(planifier).toHaveBeenCalledExactlyOnceWith('a1');
+  });
+
+  it('un refus, un article de test ou un brouillon non soumis ne la planifient pas', async () => {
+    const planifier = vi.fn();
+    const b = fausseBase({
+      'blog/a1': { ...BROUILLON },
+      'blog/t1': { ...BROUILLON, test: true },
+      'blog/n1': { ...BROUILLON, pretAValider: false },
+    });
+    await executerValidation(b.db, { id: 'a1', decision: 'refuser' }, MAINTENANT, planifier);
+    await executerValidation(b.db, { id: 't1', decision: 'publier' }, MAINTENANT, planifier);
+    await executerValidation(b.db, { id: 'n1', decision: 'publier' }, MAINTENANT, planifier);
+    expect(planifier).not.toHaveBeenCalled();
   });
 });

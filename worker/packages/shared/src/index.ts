@@ -12,6 +12,7 @@ export { json, text } from './http';
 export { callableError, callableResult, httpStatusFor, HttpsError, readCallableBody } from './oncall';
 export type { HttpsErrorCode } from './oncall';
 export {
+  empreinteArticleEn,
   translateBatch,
   translateBatchDetaille,
   translateCached,
@@ -19,4 +20,4 @@ export {
   translateMetaToEn,
   translateMetaToEnDetaille,
 } from './translate';
-export type { TranslatableMeta, TranslateConfig } from './translate';
+export type { SourcesArticleEn, TranslatableMeta, TranslateConfig } from './translate';
