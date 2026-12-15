@@ -156,3 +156,6 @@ echo "Écris un Décryptage sur …" | ssh maxmorrys-vps 'install -o maxmorrys -
 ssh maxmorrys-vps systemctl start --no-block mm-agent@article-force.service
 ```
 Le lanceur lit `/home/maxmorrys/agents/consignes/<tâche>.txt`, l'ajoute au contexte (elle prime sur le calendrier et l'ordre de choix du sujet, jamais sur les garde-fous), puis l'efface.
+
+## Ligne ouverte et veille du jeudi (15/12/2026)
+Décision de Max : `docs/growth-kb/14-ligne-ouverte.md`. Nouvelle tâche **`veille-jeudi`** (jeudi 07:00 Dakar, Thierry) : l'actu fraîche des trois univers d'actualité, un post « Ça vient de sortir » pour W+1 et au plus 2 cartes d'idées. `qa-lot --semaine` contrôle les univers (fondamentaux ≤ 2, au moins 4 univers, au moins 2 posts IA/outils, tendances ou business Afrique) et exige « Ce que tu apprends : … » dans chaque `Brief`.

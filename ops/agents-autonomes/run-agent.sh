@@ -61,6 +61,8 @@ DEPOT_POSTS=( "Bash(node scripts/growth/nocodb.mjs create contenus *)" "Bash(nod
 case "$TACHE" in
   veille)          AGENT="🔎 Thierry — veille et Flash du lundi"; TOURS=150; EXTRA=( "${DEPOT_POSTS[@]}" "${WEB[@]}"
                            "Bash(node scripts/growth/nocodb.mjs create idees-posts *)" "${DECIDER[@]}" "Bash(node $B/mm-idees.mjs lier *)" ) ;;
+  veille-jeudi)    AGENT="🔎 Thierry — veille du jeudi, ça vient de sortir"; TOURS=150; EXTRA=( "${DEPOT_POSTS[@]}" "${WEB[@]}"
+                           "Bash(node scripts/growth/nocodb.mjs create idees-posts *)" "${DECIDER[@]}" "Bash(node $B/mm-idees.mjs lier *)" ) ;;
   lot-social)      AGENT="🗓 Mariam, Salimata & Kader — lot social";     TOURS=200; EXTRA=( "${DEPOT_POSTS[@]}" "${WEB[@]}" "${MOTIFS[@]}" "Bash(node $B/mm-idees.mjs *)"
                            "Bash(node design/studio/scene.mjs *)" "Bash(node design/studio/rendre.mjs *)" "Bash(node design/studio/verifier.mjs *)"
                            "Bash(node design/studio/deposer.mjs *)" "Bash(node design/studio/images.mjs *)" "Bash(ffmpeg -loglevel error -y -ss *)" "Edit(./design/studio/scripts/**)" "Write(./design/studio/scripts/**)" ) ;;
@@ -92,7 +94,7 @@ case "$TACHE" in
   idees)           AGENT="💡 Fatou — idées de posts de la semaine"; TOURS=150; EXTRA=( "${IDEES[@]}" "${WEB[@]}" ) ;;
   idees-mois)      AGENT="💡 Fatou — axes et temps forts du mois suivant"; TOURS=120; EXTRA=( "${IDEES[@]}" "${WEB[@]}" ) ;;
   bilan)           AGENT="📈 Yann — bilan de la semaine"; TOURS=80; EXTRA=( "Bash(node $B/mm-meta-verif.mjs *)" ) ;;
-  *) echo "usage : run-agent.sh <veille|lot-social|article|diffusion|relecture|lecons|rysmo-faq|revue-mensuelle|seo-mensuel|conformite|lettre|demandes|prospection|booster|revenus|idees|idees-mois|bilan>[-force] [--dry-run]" >&2; exit 2 ;;
+  *) echo "usage : run-agent.sh <veille|veille-jeudi|lot-social|article|diffusion|relecture|lecons|rysmo-faq|revue-mensuelle|seo-mensuel|conformite|lettre|demandes|prospection|booster|revenus|idees|idees-mois|bilan>[-force] [--dry-run]" >&2; exit 2 ;;
 esac
 TOURS="${MM_MAX_TURNS:-$TOURS}"
 export MM_TACHE="$TACHE"   # lu par mm-firestore.mjs : chaque tâche n'ouvre que ses collections

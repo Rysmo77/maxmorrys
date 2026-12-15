@@ -41,7 +41,12 @@ const DONNEES = {
 // carte par-dessus un MP4) et Max le valide sur sa carte Telegram comme un autre post.
 // ⛔ Aucun Reel FILMÉ : Max n'a pas le temps de tourner (04/11/2026).
 const VIDEO = ['reel', 'short'];
-const REQUIS = ['Titre', 'Thematique', 'Pilier', 'Serie', 'Offre', 'Cible', 'Reseau', 'Format_Post', 'Date_Publication_Prevue', 'Brief', 'Texte', 'Visual_Strategy', 'Gabarit', 'Slides_JSON', 'Status'];
+// Ligne ouverte (décision de Max, 15/12/2026) — docs/growth-kb/14-ligne-ouverte.md.
+const UNIVERS = ['ia_outils', 'tendances_marketing', 'business_afrique', 'ils_performent', 'carriere_competences',
+  'reseaux_sociaux', 'contenu_creation', 'fondamentaux_commercants', 'offre'];
+const UNIVERS_ACTU = ['ia_outils', 'tendances_marketing', 'business_afrique'];
+const APPRENDS = /ce que tu apprends\s*:\s*\S.{8,}/i;
+const REQUIS = ['Univers', 'Titre', 'Thematique', 'Pilier', 'Serie', 'Offre', 'Cible', 'Reseau', 'Format_Post', 'Date_Publication_Prevue', 'Brief', 'Texte', 'Visual_Strategy', 'Gabarit', 'Slides_JSON', 'Status'];
 const mots = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length;
 const defauts = [];
 const ko = (r, i, m) => defauts.push(`#${i + 1} ${r.Reseau || '?'} ${r.Format_Post || '?'} ${String(r.Date_Publication_Prevue || '').slice(0, 16)} « ${String(r.Titre || '').slice(0, 40)} » : ${m}`);
@@ -77,6 +82,8 @@ rows.forEach((r, i) => {
     videos.push(r);
     return;
   }
+  if (r.Univers && !UNIVERS.includes(r.Univers)) ko(r, i, `Univers inconnu « ${r.Univers} » (valeurs : ${UNIVERS.join(', ')})`);
+  if (!APPRENDS.test(String(r.Brief || ''))) ko(r, i, 'Brief sans la ligne « Ce que tu apprends : … » (une phrase concrète) — règle du 15/12/2026 : un post qui n\'apprend rien ne part pas');
   for (const k of REQUIS) if (r[k] == null || String(r[k]).trim() === '') {
     if (k === 'Hashtags' || (k === 'Texte' && r.Format_Post === 'story')) continue;
     ko(r, i, `champ ${k} vide`);
@@ -181,5 +188,19 @@ console.log(`${nPosts} post(s), ${nStories} story(ies), ${videos.length} Reel(s)
 if (lundi && (nPosts < 8 || nPosts > 10)) defauts.push(`cadence : ${nPosts} posts (attendu 8 à 10)`);
 if (nStories > 3) defauts.push(`cadence : ${nStories} stories (3 au plus par semaine, décision du 04/11/2026)`);
 if (nOffre > 1) defauts.push(`${nOffre} OFFRE (1 au plus par semaine, décision du 04/11/2026)`);
+// Variété des univers sur la semaine (posts et Reels, hors stories). Passe à qa-lot le lot ET les lignes
+// déjà en base pour la semaine, sinon le plafond des fondamentaux ne voit que le nouveau lot.
+if (lundi) {
+  const pu = rows.filter((r) => r.Format_Post !== 'story');
+  const cu = {};
+  for (const r of pu) cu[r.Univers || '(vide)'] = (cu[r.Univers || '(vide)'] || 0) + 1;
+  const nFond = cu.fondamentaux_commercants || 0;
+  const nActu = UNIVERS_ACTU.reduce((t, u) => t + (cu[u] || 0), 0);
+  const nU = Object.keys(cu).filter((u) => UNIVERS.includes(u)).length;
+  console.log('univers : ' + Object.entries(cu).map(([u, n]) => `${u} ${n}`).join(' · '));
+  if (nFond > 2) defauts.push(`univers : ${nFond} posts « fondamentaux_commercants » (Google, WhatsApp, paiement en boutique) — 2 au plus par semaine (décision du 15/12/2026) ; remplace-les par de l'IA, des tendances marketing, du business Afrique…`);
+  if (pu.length >= 5 && nU < 4) defauts.push(`univers : ${nU} univers différents — au moins 4 par semaine (docs/growth-kb/14-ligne-ouverte.md)`);
+  if (pu.length >= 5 && nActu < 2) defauts.push(`univers : ${nActu} post(s) IA/outils, tendances marketing ou business Afrique — au moins 2 par semaine`);
+}
 if (defauts.length) { console.log(`✖ ${defauts.length} défaut(s) :`); for (const d of defauts) console.log('  - ' + d); process.exit(1); }
 console.log('✔ aucun défaut mécanique');

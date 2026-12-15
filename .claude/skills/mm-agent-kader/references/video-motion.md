@@ -157,6 +157,30 @@ la refuse dans la mission automatique.
 | `pub` | `pub { budget, portee, barres[] }` | budget, portée qui monte | Mythe (booster), Décryptage pub |
 | `ia` | `ia { floue, precise, reponse }` | question floue barrée, question précise, réponse | Offre Rysmo, Coulisses |
 
+## Le test de compréhension (obligatoire, retour de Max du 29/11/2026)
+Max : « je ne comprends pas le texte, j'ai peur que les visiteurs ne comprennent pas ». Une vidéo
+peut être belle, conforme et incompréhensible. Entre le script et le rendu, **Béatrice** (à défaut
+Mariam) lit **seulement le texte affiché**, dans l'ordre :
+
+    node design/studio/scene.mjs design/studio/scripts/<slug>.json --texte
+
+et répond par écrit, comme si elle tombait dessus en faisant défiler :
+1. **Quel est le problème ?** (vécu, concret, posé dans les 3 premières secondes)
+2. **Que dois-je faire, concrètement ?** (le geste, pas le thème)
+3. **Qu'est-ce que j'y gagne ?**
+4. **Pour qui c'est ?** — et quel savoir préalable cela demande (réponse attendue : aucun).
+Une réponse manquante, ou qui demande un savoir préalable → le script repart chez Kader. Les
+réponses vont dans `"comprehension": { probleme, geste, gain, pour_qui, savoir_prealable }` du script
+et dans le `Brief` du post.
+
+**Structure narrative par défaut** : problème vécu → conséquence → solution en gestes → bénéfice → CTA.
+Chaque scène porte un `"role"` : `probleme`, `question`, `consequence`, `solution`, `benefice`, `cta`.
+
+Règles tenues par `scene.mjs` (code 4) : problème ou question dès la 1re scène ; une `solution` ; pas de
+date abrégée (« 25 déc. », « le 25 ») ; jargon (fiche Google, SEO, ciblage, PI-SPI…) expliqué à l'écran à
+sa première apparition (`"explique": true`) ; le geste montré dans un téléphone `"grand": true` (texte
+d'interface ≥ 40 px, contrôlé par `verifier.mjs`).
+
 ## Par série : la recette v3 de chaque axe
 Musique : ambiances dans `design/studio/musique/CREDITS.md`. Photo FLUX type : personnes FICTIVES,
 lieux de Dakar, aucun texte ni logo, `"plein": true` pour les photos plein cadre. CTA : toujours
@@ -186,3 +210,16 @@ recette dans `design/studio/scripts/recette-*.json` (et `ton-argent-5-reflexes.j
 Si le vérificateur refuse : il dit quel texte, à quel instant et pourquoi (trop petit, sous
 l'interface, chevauchement, mot interdit). Raccourcis le texte ou découpe la scène en deux, puis
 relance. Ensuite : `script-video.md` § « La chaîne » (dépôt, post, carte Telegram).
+
+
+## Recettes v3 des rubriques de la ligne ouverte (décision de Max, 15/12/2026)
+`docs/growth-kb/14-ligne-ouverte.md`. Même standard v3, même test de compréhension ; écrans génériques, aucun logo d'éditeur ni de plateforme.
+| Rubrique | Durée | Territoire | Recette |
+|---|---|---|---|
+| **Ça vient de sortir** | 18-22 s | informe | `photo` (problème : « Tu as vu passer… ? ») → `chiffre` ou `mots` (la nouveauté, date, source) → écran `ia` ou `post` (ce que ça fait) → `etapes` « comment t'en servir dès aujourd'hui » → `cta` sur photo |
+| **L'outil de la semaine** | 20-25 s | forme | `photo` (le besoin) → écran `ia`/`post`/`pub` selon l'outil (le geste, pas à pas) → `etapes` → `chiffre` « 0 F » ou prix vérifié (source) → `cta` |
+| **Prompt du jour** | 15 s | forme | `titre` sur fond photo → `erreur` (prompt flou → prompt précis) → écran `ia` (la réponse qui s'écrit) → `cta` « copie-le » |
+| **Business Afrique** | 18-22 s | informe | `photo` (une rue, un marché, un bureau à Dakar, Abidjan, Lagos) → `chiffre`/`compteur` sourcé → `mots` (ce que ça dit du marché) → `etapes` « la leçon pour toi » → `cta` |
+| **Ils performent** | 20-25 s | transforme | `mots` (le fait marquant) → `etapes` (3 faits sourcés du parcours) → `citation` UNIQUEMENT si elle est publique et sourcée mot pour mot, sinon `titre` « La leçon » → `cta` ; pas de photo de la personne sans droit d'usage |
+| **Campagne décortiquée** | 20-25 s | informe | `titre` → `comparatif` ou `etapes` (les 4 ressorts) → `erreur` (ce qu'on copie mal) → `cta` ; aucune capture de la campagne |
+| **Tendance marketing** | 15-20 s | informe | `photo` → `signes` ou `barre` (ce qui monte, source) → `etapes` « comment t'en servir sans budget » → `cta` |
