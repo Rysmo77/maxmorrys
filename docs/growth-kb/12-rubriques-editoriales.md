@@ -3,6 +3,8 @@
 > Décidé en comité « contenu 360 » (Awa, Aminata, Thierry, Rokia) le 29/10/2026. Statut : proposition, **en attente de la validation de Max** (plan complet : `_bmad-output/growth/2026-10-29-plan-editorial-nov-jan.md`). Pour Mariam (lots), Aminata (calendrier), Cheikh (plume), Salimata (visuels).
 > Les règles de `00-essentiel.md` et de `10-community-management.md` restent valables ; ce fichier n'ajoute que les rubriques.
 
+> ⭐⭐ **Ligne éditoriale OUVERTE (décision de Max, 15/12/2026)** — `14-ligne-ouverte.md` fait foi : sept univers (IA et outils, tendances du marketing mondial, business en Afrique, personnes qui performent, carrière et compétences, réseaux sociaux, création de contenu), les fondamentaux commerçants (Google, WhatsApp, paiement en boutique) devenus **minoritaires (≤ 2 posts/semaine)**, au moins 4 univers par semaine, chaque post avec « Ce que tu apprends : … » dans son `Brief`, une actu toujours avec « comment t'en servir », source primaire obligatoire (une info vue sur X n'est retenue que confirmée à la source).
+
 > ⭐ **Ligne éditoriale d'abord éducative (décision de Max, 04/11/2026).** Max ne validait pas les posts parce qu'ils étaient « trop orientés business et pas très éducatifs ». Désormais : **au moins 80 % des posts enseignent quelque chose de concret et immédiatement utile** (une notion expliquée simplement, un réglage pas à pas, une astuce testable ce soir, une actu décryptée avec ce qu'elle change, une erreur fréquente et comment l'éviter, un exemple local avant/après). **Au plus 1 post d'offre par semaine**, et lui aussi apprend quelque chose avant de citer l'offre. CTA d'engagement (enregistre, partage, commente, essaie et dis-moi) plutôt que de vente ; pas de « Trouve ton pack » / « Rejoins le Club » au bout d'un post éducatif. Commerçants : des tutoriels, pas des arguments de vente. Stories : quiz, sondages, astuces express, « le saviez-tu » sourcé — pas de rappels d'offre.
 
 > **Cadence décidée par Max le 29/10/2026 : 8 à 10 posts par semaine + 3 stories au plus (décision du 04/11/2026).** Les rubriques gardent leur rendez-vous ; on réduit d'abord COULISSES et CERCLE ; OFFRE ≤ 2 par semaine.
@@ -16,7 +18,9 @@ Une rubrique est un **sous-format** rangé dans une des six séries NocoDB, qui 
 - en première ligne du `Brief` : « Rubrique : Flash du lundi » ;
 - dans le `sourcil` du visuel : `LE FLASH DU LUNDI · N°3`. Aucun emoji sur le visuel.
 
-## Les 8 rubriques
+## Les 8 rubriques d'origine
+
+> Sept rubriques **nouvelles** depuis le 15/12/2026 (« Ça vient de sortir », « L'outil de la semaine », « Prompt du jour », « Business Afrique », « Ils performent », « Campagne décortiquée », « Tendance marketing ») : `14-ligne-ouverte.md` § 2. « Le Flash du lundi » couvre désormais les trois univers d'actualité (IA/outils, tendances marketing, business Afrique), pas seulement Meta/Google/WhatsApp ; « L'outil à 0 F » s'élargit aux outils IA.
 
 | Rubrique | Promesse | Série | Fréquence, créneau (heure de Dakar) | Format, `Gabarit` |
 |---|---|---|---|---|

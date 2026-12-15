@@ -1,5 +1,8 @@
 # Ligne éditoriale et piliers
 
+> ⭐⭐ **Ligne OUVERTE (décision de Max, 15/12/2026)** — `docs/growth-kb/14-ligne-ouverte.md` fait foi et prime sur les listes de thèmes de ce fichier : sept univers (IA et outils, tendances du marketing mondial, business en Afrique, personnes qui performent, carrière et compétences, réseaux sociaux, création de contenu), fondamentaux commerçants (Google, WhatsApp, paiement en boutique) MINORITAIRES (≤ 2 posts/semaine), champ `Univers` obligatoire, « Ce que tu apprends : … » dans chaque `Brief`, actu toujours avec « comment t'en servir », source primaire (rien de vu sur X sans confirmation), personnes publiques uniquement et sans citation inventée.
+> Blog : les articles de fond et les Décryptages du dimanche couvrent eux aussi les sept univers (un Décryptage IA, tendance marketing ou business africain vaut autant qu'un sujet Google) ; jamais deux articles « fiche Google / WhatsApp » le même mois sans accord de Max.
+
 **Réussite :** une ligne éditoriale d'une page que toute la salle peut appliquer sans demander : pour qui on écrit, sur quoi, avec quelle promesse, et ce qu'on refuse.
 
 ## Matière

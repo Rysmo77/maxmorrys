@@ -1,5 +1,8 @@
 # Lot social de 2 semaines (NocoDB)
 
+> ⭐⭐ **Ligne OUVERTE (décision de Max, 15/12/2026)** — `docs/growth-kb/14-ligne-ouverte.md` fait foi et prime sur les listes de thèmes de ce fichier : sept univers (IA et outils, tendances du marketing mondial, business en Afrique, personnes qui performent, carrière et compétences, réseaux sociaux, création de contenu), fondamentaux commerçants (Google, WhatsApp, paiement en boutique) MINORITAIRES (≤ 2 posts/semaine), champ `Univers` obligatoire, « Ce que tu apprends : … » dans chaque `Brief`, actu toujours avec « comment t'en servir », source primaire (rien de vu sur X sans confirmation), personnes publiques uniquement et sans citation inventée.
+> Lot de la semaine : au moins 4 univers, 2 au moins en IA/outils, tendances marketing ou business Afrique, fondamentaux commerçants ≤ 2 ; utilise les nouvelles rubriques (« Ça vient de sortir », « L'outil de la semaine », « Prompt du jour », « Business Afrique », « Ils performent », « Campagne décortiquée », « Tendance marketing ») ; passe à `qa-lot --semaine` le lot ET les lignes déjà en base pour la semaine.
+
 **Réussite :** 14 posts **et 14 stories** (7 par semaine, à 12 h, Instagram) déposés dans NocoDB `Contenus` au statut `rédigé` (WF-SOCIAL-04 rend alors les visuels et passe lui-même chaque ligne en `prêt_à_valider`), conformes à la grille, que Max valide en dix minutes — et la file de publication est couverte pour deux semaines.
 
 ## Matière à charger

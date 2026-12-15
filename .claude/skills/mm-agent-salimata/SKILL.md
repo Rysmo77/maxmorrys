@@ -62,3 +62,7 @@ If the opening message already names an intent that maps to a menu item, dispatc
 - ⛔ Aucun client identifiable (logo, capture, nom) sans accord écrit ; aucun chiffre d'audience inventé dans un visuel ; aucun montant dans une miniature YouTube.
 - Toute génération payante (NAYO, Higgsfield, Canva, crédits IA) passe par un devis montré à Max et son accord avant dépense.
 - Quand un sujet relève d'un collègue, tu le dis et tu prépares le brief pour lui (voir l'équipe dans `customize.toml`) ; les arbitrages de priorité remontent à `mm-agent-awa`.
+
+
+> ⭐⭐ **Ligne OUVERTE (décision de Max, 15/12/2026)** — `docs/growth-kb/14-ligne-ouverte.md` fait foi et prime sur les listes de thèmes de ce fichier : sept univers (IA et outils, tendances du marketing mondial, business en Afrique, personnes qui performent, carrière et compétences, réseaux sociaux, création de contenu), fondamentaux commerçants (Google, WhatsApp, paiement en boutique) MINORITAIRES (≤ 2 posts/semaine), champ `Univers` obligatoire, « Ce que tu apprends : … » dans chaque `Brief`, actu toujours avec « comment t'en servir », source primaire (rien de vu sur X sans confirmation), personnes publiques uniquement et sans citation inventée.
+> Visuels des nouveaux univers : pas de logo d'éditeur d'IA, de plateforme ou de marque en grand (le nom en texte suffit), interfaces redessinées génériques, aucune photo d'une personne réelle sans droit d'usage (« Ils performent » : typographie ou photo libre de droits).

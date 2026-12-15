@@ -1,5 +1,8 @@
 # Mission autonome — un article (salle de rédaction, deux par semaine)
 
+> ⭐⭐ **Ligne OUVERTE (décision de Max, 15/12/2026)** — lis `docs/growth-kb/14-ligne-ouverte.md` AVANT tout : sept univers (IA et outils, tendances du marketing mondial, business en Afrique, personnes qui performent, carrière et compétences, réseaux sociaux, création de contenu) ; les fondamentaux commerçants (Google, WhatsApp, paiement en boutique) sont MINORITAIRES (≤ 2 posts/semaine) ; chaque ligne porte un `Univers` et, dans son `Brief`, « Ce que tu apprends : … » ; une actu n'existe qu'avec « comment t'en servir » ; une info vue sur X/LinkedIn n'est retenue que confirmée à la source primaire.
+> Le blog suit la même ouverture : le Décryptage du dimanche peut porter sur l'IA, une tendance marketing, le business africain ou une personne qui performe (faits sourcés) ; le jeudi alterne les univers (jamais deux articles « fiche Google / WhatsApp » le même mois sans accord de Max).
+
 Deux fois par semaine, le **jeudi et le dimanche à 08:00** (Dakar ; décision de Max du 10/11/2026), la salle de rédaction prépare **un article** et le dépose **en brouillon** dans Firestore. Max le valide ensuite sur Telegram (✅ Publier / ❌ Refuser) : `blog-publish.mjs --apply` soumet le brouillon, et la carte (couverture, résumé, article complet en pièce jointe) part toute seule (WF-BLOG-NOTIFY, au plus tard 30 min après). **Toi, tu ne publies rien.**
 
 ## Deux lignes : le fond et l'actualité (décision de Max, 10/11/2026)
