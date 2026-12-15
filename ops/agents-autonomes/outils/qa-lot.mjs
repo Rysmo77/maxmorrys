@@ -45,6 +45,18 @@ const VIDEO = ['reel', 'short'];
 const UNIVERS = ['ia_outils', 'tendances_marketing', 'business_afrique', 'ils_performent', 'carriere_competences',
   'reseaux_sociaux', 'contenu_creation', 'fondamentaux_commercants', 'offre'];
 const UNIVERS_ACTU = ['ia_outils', 'tendances_marketing', 'business_afrique'];
+// Réglages de Max (cartes Telegram 97-100) : ops/agents-autonomes/reglages-ligne.json, à côté du dépôt
+// ou de /opt/mm-agents. Absent ou illisible → valeurs par défaut du 15/12/2026.
+const REGLAGES = (() => {
+  const url = new URL(import.meta.url);
+  for (const f of [process.env.MM_REGLAGES_LIGNE, new URL('../reglages-ligne.json', url).pathname,
+    '/home/maxmorrys/agents/maxmorrys.me/ops/agents-autonomes/reglages-ligne.json'].filter(Boolean)) {
+    try { return JSON.parse(readFileSync(f, 'utf8')); } catch { /* suivant */ }
+  }
+  return {};
+})();
+const FOND_MAX = Number.isInteger(REGLAGES.fondamentaux_max_semaine) ? REGLAGES.fondamentaux_max_semaine : 2;
+const PORTRAITS = REGLAGES.ils_performent || 'tous';
 const APPRENDS = /ce que tu apprends\s*:\s*\S.{8,}/i;
 const REQUIS = ['Univers', 'Titre', 'Thematique', 'Pilier', 'Serie', 'Offre', 'Cible', 'Reseau', 'Format_Post', 'Date_Publication_Prevue', 'Brief', 'Texte', 'Visual_Strategy', 'Gabarit', 'Slides_JSON', 'Status'];
 const mots = (t) => String(t || '').trim().split(/\s+/).filter(Boolean).length;
@@ -82,6 +94,7 @@ rows.forEach((r, i) => {
     videos.push(r);
     return;
   }
+  if (r.Univers === 'ils_performent' && PORTRAITS === 'non') ko(r, i, 'Univers « ils_performent » désactivé par Max (reglages-ligne.json : ils_performent = non)');
   if (r.Univers && !UNIVERS.includes(r.Univers)) ko(r, i, `Univers inconnu « ${r.Univers} » (valeurs : ${UNIVERS.join(', ')})`);
   if (!APPRENDS.test(String(r.Brief || ''))) ko(r, i, 'Brief sans la ligne « Ce que tu apprends : … » (une phrase concrète) — règle du 15/12/2026 : un post qui n\'apprend rien ne part pas');
   for (const k of REQUIS) if (r[k] == null || String(r[k]).trim() === '') {
@@ -198,7 +211,7 @@ if (lundi) {
   const nActu = UNIVERS_ACTU.reduce((t, u) => t + (cu[u] || 0), 0);
   const nU = Object.keys(cu).filter((u) => UNIVERS.includes(u)).length;
   console.log('univers : ' + Object.entries(cu).map(([u, n]) => `${u} ${n}`).join(' · '));
-  if (nFond > 2) defauts.push(`univers : ${nFond} posts « fondamentaux_commercants » (Google, WhatsApp, paiement en boutique) — 2 au plus par semaine (décision du 15/12/2026) ; remplace-les par de l'IA, des tendances marketing, du business Afrique…`);
+  if (nFond > FOND_MAX) defauts.push(`univers : ${nFond} posts « fondamentaux_commercants » (Google, WhatsApp, paiement en boutique) — ${FOND_MAX} au plus par semaine (reglages-ligne.json) ; remplace-les par de l'IA, des tendances marketing, du business Afrique…`);
   if (pu.length >= 5 && nU < 4) defauts.push(`univers : ${nU} univers différents — au moins 4 par semaine (docs/growth-kb/14-ligne-ouverte.md)`);
   if (pu.length >= 5 && nActu < 2) defauts.push(`univers : ${nActu} post(s) IA/outils, tendances marketing ou business Afrique — au moins 2 par semaine`);
 }
