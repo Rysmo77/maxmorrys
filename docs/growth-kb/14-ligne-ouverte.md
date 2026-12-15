@@ -10,6 +10,19 @@
 > Ce fichier **prime** sur toute liste de thèmes plus étroite ailleurs (plans, rubriques, skills).
 > `00-essentiel.md` (interdits), `03-charte-voix.md` et `10-community-management.md` (ton) restent valables.
 
+## 0. Réglages de Max (à jour dans `ops/agents-autonomes/reglages-ligne.json`)
+
+Quatre questions posées à Max sur Telegram le 15/12/2026 (cartes 97 à 100). Tant qu'il n'a pas répondu, les
+valeurs par défaut ci-dessous s'appliquent ; **le fichier JSON fait foi** (qa-lot le lit) et ce paragraphe se met
+à jour avec lui.
+
+| Réglage | Valeur | Ce que ça veut dire |
+|---|---|---|
+| `ils_performent` (carte 97) | **tous** | portraits de personnalités publiques du monde entier, faits sourcés (`afrique` : surtout l'Afrique ; `afrique_seule` ; `non` : pas de portraits) |
+| `actu_affaires` (carte 98) | **si_apprend** | l'actu générale des affaires seulement si elle apprend quelque chose d'utilisable (`marketing_ia_seulement` ; `une_par_semaine`) |
+| `fondamentaux_max_semaine` (carte 99) | **2** | posts Google / WhatsApp / paiement en boutique au plus par semaine |
+| `outils_ia` (carte 100) | **tous** | outils gratuits et payants, prix vérifié (`surtout_gratuits` ; `pros_aussi`) |
+
 ## 1. Le cadre : sept univers ouverts, pas une liste de sujets
 
 Max-Morrys aide les entrepreneurs et les apprenants d'Afrique francophone à **réussir dans le digital**.
