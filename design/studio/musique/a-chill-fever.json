@@ -1,0 +1,10 @@
+{
+  "titre": "A Chill Fever (loopable)",
+  "auteur": "Pro Sensory",
+  "licence": "CC0",
+  "source": "https://opengameart.org/content/a-chill-fever-loopable",
+  "bpm": 130.4,
+  "phase": 0.1,
+  "boucleTemps": 96,
+  "mesure": "tempo mesuré par design/studio/tempo.py (autocorrélation de l'enveloppe d'attaque)"
+}

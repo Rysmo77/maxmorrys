@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import type { Firestore } from '@mm/firestore-rest';
 
-import { faqSlug, getFaqQuestionMeta, getFaqSlugs, withFaqIndexJsonLd } from '../src/prerender/faq';
+import { faqSlug, getFaqQuestionMeta, withFaqIndexJsonLd } from '../src/prerender/faq';
 import type { PageMeta } from '../src/prerender/types';
 
 /**
@@ -66,9 +66,11 @@ describe('getFaqQuestionMeta', () => {
     expect(meta).not.toBeNull();
     expect(meta?.title).toBe("C'est qui Max-Morrys ? | Max-Morrys");
     expect(meta?.description).toContain('marketing digital');
-    // Le défaut réparé : ni le titre générique, ni le noindex.
+    // Le défaut réparé : plus le titre générique.
     expect(meta?.title).not.toContain('Maîtrise le digital');
-    expect(meta?.noIndex).toBeFalsy();
+    // Hors index mais liens suivis (08/12/2026) : aucune question n'était indexée, la réponse
+    // vit dans le JSON-LD de l'index `/faq`. Surtout pas `nofollow`.
+    expect(meta?.noIndex).toBe('follow');
   });
 
   it('pose le h1, le corps et le fil d’Ariane de la question', async () => {
@@ -159,14 +161,5 @@ describe('index /faq', () => {
     const meta = await withFaqIndexJsonLd(broken, BASE);
     expect(meta.title).toBe(BASE.title);
     expect(meta.jsonLd).toBeUndefined();
-  });
-});
-
-describe('getFaqSlugs', () => {
-  it('ne rend qu’une adresse par slug', async () => {
-    // Deux questions au même slug dérivé ne font pas deux pages : le sitemap ne doit pas
-    // déclarer deux fois la même URL.
-    const twin = { ...QUESTION, order: 24 };
-    expect(await getFaqSlugs(db([QUESTION, twin]))).toEqual(['c-est-qui-max-morrys']);
   });
 });

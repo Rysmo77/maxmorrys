@@ -1,0 +1,10 @@
+{
+  "titre": "Tropical Loop",
+  "auteur": "wipics",
+  "licence": "CC0",
+  "source": "https://opengameart.org/content/tropical-loop",
+  "bpm": 111.1,
+  "phase": 0.0,
+  "boucleTemps": 32,
+  "mesure": "tempo mesuré par design/studio/tempo.py (autocorrélation de l'enveloppe d'attaque)"
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "mot-du-digital-seo-local",
+  "format": "story",
+  "territoire": "forme",
+  "etiquette": "Le mot du digital",
+  "musique": "a-chill-fever",
+  "sources": [
+    "Article publié « Comment fonctionne le SEO local ? » (19/11/2026)",
+    "Fiche générique, données fictives"
+  ],
+  "scenes": [
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a pharmacy street at dusk with people walking, warm lights, no readable signs",
+        "lieu": "a neighborhood in Dakar",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Le [SEO local]",
+      "duree": 2.9
+    },
+    {
+      "type": "illustration",
+      "glyphe": "pin",
+      "titre": "Être trouvé [près] de toi",
+      "corps": "Quand on cherche « près de moi ».",
+      "duree": 3.4
+    },
+    {
+      "type": "telephone",
+      "titre": "Une fiche [à jour]",
+      "ecran": "fiche",
+      "fiche": {
+        "nom": "Pharmacie du quartier",
+        "categorie": "Pharmacie · Dakar",
+        "horaire": "8 h - 22 h",
+        "jour": "Dim.",
+        "exception": "9 h - 13 h"
+      },
+      "duree": 3.4
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "close-up of a hand holding a phone with a map-like abstract screen in a street",
+        "lieu": "a neighborhood in Dakar",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Retiens-le",
+      "corps": "Le mot de la semaine prochaine ?",
+      "bouton": "Dis-le en commentaire",
+      "duree": 2.9
+    }
+  ]
+}

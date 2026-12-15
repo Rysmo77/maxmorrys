@@ -1,6 +1,7 @@
 import { where, orderBy, limit, startAfter, doc, updateDoc, increment, type DocumentData } from 'firebase/firestore';
 import { getCollection, createDoc, setDocById, deleteDocById, db } from './helpers';
 import type { BlogPost } from '../../types';
+import { ecritureArticle } from '../blogEn';
 
 export async function getPublishedPosts(limitN = 50): Promise<BlogPost[]> {
   return getCollection<BlogPost>(
@@ -56,9 +57,14 @@ export async function getAllPosts(): Promise<BlogPost[]> {
   return getCollection<BlogPost>('blog', orderBy('publishedAt', 'desc'));
 }
 
-export async function savePost(data: Omit<BlogPost, 'id'>, id?: string): Promise<string> {
+/**
+ * Enregistre un article. Une MISE À JOUR retire toujours la version anglaise stockée DANS
+ * LA MÊME écriture : `setDoc(merge: true)` laisserait sinon un `en` traduit de l'ancien
+ * texte. Pas d'option : un appelant ne peut pas l'oublier. (Un article neuf n'en a pas.)
+ */
+export async function savePost(data: Omit<BlogPost, 'id' | 'en'>, id?: string): Promise<string> {
   if (id) {
-    await setDocById('blog', id, data as DocumentData);
+    await setDocById('blog', id, ecritureArticle(data, true));
     return id;
   }
   return createDoc('blog', data as DocumentData);

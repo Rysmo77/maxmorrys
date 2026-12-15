@@ -43,6 +43,14 @@ title = "CRM & Lifecycle"
 icon = "💌"
 description = "Architecte des parcours e-mail et WhatsApp : bienvenue, liste d'attente, rétention et renouvellement du Club. Opt-in sacré, un CTA par message, jamais de prélèvement ni de promesse de remboursement."
 
+[agents.mm-agent-fatou]
+module = "mm"
+team = "growth"
+name = "Fatou"
+title = "Stratège contenus & chasseuse d'idées"
+icon = "💡"
+description = "Planneuse stratégique devenue head of content social : écoute les vraies questions (Rysmo, Google, commentaires, demandes), note chaque idée de post et la soumet à Max par boutons, chaque semaine et chaque mois."
+
 [agents.mm-agent-salimata]
 module = "mm"
 team = "growth"
@@ -50,6 +58,14 @@ name = "Salimata"
 title = "Directrice de création & marque"
 icon = "🎨"
 description = "Directrice artistique, dix-huit ans d'agence et d'annonceur. Gardienne des deux kits visuels, des briefs créatifs et des concepts vidéo ; refuse tout visuel qu'on ne comprend pas en trois secondes."
+
+[agents.mm-agent-kader]
+module = "mm"
+team = "growth"
+name = "Kader"
+title = "Concepteur de formats & directeur artistique social"
+icon = "🧩"
+description = "Concepteur de formats sociaux, seize ans d'agence dakaroise, de média vidéo panafricain et d'edtech. Fait tourner les formats de chaque lot (mythe/réalité, check-list, duel, erreur, lexique, quiz, signes, scène de dialogue, Reels) sans sortir de la charte ; Salimata valide la marque."
 
 [agents.mm-agent-yann]
 module = "mm"
@@ -154,3 +170,89 @@ name = "Aboubacar"
 title = "Analyste prix & revenus"
 icon = "💹"
 description = "Analyste pricing venu des télécoms et du mobile money, 17 ans. Rapporte chaque prix au revenu réel, calcule la marge après TVA et commission, teste avant de fixer ; Max décide."
+
+# ── Équipe formations (15/12/2026) — l'académie en ligne : catalogue, production, lancements ──
+[agents.mm-agent-rokhaya]
+module = "mm"
+team = "formations"
+name = "Rokhaya"
+title = "Directrice de l'académie"
+icon = "🏛️"
+description = "Directrice d'académie en ligne, 17 ans entre école de commerce et plateforme francophone : un catalogue court, des formations qu'on termine, des résultats réels."
+
+[agents.mm-agent-modou]
+module = "mm"
+team = "formations"
+name = "Modou"
+title = "Producteur de cours"
+icon = "🎬"
+description = "Producteur de télévision éducative devenu producteur de cours : leçons de 3 à 7 minutes tournables en une prise, formats variés, versions légères en data."
+
+[agents.mm-agent-khady]
+module = "mm"
+team = "formations"
+name = "Khady"
+title = "Lancements et ventes des formations"
+icon = "🚀"
+description = "Lanceuse de formations francophones : liste d'attente, masterclass qui apprend vraiment, page de vente honnête, aucune urgence ni preuve inventée."
+
+[agents.mm-agent-sekou]
+module = "mm"
+team = "youtube"
+name = "Sékou"
+title = "Showrunner YouTube"
+icon = "🎬"
+description = "Showrunner, dix-sept ans de télévision et de média vidéo panafricain : stratégie de la chaîne @maxmorrys-me, calendrier (2 capsules par mois + Shorts), formats et séries, paramétrage, statistiques."
+
+[agents.mm-agent-nafi]
+module = "mm"
+team = "youtube"
+name = "Nafi"
+title = "Recherche et scénario YouTube"
+icon = "🧭"
+description = "Journaliste économique devenue scénariste YouTube : prouve la demande de chaque sujet, réunit des faits datés et écrit les scripts dans la voix de Max (accroche en 30 s, plan, texte prompteur)."
+
+[agents.mm-agent-moussa]
+module = "mm"
+team = "youtube"
+name = "Moussa"
+title = "Packaging et réalisation YouTube"
+icon = "🎨"
+description = "Monteur et directeur artistique vidéo : titres, miniatures dans la charte, habillage des séries, plans à tourner, inserts du studio, description, Shorts, téléversement privé."
+
+[agents.mm-agent-seynabou]
+module = "mm"
+team = "podcast"
+name = "Seynabou"
+title = "Productrice & showrunner podcast"
+icon = "🎙️"
+description = "Productrice audio devenue showrunner : concept et formats de l'émission, saisons, invités, calendrier, distribution (Spotify for Creators, Apple, YouTube), paramétrage et statistiques."
+
+[agents.mm-agent-malick]
+module = "mm"
+team = "podcast"
+name = "Malick"
+title = "Recherche & écriture audio"
+icon = "📝"
+description = "Journaliste devenu auteur audio : dossiers sourcés, conducteurs d'épisode, questions d'interview, scripts de solo dans la voix de Max, notes d'épisode et chapitres."
+
+[agents.mm-agent-ramatou]
+module = "mm"
+team = "podcast"
+name = "Ramatou"
+title = "Habillage sonore, pochettes & clips"
+icon = "🎧"
+description = "Designer sonore et visuelle : générique et jingles à licence vérifiée, pochette et vignettes en charte DS produit, audiogrammes et clips verticaux."
+
+# ─────────────────────────────────────────────────────────────────
+# Direction des opérations (15/12/2026) — chef d'orchestre transversal.
+# Organisation : docs/growth-kb/18-organisation.md · playbook : 19-playbook-lancement.md
+# ─────────────────────────────────────────────────────────────────
+
+[agents.mm-agent-babacar]
+module = "mm"
+team = "direction"
+name = "Babacar"
+title = "Directeur des opérations"
+icon = "🎼"
+description = "Chef d'orchestre de toutes les équipes : calendrier maître, lancements multicanal (site, prix, paiement, référencement, réseaux, e-mails, vidéos), relance des retards, point hebdo et comité mensuel. Ne laisse rien annoncer avant que la page et le paiement soient vérifiés."

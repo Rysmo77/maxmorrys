@@ -60,6 +60,7 @@ import { spotifyProxy } from './handlers/spotifyProxy';
 import { syncMediaStatsManual } from './handlers/syncMediaStatsManual';
 import { weeklyClubDigestManual } from './handlers/weeklyClubDigestManual';
 import { translateContent } from './handlers/translateContent';
+import { traduireArticle } from './handlers/traduireArticle';
 import { youtubeProxy } from './handlers/youtubeProxy';
 
 export type CallHandler = (data: unknown, context: CallContext) => Promise<unknown>;
@@ -127,6 +128,8 @@ export const HANDLERS: Record<string, CallHandler> = {
   reindexSearch,
   reserverSession,
   backfillSlugEn,
+  // Version anglaise stockée d'un article (publication depuis l'admin, rattrapage).
+  traduireArticle,
   backfillLigne,
   weeklyClubDigestManual,
   // Répond à un message de contact : écrit la réponse, notifie, envoie l'e-mail.

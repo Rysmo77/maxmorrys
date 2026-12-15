@@ -1,0 +1,69 @@
+{
+  "slug": "coulisses-sujets",
+  "format": "story",
+  "territoire": "forme",
+  "etiquette": "Coulisses",
+  "musique": "lofi-chill",
+  "sources": [
+    "Idée NocoDB (Fatou) « Comment je choisis les sujets de mes posts » ; sources réelles : questions posées à Rysmo, commentaires, recherches",
+    "Aucun visage de Max (pas de photo fournie)"
+  ],
+  "scenes": [
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a desk seen from above with a notebook, a laptop and a cup of tea, hands writing, face out of frame",
+        "lieu": "a home office",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "D'où viennent mes [sujets]",
+      "duree": 3.4
+    },
+    {
+      "type": "etapes",
+      "titre": "Je [lis]",
+      "etapes": [
+        "Vos questions en commentaire",
+        "Les questions posées à Rysmo",
+        "Ce que vous cherchez sur Google"
+      ],
+      "duree": 3.9
+    },
+    {
+      "type": "telephone",
+      "titre": "Ta question [compte]",
+      "ecran": "ia",
+      "ia": {
+        "floue": "Le marketing, c'est quoi ?",
+        "precise": "Comment trouver des clients à Dakar ?",
+        "reponse": "1. Ta fiche Google. 2. Ton WhatsApp. 3. Tes avis."
+      },
+      "duree": 3.9
+    },
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "close-up of sticky notes and a pen on a wooden desk, warm lamp light",
+        "lieu": "a home office",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Puis je [teste]",
+      "duree": 2.5
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "a laptop on a desk by a window with plants, warm evening light, nobody in frame",
+        "lieu": "a home office",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Pose ta question",
+      "corps": "Elle sera peut-être le prochain post.",
+      "bouton": "Écris-la en commentaire",
+      "duree": 3.4
+    }
+  ]
+}

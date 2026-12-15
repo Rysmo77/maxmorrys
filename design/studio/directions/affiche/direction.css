@@ -1,0 +1,40 @@
+/* C — AFFICHE (« le Manifeste »). Intention : un message, en grand, dans la couleur pleine
+   du territoire. Mots géants Fraunces, arc de marque, presque rien d'autre. Tendances 2026 :
+   typographie expressive et maximaliste (Adobe, Pinterest Predicts). Pour : Tendance
+   marketing, Mythe ou réalité, chiffres forts, couvertures de Reels, citations.
+   Règle de contraste : texte blanc sur bleu, violet ; texte encre sur orange et teal. */
+.dir-affiche .af-aplat { position: absolute; inset: 0; z-index: 0; background: var(--teinte); }
+.dir-affiche { --af-texte: #fff; --af-doux: rgba(255,255,255,.86); }
+.dir-affiche.t-informe, .dir-affiche.t-digitalise { --af-texte: var(--ink); --af-doux: rgba(14,17,22,.82); }
+.dir-affiche .af-tete { left: 80px; right: 80px; top: 64px; display: flex; justify-content: space-between; align-items: center; }
+.dir-affiche.format-story .af-tete--story { top: 240px; }
+.dir-affiche .nom-marque { color: var(--af-texte); }
+.dir-affiche .af-mono { font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; text-transform: uppercase; color: var(--af-texte); }
+.dir-affiche .af-geant { font-family: var(--f-display); font-weight: 900; font-size: 190px; line-height: .9; letter-spacing: -0.045em; color: var(--af-texte); }
+.dir-affiche .af-geant--moyen { font-size: 132px; line-height: .95; }
+.dir-affiche .af-geant--story { font-size: 176px; }
+.dir-affiche .af-geant--reel { font-size: 230px; line-height: .88; }
+.dir-affiche .af-contraste { color: var(--ink); }
+.dir-affiche.t-forme .af-contraste, .dir-affiche.t-transforme .af-contraste { color: var(--mm-orange-n); }
+.dir-affiche .af-sous { font-family: var(--f-body); font-weight: 600; font-size: 54px; color: var(--af-doux); }
+.dir-affiche .af-sous--story { font-size: 58px; }
+.dir-affiche .af-liste { list-style: none; display: grid; gap: 22px; }
+.dir-affiche .af-liste li { display: grid; grid-template-columns: 140px 1fr; align-items: center; gap: 20px; padding-bottom: 22px; border-bottom: 4px solid color-mix(in srgb, var(--af-texte) 30%, transparent); }
+.dir-affiche .af-chiffre { font-family: var(--f-display); font-weight: 900; font-size: 140px; line-height: .9; color: var(--af-texte); }
+.dir-affiche .af-item { font-family: var(--f-display); font-weight: 700; font-size: 62px; line-height: 1.05; color: var(--af-texte); }
+.dir-affiche .af-liste--story .af-item { font-size: 60px; }
+.dir-affiche .af-bouton { display: inline-block; font-weight: 700; font-size: 48px; padding: 28px 44px; border-radius: 999px; background: var(--af-texte); color: var(--teinte); }
+.dir-affiche.t-informe .af-bouton, .dir-affiche.t-digitalise .af-bouton { color: #fff; }
+.dir-affiche .af-pied { left: 80px; bottom: 64px; }
+
+/* Le vérificateur mesure le contraste sur le fond du body : il porte la couleur pleine. */
+body.dir-affiche { background: var(--teinte); }
+
+/* Story et Reel : la colonne des boutons (TikTok, Instagram) occupe la droite du bas : texte sur 840 px. */
+.format-story section.calque, .format-story ol.calque, .format-story .ui-pile { max-width: 780px; }
+.dir-affiche .af-geant--story { font-size: 150px; }
+.dir-affiche.format-story .af-liste--story li { grid-template-columns: 110px 1fr; }
+.dir-affiche.format-story .af-liste--story .af-chiffre { font-size: 110px; }
+.dir-affiche.format-story .af-liste--story .af-item { font-size: 54px; }
+
+.nom-marque, .accent, .ui-accent, .ca-surligne { white-space: nowrap; }

@@ -48,7 +48,7 @@ import { buildCatalog } from './seo/catalog';
 import { buildRss } from './seo/rss';
 import { buildPodcastRss } from './seo/podcast-rss';
 import { buildSitemap } from './seo/sitemap';
-import { analyser, estPage, redirectionEspace, robotsTxt, type Espace } from './espaces';
+import { adresseCanonique, analyser, estPage, redirectionEspace, robotsTxt, type Espace } from './espaces';
 
 /** Les flux SEO sont recalculés au plus une fois par heure — comme leur `max-age` actuel. */
 const FEED_TTL_SECONDS = 3600;
@@ -138,6 +138,10 @@ export default {
 
     // Seules les lectures sont traitées au bord ; le reste part à l'origine.
     const isRead = request.method === 'GET' || request.method === 'HEAD';
+
+    // `http://` et `www.` → une seule adresse, avant tout le reste (voir `adresseCanonique`).
+    const canonique = isRead ? adresseCanonique(url) : null;
+    if (canonique) return redirectResponse({ location: canonique, code: 301, rule: null });
 
     /*
      * TROIS HÔTES, UNE ORIGINE (`./espaces.ts`). `demande.logique` est le chemin d'avant les

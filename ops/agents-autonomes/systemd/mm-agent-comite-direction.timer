@@ -1,0 +1,11 @@
+[Unit]
+Description=Babacar : comité de direction mensuel, le 1er à 11:00 Dakar (après la revue d'Awa)
+
+[Timer]
+OnCalendar=*-*-01 11:00:00 Africa/Dakar
+# Une exécution manquée (VPS éteint) n'est PAS rattrapée : on la lance à la main.
+Persistent=false
+Unit=mm-agent@comite-direction.service
+
+[Install]
+WantedBy=timers.target

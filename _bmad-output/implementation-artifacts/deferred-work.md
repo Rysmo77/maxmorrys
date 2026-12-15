@@ -141,3 +141,13 @@ ou de conformité magasin. Elles sont listées ici pour être VUES, plutôt qu'e
     4. Trace lisible par la console : écrire `system/backup_status` { lastRunAt, ok, counts, bytes, manifestKey } (règle : lecture admin, écriture `false` — seul le compte de service écrit). L'écran Infrastructure (`src/pages/admin/AdminInfra.tsx`, carte Sauvegarde) lira ce document au lieu de son état vide.
     5. RESTAURATION TESTÉE (la moitié qui manque toujours) : script `scripts/firestore-restore.mjs --date AAAA-MM-JJ --collection X --project demo-restore` qui rejoue un export dans l'émulateur, + un test d'intégration qui compare les comptes au manifest ; consigner la date du dernier essai dans `system/backup_status.lastRestoreTestAt`.
     Déploiement : `wrangler deploy` du Worker api + `firebase deploy --only firestore:rules` (pour `system/backup_status`).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-traduction-articles-en.md`
+  summary: Le pré-rendu des pages `/en/blog/*` garde le JSON-LD (headline, description, articleBody) et le fil d'Ariane en français, alors que l'anglais stocké (`en`) les fournirait.
+  evidence: `worker/apps/site/src/prerender/content.ts` branche blog : `jsonLd.headline = str(post.title)` ; préexistant, `translateMetaToEn` ne les a jamais traduits.
+- source_spec: `_bmad-output/implementation-artifacts/spec-traduction-articles-en.md`
+  summary: Aucun test ne vérifie que le secours Claude reçoit le délai `timeoutMs` (45 s pour un article).
+  evidence: `worker/packages/shared/test/translate.test.ts` ne couvre `timeoutMs` que sur Gemini ; remplacer `delai(config)` par `TIMEOUT_MS` dans `viaClaude` laisse tout vert.
+- source_spec: `_bmad-output/implementation-artifacts/spec-traduction-articles-en.md`
+  summary: L'étape « Traduction anglaise des articles » du cron 08:00 n'est pas testée telle que câblée dans `scheduled`.
+  evidence: aucune étape du cron n'a de test d'intégration ; la retirer laisse tous les tests verts.

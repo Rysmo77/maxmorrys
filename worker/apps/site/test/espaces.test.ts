@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { analyser, publier, publierMeta, redirectionEspace, robotsTxt } from '../src/espaces';
+import { adresseCanonique, analyser, publier, publierMeta, redirectionEspace, robotsTxt } from '../src/espaces';
 
 /**
  * Les trois hôtes au bord. La table vit dans `src/lib/espaces.ts` ; ce qui se vérifie ici,
@@ -104,14 +104,53 @@ describe('publier — canonical, hreflang et JSON-LD sur l’hôte public', () =
 describe('robotsTxt — un par sous-domaine', () => {
   it('ferme l’espace privé, dans les deux langues, et annonce son sitemap', () => {
     const edu = robotsTxt('edu', 'https://edu.maxmorrys.me');
-    expect(edu).toContain('Disallow: /mes-formations\n');
-    expect(edu).toContain('Disallow: /en/my-courses\n');
-    expect(edu).toContain('Disallow: /checkout\n');
+    expect(edu).toContain('Disallow: /mes-formations$\n');
+    expect(edu).toContain('Disallow: /mes-formations/\n');
+    expect(edu).toContain('Disallow: /en/my-courses$\n');
+    expect(edu).toContain('Disallow: /checkout?\n');
     expect(edu).toContain('Sitemap: https://edu.maxmorrys.me/sitemap.xml');
     expect(edu).not.toContain('Disallow: /formations');
     const club = robotsTxt('club', 'https://club.maxmorrys.me');
-    expect(club).toContain('Disallow: /fil\n');
-    expect(club).toContain('Disallow: /en/feed\n');
+    expect(club).toContain('Disallow: /fil$\n');
+    expect(club).toContain('Disallow: /en/feed/\n');
     expect(club).not.toContain('Disallow: /adhesion');
+  });
+
+  /*
+   * Une règle `Disallow` est un préfixe : `/en/members` fermait `/en/membership`, la page
+   * d'adhésion (Search Console, 08/12/2026). On rejoue ici l'algorithme de correspondance
+   * de Google (préfixe, `$` = fin d'adresse) sur les pages publiques des deux espaces.
+   */
+  it('ne ferme aucune page publique qui ressemble à un chemin privé', () => {
+    const bloque = (robots: string, url: string) =>
+      robots
+        .split('\n')
+        .filter((l) => l.startsWith('Disallow: '))
+        .map((l) => l.slice('Disallow: '.length))
+        .some((r) => (r.endsWith('$') ? url === r.slice(0, -1) : url.startsWith(r)));
+    const club = robotsTxt('club', 'https://club.maxmorrys.me');
+    for (const publique of ['/adhesion', '/en/membership', '/sessions', '/en/sessions', '/realisations']) {
+      expect(bloque(club, publique), publique).toBe(false);
+    }
+    for (const privee of ['/en/members', '/en/members/abc', '/membres', '/r/CODE', '/fil?x=1']) {
+      expect(bloque(club, privee), privee).toBe(true);
+    }
+  });
+});
+
+describe('adresseCanonique — https, sans www', () => {
+  const vers = (u: string) => adresseCanonique(new URL(u));
+  it('ramène www. et http:// sur l’adresse https de l’hôte, chemin et requête compris', () => {
+    expect(vers('https://www.maxmorrys.me/a-propos?utm_source=x')).toBe('https://maxmorrys.me/a-propos?utm_source=x');
+    expect(vers('http://maxmorrys.me/contact')).toBe('https://maxmorrys.me/contact');
+    expect(vers('http://www.maxmorrys.me/')).toBe('https://maxmorrys.me/');
+    expect(vers('http://edu.maxmorrys.me/formations')).toBe('https://edu.maxmorrys.me/formations');
+  });
+  it('laisse passer les adresses déjà canoniques, les autres hôtes et les validations de certificat', () => {
+    expect(vers('https://maxmorrys.me/blog')).toBeNull();
+    expect(vers('https://club.maxmorrys.me/')).toBeNull();
+    expect(vers('http://localhost:8787/')).toBeNull();
+    expect(vers('https://site-preview.example.workers.dev/')).toBeNull();
+    expect(vers('http://maxmorrys.me/.well-known/acme-challenge/abc')).toBeNull();
   });
 });

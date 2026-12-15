@@ -1,0 +1,72 @@
+{
+  "slug": "erreur-ecris-ton-prix",
+  "format": "story",
+  "territoire": "forme",
+  "etiquette": "Erreur fréquente",
+  "musique": "funky-house",
+  "sources": [
+    "Post NocoDB 185 « Écris ton prix », validé et publié par Max le 06/11/2026",
+    "Catalogue générique, prix fictifs"
+  ],
+  "scenes": [
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a tailor folding colorful clothes on a table in a small workshop",
+        "lieu": "a tailor workshop",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Écris ton [prix]",
+      "duree": 2.9
+    },
+    {
+      "type": "erreur",
+      "erreur": "« Prix en inbox »",
+      "correction": "« 12 000 F, livraison à Dakar comprise »",
+      "pourquoi": "Une question en moins avant de commander.",
+      "duree": 3.9
+    },
+    {
+      "type": "telephone",
+      "titre": "Un catalogue [clair]",
+      "ecran": "catalogue",
+      "catalogue": {
+        "titre": "Catalogue",
+        "produits": [
+          {
+            "nom": "Boubou",
+            "prix": "12 000 F"
+          },
+          {
+            "nom": "Pagne",
+            "prix": "6 500 F"
+          },
+          {
+            "nom": "Sac",
+            "prix": "9 000 F"
+          },
+          {
+            "nom": "Foulard",
+            "prix": "3 500 F"
+          }
+        ],
+        "choisi": 0
+      },
+      "duree": 3.4
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "close-up of hands wrapping a colorful fabric package for delivery",
+        "lieu": "a tailor workshop",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Essaie",
+      "corps": "Et dis-moi si les questions baissent.",
+      "bouton": "Enregistre ce Reel",
+      "duree": 2.9
+    }
+  ]
+}

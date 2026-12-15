@@ -1,0 +1,50 @@
+/* B — INTERFACE (« le Bureau »). Intention : l'outil à l'écran. Nuit, cartes en verre en
+   bento, fenêtre d'application générique, mono pour les étiquettes, lueurs du territoire.
+   Pour : L'outil de la semaine, Prompt du jour, Ça vient de sortir (IA), tutoriels d'outils.
+   Interdit : tout logo d'outil réel, toute capture d'écran réelle d'une marque. */
+.dir-interface { background: var(--night); color: #fff; }
+.dir-interface .ui-nuit { position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(760px 620px at 8% 4%, color-mix(in srgb, var(--teinte) 52%, transparent), transparent 70%),
+    radial-gradient(820px 700px at 100% 100%, color-mix(in srgb, var(--teinte-2) 40%, transparent), transparent 70%),
+    var(--night); }
+.dir-interface .ui-tete { left: 80px; right: 80px; top: 64px; display: flex; justify-content: space-between; align-items: center; }
+.dir-interface.format-story .ui-tete--story { top: 240px; }
+.dir-interface .nom-marque { color: #fff; }
+.dir-interface .ui-pastille { font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .1em; text-transform: uppercase; color: #fff;
+  padding: 12px 26px; border-radius: 999px; border: 2px solid rgba(255,255,255,.28); background: rgba(255,255,255,.08); }
+.dir-interface .ui-sourcil { font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; text-transform: uppercase; color: var(--teinte-nuit); }
+.dir-interface .ui-titre { font-family: var(--f-display); font-weight: 900; font-size: 96px; line-height: 1.02; letter-spacing: -0.03em; color: #fff; text-wrap: balance; }
+.dir-interface .ui-titre--grand { font-size: 124px; }
+.dir-interface .ui-accent { color: var(--teinte-nuit); }
+.dir-interface .ui-corps { font-size: 46px; line-height: 1.35; color: rgba(255,255,255,.86); }
+.dir-interface .ui-corps--petit { font-size: 40px; color: rgba(255,255,255,.8); }
+.dir-interface .ui-mono { font-family: var(--f-mono); font-weight: 700; font-size: 40px; color: var(--teinte-nuit); }
+.dir-interface .ui-item { font-family: var(--f-body); font-weight: 700; font-size: 50px; line-height: 1.15; color: #fff; margin: 14px 0 10px; }
+.dir-interface .ui-fenetre { border-radius: 44px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.16);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45); padding: 0 0 40px; overflow: hidden; }
+.dir-interface .ui-barre { display: flex; align-items: center; gap: 14px; padding: 26px 34px; border-bottom: 2px solid rgba(255,255,255,.12); margin-bottom: 30px; }
+.dir-interface .ui-barre span { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.3); }
+.dir-interface .ui-barre p { margin-left: 16px; font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .08em; color: rgba(255,255,255,.82); }
+.dir-interface .ui-bulle { margin: 0 34px; padding: 26px 32px; border-radius: 32px; font-size: 42px; line-height: 1.3; }
+.dir-interface .ui-bulle + .ui-bulle { margin-top: 22px; }
+.dir-interface .ui-bulle--moi { margin-left: 140px; background: var(--teinte); color: #fff; }
+.dir-interface.t-informe .ui-bulle--moi { color: var(--ink); }
+.dir-interface .ui-bulle--ia { margin-right: 140px; background: rgba(255,255,255,.14); color: #fff; }
+.dir-interface .ui-bento { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+.dir-interface .ui-case { border-radius: 40px; padding: 36px 34px; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.16); }
+.dir-interface .ui-case--teinte { background: color-mix(in srgb, var(--teinte) 30%, transparent); border-color: color-mix(in srgb, var(--teinte-nuit) 60%, transparent); }
+.dir-interface .ui-pile { display: grid; gap: 24px; }
+.dir-interface .ui-case--ligne { display: grid; grid-template-columns: 70px 1fr; gap: 20px; align-items: start; }
+.dir-interface .ui-case--ligne .ui-item { margin-top: 0; }
+.dir-interface .ui-citation { padding: 0 40px; font-family: var(--f-display); font-weight: 700; font-size: 80px; line-height: 1.1; color: #fff; text-wrap: balance; }
+.dir-interface .ui-cta { display: flex; gap: 24px; align-items: center; font-weight: 700; font-size: 48px; color: #fff; padding: 30px 40px; border-radius: 999px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.22); }
+.dir-interface .ui-notif { margin: 0 34px; display: flex; gap: 26px; align-items: center; padding: 30px; border-radius: 32px; background: rgba(255,255,255,.12); color: var(--teinte-nuit); }
+.dir-interface .ui-pied { left: 80px; bottom: 64px; font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+
+/* Story et Reel : la colonne des boutons (TikTok, Instagram) occupe la droite du bas : texte sur 840 px. */
+.format-story section.calque, .format-story ol.calque, .format-story .ui-pile { max-width: 780px; }
+.dir-interface.format-story .ui-case--ligne { padding: 30px 30px; }
+.dir-interface.format-story .ui-case--ligne .ui-item { font-size: 46px; }
+
+.nom-marque, .accent, .ui-accent, .ca-surligne { white-space: nowrap; }

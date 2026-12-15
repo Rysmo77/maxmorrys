@@ -13,9 +13,41 @@ export function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** Retire la syntaxe markdown pour extraire un corps en texte brut. */
+const ENTITES: Record<string, string> = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ',
+  laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”',
+  hellip: '…', ndash: '–', mdash: '—', eacute: 'é', egrave: 'è', agrave: 'à', ccedil: 'ç',
+};
+
+/**
+ * Retire les balises HTML et décode les entités.
+ *
+ * ⛔ LES ARTICLES SONT STOCKÉS EN HTML (éditeur riche), pas en Markdown. Sans ce passage,
+ * `<h1>…</h1><p>…` traversait `stripMarkdown` intact puis était ÉCHAPPÉ dans le corps
+ * pré-rendu : Googlebot lisait les balises comme du texte (relevé le 08/12/2026 sur tous les
+ * articles). Les fins de bloc deviennent des sauts de paragraphe, que le rendu du corps
+ * découpe ensuite. Les balises sont retirées AVANT le décodage, pour qu'un `&lt;` légitime
+ * du texte ne soit jamais pris pour une balise.
+ */
+export function stripHtml(value: string): string {
+  if (!/<[a-z!/][^>]*>/i.test(value) && !/&[#a-z0-9]+;/i.test(value)) return value;
+  return value
+    .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|h[1-6]|li|ul|ol|blockquote|pre|table|tr|section|article|figure)>/gi, '\n\n')
+    .replace(/<li[^>]*>/gi, '\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n: string) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&([a-z]+);/gi, (m, nom: string) => ENTITES[nom.toLowerCase()] ?? m)
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n[ \t]+/g, '\n');
+}
+
+/** Retire la syntaxe markdown — et le HTML, voir `stripHtml` — pour extraire un corps en texte brut. */
 export function stripMarkdown(markdown: string): string {
-  return markdown
+  return stripHtml(markdown)
     .replace(/```[\s\S]*?```/g, '') // blocs de code
     .replace(/`[^`]*`/g, '') // code inline
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '') // images

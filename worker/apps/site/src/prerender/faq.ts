@@ -178,6 +178,15 @@ export async function getFaqQuestionMeta(
     altEn: enUrl,
     lang,
     h1: item.question,
+    /*
+     * ⛔ HORS INDEX DEPUIS LE 08/12/2026, MAIS LIENS SUIVIS. Mesuré dans Search Console : AUCUNE
+     * des 64 adresses `/faq/<slug>` (FR + EN) n'était indexée — 25 « détectées, non indexées »,
+     * le reste inconnu. Une réponse de ~380 caractères est trop mince pour une page à elle
+     * seule, et l'adresse anglaise garde le slug français. La réponse n'est pas perdue :
+     * l'index `/faq` la porte en entier dans son JSON-LD `FAQPage` (`withFaqIndexJsonLd`).
+     * Le sitemap ne déclare plus ces adresses (`seo/sitemap.ts`).
+     */
+    noIndex: 'follow',
     bodyText: stripMarkdown(item.answer),
     jsonLd: questionJsonLd(item, frUrl),
     breadcrumbs: [
@@ -224,14 +233,15 @@ export async function withFaqIndexJsonLd(db: Firestore, meta: PageMeta): Promise
      * L'index listait ses questions à l'écran et AUCUNE dans le corps pré-rendu : le robot
      * voyait un titre et rien d'autre, donc aucun lien vers les pages qu'on vient d'ouvrir.
      * Les questions elles-mêmes sont le meilleur texte d'ancre possible.
+     *
+     * Depuis le 08/12/2026, l'index est la SEULE page FAQ indexable (les questions sont en
+     * `noindex, follow`) : il porte donc aussi chaque réponse, pas seulement la question.
      */
-    bodyText: [meta.bodyText, ...items.map((item) => item.question)].filter(Boolean).join('\n\n'),
+    bodyText: [
+      meta.bodyText,
+      ...items.map((item) => `${item.question}\n\n${stripMarkdown(item.answer)}`),
+    ]
+      .filter(Boolean)
+      .join('\n\n'),
   };
-}
-
-/** Les adresses des questions, pour le sitemap. */
-export async function getFaqSlugs(db: Firestore): Promise<string[]> {
-  const items = await getAllFaq(db);
-  // Deux questions peuvent produire le même slug dérivé : une seule adresse existe.
-  return [...new Set(items.map((item) => faqSlug(item)))];
 }

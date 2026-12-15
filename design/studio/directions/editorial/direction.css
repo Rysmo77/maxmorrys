@@ -1,0 +1,45 @@
+/* A — ÉDITORIAL (« le Journal »). Intention : la page de magazine. Grille, filets, folios,
+   grand titre Fraunces, photo cadrée avec légende. Tendances 2026 : retour des mises en page
+   éditoriales et « zine » (Adobe Express, Canva « Imperfect by Design »). Pour : Ils performent,
+   Business Afrique, Tendance marketing, Décryptages, portraits. */
+.dir-editorial .ed-papier { position: absolute; inset: 0; z-index: 0; background: var(--paper);
+  box-shadow: inset 0 0 0 26px var(--paper-2); }
+.dir-editorial .ed-tete { left: 80px; right: 80px; top: 64px; display: flex; justify-content: space-between; align-items: baseline;
+  padding-bottom: 18px; border-bottom: 6px solid var(--ink); }
+.dir-editorial.format-story .ed-tete--story { top: 240px; }
+.dir-editorial .ed-folio { font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.dir-editorial .ed-titre { font-family: var(--f-display); font-weight: 900; font-size: 92px; line-height: 1; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+.dir-editorial .ed-titre--une { font-size: 128px; }
+.dir-editorial .ed-titre--story { font-size: 120px; }
+.dir-editorial .ed-photo { overflow: hidden; border: 3px solid var(--ink); }
+.dir-editorial .ed-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.dir-editorial .ed-legende { font-family: var(--f-mono); font-weight: 400; font-size: 36px; letter-spacing: .06em; color: var(--ink-2); padding-top: 14px; border-top: 2px solid var(--line); }
+.dir-editorial .ed-colonne { padding-top: 30px; border-top: 2px solid var(--ink); }
+.dir-editorial .ed-suite { margin-top: 26px; font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .1em; text-transform: uppercase; color: var(--teinte-texte); }
+.dir-editorial .ed-pied { left: 80px; right: 80px; bottom: 64px; display: flex; justify-content: space-between; align-items: center; padding-top: 22px; border-top: 2px solid var(--ink); }
+.dir-editorial.format-story .ed-pied--story { bottom: 430px; }
+.dir-editorial .ed-pied .pastille { width: 64px; height: 64px; border-radius: 18px; }
+.dir-editorial .ed-pied .pastille img { width: 54px; height: 54px; }
+.dir-editorial .ed-pied .nom-marque { font-size: 38px; }
+.dir-editorial .ed-liste { list-style: none; }
+.dir-editorial .ed-liste li { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 28px 0; border-bottom: 2px solid var(--line); }
+.dir-editorial .ed-liste li:first-child { border-top: 6px solid var(--ink); }
+.dir-editorial .ed-num { font-family: var(--f-display); font-weight: 900; font-size: 104px; line-height: .9; color: var(--teinte-texte); }
+.dir-editorial .ed-item { font-family: var(--f-display); font-weight: 700; font-size: 56px; line-height: 1.08; color: var(--ink); margin-bottom: 8px; }
+.dir-editorial .ed-liste--story li { padding: 34px 0; }
+.dir-editorial .ed-guillemet { font-family: var(--f-display); font-weight: 900; font-size: 260px; line-height: .6; color: var(--teinte); }
+.dir-editorial .ed-citation { font-family: var(--f-display); font-weight: 700; font-size: 84px; line-height: 1.08; letter-spacing: -0.02em; color: var(--ink); margin-top: 10px; text-wrap: balance; }
+.dir-editorial .ed-signature { margin-top: 34px; font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.dir-editorial .ed-cta { font-family: var(--f-body); font-weight: 700; font-size: 48px; color: var(--ink); padding: 26px 0; border-top: 6px solid var(--teinte); }
+
+body.dir-editorial { background: var(--paper); }
+.dir-editorial .ed-titre--compact { font-size: 104px; }
+.dir-editorial .ed-liste--story li { padding: 26px 0; }
+
+/* Story et Reel : la colonne des boutons (TikTok, Instagram) occupe la droite du bas : texte sur 840 px. */
+.format-story section.calque, .format-story ol.calque, .format-story .ui-pile { max-width: 780px; }
+.dir-editorial.format-story .ed-liste--story li { padding: 20px 0; }
+.dir-editorial.format-story .ed-liste--story .ed-item { font-size: 50px; }
+.dir-editorial.format-story .ed-pied--story { right: 260px; }
+
+.nom-marque, .accent, .ui-accent, .ca-surligne { white-space: nowrap; }

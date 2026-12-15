@@ -1,0 +1,17 @@
+{
+  "_doc": "Réglages de la ligne ouverte (docs/growth-kb/14-ligne-ouverte.md § 0). Réponses de Max aux cartes Telegram 97 à 100 et 116, le 15/12/2026. Changer une valeur ici suffit : qa-lot.mjs lit ce fichier, les agents lisent le § 0.",
+  "ils_performent": "afrique",
+  "_ils_performent_valeurs": "tous | afrique | afrique_seule | non  (carte 97)",
+  "actu_affaires": "une_par_semaine",
+  "_actu_affaires_valeurs": "si_apprend | marketing_ia_seulement | une_par_semaine  (carte 98)",
+  "fondamentaux_max_semaine": 2,
+  "_fondamentaux_valeurs": "nombre maximal de posts fondamentaux_commercants par semaine : 1, 2 ou 3  (carte 99)",
+  "outils_ia": "tous",
+  "_outils_ia_valeurs": "tous | surtout_gratuits | pros_aussi  (carte 100)",
+  "outils_ia_angles": [
+    "gratuits",
+    "nocode_sites",
+    "image_video"
+  ],
+  "_outils_ia_angles_valeurs": "en plus des grands outils (Claude, ChatGPT…) : gratuits | nocode_sites | image_video | pros  (carte 116, choix multiple, 15/12/2026)"
+}

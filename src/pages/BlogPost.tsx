@@ -9,6 +9,7 @@ import { Eyebrow, KitButton, KitH2, KitSection, NightHero, Photo, type PhotoTone
 import { useLocalizedPath } from '../contexts/LanguageContext';
 import { useTranslatedText } from '../hooks/useTranslatedContent';
 import { getPostBySlug, getPublishedPosts, incrementBlogViews } from '../lib/firestore';
+import { anglaisStocke, sourceATraduire } from '../lib/blogEn';
 import { markdownToHtml, withArticleToc, type ArticleHeading } from '../lib/markdown';
 import { queryClient, queryKeys } from '../lib/queryClient';
 import { findCachedPost } from '../lib/blogCache';
@@ -170,12 +171,21 @@ export default function BlogPost() {
     category: post?.category ?? 'général',
   });
 
-  const translatedTitle = useTranslatedText(post?.title);
-  const translatedExcerpt = useTranslatedText(post?.excerpt);
+  /*
+    L'ANGLAIS STOCKÉ D'ABORD. Produit une fois côté serveur (voir `traduireArticle`), il est
+    là dès le premier rendu : les hooks de traduction reçoivent alors `undefined` et ne
+    partent pas. Sans `en` (pas encore produit, ou effacé par un enregistrement), la
+    traduction à la volée d'avant.
+  */
+  const en = anglaisStocke(post, language);
+  const translatedTitle = useTranslatedText(sourceATraduire(post?.title, en)) || en?.title || '';
+  const translatedExcerpt = useTranslatedText(sourceATraduire(post?.excerpt, en)) || en?.excerpt || '';
   const translatedPole = useTranslatedText(post ? categoryToPole(post.category) : '');
-  const translatedBody = useTranslatedText(post?.content);
-  const seoTitle = useTranslatedText(post?.metaTitle || post?.title);
-  const seoDescription = useTranslatedText(post?.metaDescription) || translatedExcerpt;
+  const translatedBody = useTranslatedText(sourceATraduire(post?.content, en)) || en?.content || '';
+  const seoTitle =
+    useTranslatedText(sourceATraduire(post?.metaTitle || post?.title, en)) || en?.metaTitle || en?.title || '';
+  const seoDescription =
+    useTranslatedText(sourceATraduire(post?.metaDescription, en)) || en?.metaDescription || translatedExcerpt;
 
   const corps = useMemo(
     () => withArticleToc(markdownToHtml(translatedBody || post?.content || '')),

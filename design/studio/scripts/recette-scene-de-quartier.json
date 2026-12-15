@@ -1,0 +1,87 @@
+{
+  "slug": "scene-de-quartier-commandes",
+  "format": "story",
+  "territoire": "digitalise",
+  "etiquette": "Scène de quartier",
+  "musique": "feel-good-island",
+  "sources": [
+    "Post NocoDB 178 « Les étiquettes WhatsApp Business », validé et publié par Max le 14/11/2026",
+    "Noms et commandes fictifs"
+  ],
+  "scenes": [
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a busy neighborhood grocery shop in the morning, a shopkeeper and customers, crates of fruit",
+        "lieu": "a neighborhood in Dakar",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Samedi, 11 h, la boutique [déborde]",
+      "duree": 3.4
+    },
+    {
+      "type": "telephone",
+      "titre": "Aucune commande [oubliée]",
+      "ecran": "etiquettes",
+      "lignes": [
+        {
+          "nom": "Aïda",
+          "apercu": "2 kilos d'oignons",
+          "etiquette": "Commande"
+        },
+        {
+          "nom": "Moussa",
+          "apercu": "Paiement envoyé",
+          "etiquette": "Payé"
+        },
+        {
+          "nom": "Fatou",
+          "apercu": "Merci, bien reçu",
+          "etiquette": "Livré"
+        }
+      ],
+      "duree": 3.9
+    },
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a delivery young man on a scooter waiting in front of a small shop, calm street",
+        "lieu": "a neighborhood in Dakar",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Tout le monde [suit]",
+      "duree": 2.5
+    },
+    {
+      "type": "etapes",
+      "titre": "En [3 gestes]",
+      "etapes": [
+        "Appui long sur la discussion",
+        "Icône étiquette",
+        "Commande, Payé, Livré"
+      ],
+      "duree": 3.9
+    },
+    {
+      "type": "illustration",
+      "glyphe": "check-circle",
+      "titre": "Tu ne perds plus [rien]",
+      "duree": 2.9
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "a shopkeeper smiling while handing a bag to a customer at the counter",
+        "lieu": "a neighborhood shop",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Partage-le",
+      "corps": "À un commerçant débordé le samedi.",
+      "bouton": "Enregistre ce Reel",
+      "duree": 3.4
+    }
+  ]
+}

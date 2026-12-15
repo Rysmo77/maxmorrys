@@ -1,0 +1,71 @@
+{
+  "slug": "fiche-google-fetes",
+  "format": "story",
+  "territoire": "digitalise",
+  "etiquette": "Astuce · Fiche Google",
+  "musique": "funky-house",
+  "sources": [
+    "Idée n° 13 « Ta fiche Google prête pour Noël et le Nouvel An », retenue par Max",
+    "Article publié le 10/11/2026 « Horaires de fêtes sur ta fiche Google » (maxmorrys.me/blog/horaires-fiche-google-fetes), qui cite l'aide Google Business Profile (horaires exceptionnels, photos, avis)",
+    "25 décembre et 1er janvier fériés au Sénégal (source citée dans l'article)",
+    "Interface générique, données fictives"
+  ],
+  "scenes": [
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a shopkeeper arranging festive decorations in the window of a small clothing boutique in the evening, warm lights",
+        "lieu": "a neighborhood shop in Dakar",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Ta fiche Google prête pour les [fêtes]",
+      "duree": 3.4
+    },
+    {
+      "type": "telephone",
+      "titre": "Le 25, tu es [fermé] ?",
+      "ecran": "fiche",
+      "fiche": {
+        "nom": "Boutique du quartier",
+        "categorie": "Boutique · Dakar",
+        "horaire": "9h-20h",
+        "jour": "25 déc.",
+        "exception": "Fermé"
+      },
+      "duree": 3.9,
+      "affiche": true,
+      "fond": {
+        "scene": "a small clothing boutique interior with festive string lights, shelves of folded fabrics, nobody in frame",
+        "lieu": "a neighborhood shop in Dakar"
+      }
+    },
+    {
+      "type": "etapes",
+      "titre": "En [3 réglages]",
+      "etapes": [
+        "Horaires exceptionnels du 25 et du 1er",
+        "Une photo de ta vitrine des fêtes",
+        "Réponds vite aux avis de décembre"
+      ],
+      "duree": 4.4,
+      "fond": {
+        "scene": "a shop counter with a smartphone, a notebook and festive decorations, shallow depth of field, nobody in frame",
+        "lieu": "a neighborhood shop in Dakar"
+      }
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "close-up of a hand holding a smartphone above a shop counter decorated for the holidays",
+        "lieu": "a neighborhood shop in Dakar",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Enregistre-le",
+      "corps": "Et règle tes horaires deux semaines avant, pas la veille.",
+      "bouton": "Enregistre ce Reel",
+      "duree": 3.4
+    }
+  ]
+}

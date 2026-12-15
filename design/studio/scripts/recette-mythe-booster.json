@@ -1,0 +1,60 @@
+{
+  "slug": "mythe-booster",
+  "format": "story",
+  "territoire": "forme",
+  "etiquette": "Mythe ou réalité",
+  "musique": "a-chill-fever",
+  "sources": [
+    "Post NocoDB 219 « Booster, Facebook Ads ou Google Ads : comment choisir », validé et publié par Max le 25/11/2026",
+    "Tableau de bord générique, chiffres fictifs"
+  ],
+  "scenes": [
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a young entrepreneur thinking in front of her laptop in a bright small office",
+        "lieu": "a coworking space",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Booster, c'est jeter son [argent] ?",
+      "duree": 2.9
+    },
+    {
+      "type": "mythe_realite",
+      "mythe": "Booster ne sert à rien",
+      "realite": "Booster pousse un post qui marche déjà",
+      "duree": 3.9
+    },
+    {
+      "type": "telephone",
+      "titre": "Petit budget, bon [post]",
+      "ecran": "pub",
+      "pub": {
+        "budget": "2 000 F / jour",
+        "portee": "3200",
+        "barres": [
+          18,
+          30,
+          46,
+          70,
+          100
+        ]
+      },
+      "duree": 3.4
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "close-up of hands holding a phone over a desk with a notebook and coffee",
+        "lieu": "a coworking space",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Dis-moi",
+      "corps": "Tu as déjà boosté un post ?",
+      "bouton": "Réponds en commentaire",
+      "duree": 2.9
+    }
+  ]
+}

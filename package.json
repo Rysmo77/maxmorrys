@@ -74,6 +74,7 @@
     "firebase-tools": "^15.20.0",
     "globals": "^15.9.0",
     "postcss": "^8.4.35",
+    "puppeteer-core": "^24.43.1",
     "satori": "^0.11.3",
     "sharp": "^0.34.5",
     "svgo": "^4.0.1",

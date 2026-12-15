@@ -43,7 +43,11 @@ export interface PageMeta {
   links?: ReadonlyArray<{ label: string; href: string }>;
   publishedAt?: string;
   modifiedAt?: string;
-  noIndex?: boolean;
+  /**
+   * `true` → `noindex, nofollow`. `'follow'` → `noindex, follow` : la page reste hors de
+   * l'index, mais ses liens comptent — c'est le cas des questions de la FAQ.
+   */
+  noIndex?: boolean | 'follow';
   breadcrumbs?: BreadcrumbItem[];
   // i18n
   lang?: 'fr' | 'en';

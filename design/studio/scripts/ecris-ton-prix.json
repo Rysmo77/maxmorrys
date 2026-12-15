@@ -1,0 +1,13 @@
+{
+  "slug": "ecris-ton-prix",
+  "format": "story",
+  "territoire": "forme",
+  "sourcil": "Astuce · Exemple fictif",
+  "sources": ["post NocoDB 185 « Écris ton prix », validé et publié par Max le 06/11/2026", "story « À la une » Astuces n° 5"],
+  "scenes": [
+    { "type": "titre", "titre": "Écris ton [prix]", "corps": "Le petit détail qui évite de perdre un client.", "duree": 3 },
+    { "type": "erreur", "erreur": "« Prix en inbox »", "correction": "« 12 000 F, livraison à Dakar comprise »", "pourquoi": "Un prix affiché, c'est une question en moins avant de commander.", "duree": 5, "affiche": true },
+    { "type": "etapes", "titre": "Ce que ton prix doit dire", "etapes": ["Le montant, en francs", "Ce qui est compris : livraison, retouche", "Comment payer et se faire livrer"], "duree": 4.5 },
+    { "type": "cta", "titre": "Essaie sur ton prochain post", "corps": "Puis dis-moi en message si les questions baissent.", "bouton": "Enregistre ce Reel", "duree": 3.5 }
+  ]
+}

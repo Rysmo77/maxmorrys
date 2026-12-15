@@ -1,0 +1,63 @@
+{
+  "slug": "astuce-reponses-rapides",
+  "format": "story",
+  "territoire": "forme",
+  "etiquette": "Astuce · WhatsApp Business",
+  "musique": "funky-house",
+  "sources": [
+    "Post NocoDB 122 « Réponses rapides », validé et publié par Max le 04/11/2026",
+    "Interface générique, données fictives"
+  ],
+  "scenes": [
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a shopkeeper answering messages on her smartphone at the counter of a small cosmetics shop",
+        "lieu": "a neighborhood shop",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Le même message, tapé [une fois]",
+      "duree": 3.4
+    },
+    {
+      "type": "telephone",
+      "titre": "Tape « / », c'est [parti]",
+      "ecran": "reponses",
+      "reponses": {
+        "question": "C'est ouvert à quelle heure ?",
+        "raccourci": "/horaires",
+        "reponse": "Ouvert de 9 h à 19 h, du lundi au samedi.",
+        "liste": [
+          "/horaires",
+          "/paiement",
+          "/livraison"
+        ]
+      },
+      "duree": 3.9
+    },
+    {
+      "type": "etapes",
+      "titre": "En [3 gestes]",
+      "etapes": [
+        "Outils, puis Réponses rapides",
+        "Écris ta réponse",
+        "Donne-lui un raccourci"
+      ],
+      "duree": 3.9
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "close-up of hands holding a smartphone above a shop counter with small products",
+        "lieu": "a neighborhood shop",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Enregistre-le",
+      "corps": "Et essaie ce soir.",
+      "bouton": "Enregistre ce Reel",
+      "duree": 2.9
+    }
+  ]
+}

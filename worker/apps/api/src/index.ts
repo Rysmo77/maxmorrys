@@ -32,6 +32,7 @@ import type { Env } from './env';
 import { handleExportDownload } from './exportDownload';
 import { handleUnsubscribe } from './unsubscribeRoute';
 import { handleMarketing } from './marketingRoute';
+import { handleBlogValidation } from './blogValidationRoute';
 import { estRouteTransfert, handleSessionTransfer } from './sessionTransfer';
 import { proxyToFunctions, proxyWebhook } from './proxy';
 import { HANDLERS } from './registry';
@@ -44,6 +45,7 @@ import { rebuildPublicClubStats } from './lib/public-stats';
 import { sendQuoteExpiryNotices } from './lib/quote-expiry';
 import { sendReengagementNotices } from './lib/reengagement';
 import { synchroniserAudience } from './lib/brevo-contacts';
+import { traduireArticles } from './lib/article-en';
 import { envoyerBienvenues, envoyerSuitesBienvenue, relancerPaniers } from './lib/lifecycle';
 import { handleBictorysWebhook } from './webhook/bictorys';
 
@@ -87,6 +89,12 @@ export default {
      * avant le contrôle des callables, qui refuse tout nom contenant un `/`.
      */
     if (name === 'marketing/campagne') return handleMarketing(request, env);
+
+    /*
+     * La validation d'un article depuis Telegram (clic ✅ / ❌ de Max, relayé par n8n) : JSON
+     * simple, secret en en-tête `X-Blog-Key`. Voir `blogValidationRoute.ts`.
+     */
+    if (name === 'blog/validation') return handleBlogValidation(request, env, ctx);
 
     /* Le transfert de session entre les trois hôtes : JSON simple, origine contrôlée. */
     if (estRouteTransfert(name)) return handleSessionTransfer(request, env);
@@ -260,6 +268,23 @@ export default {
           ['Suites de bienvenue', async () => {
             const b = await envoyerSuitesBienvenue(db, env);
             return `${b.envoyes} envoyée(s), ${b.echecs} échec(s), ${b.ignores} ignorée(s), sur ${b.examines} compte(s) à J+2 ou J+5`;
+          }],
+          /*
+            LA TRADUCTION ANGLAISE DES ARTICLES, EN TOUT DERNIER : un article peut prendre des
+            dizaines de secondes à traduire, et rien de ce qui précède ne doit l'attendre.
+            Rattrape les articles sans `en` ou à `en` périmé (empreinte), 25 au plus, et ne
+            commence plus d'article après 8 minutes — le reste passe au lendemain.
+            Un bilan en échec sort en `console.error`. Voir `lib/article-en.ts`.
+          */
+          ['Traduction anglaise des articles', async () => {
+            const b = await traduireArticles(
+              db,
+              { baseUrl: env.GEMINI_BASE_URL, apiKey: env.GOOGLE_AI_API_KEY, anthropicApiKey: env.ANTHROPIC_API_KEY },
+              { limite: 25, echeance: Date.now() + 8 * 60_000 },
+            );
+            const ligne = `${b.traduits} traduit(s), ${b.echecs} échec(s), ${b.restants} restant(s)`;
+            if (b.erreurs.length) console.error(`Traduction anglaise des articles : ${ligne} — ${b.erreurs.join(' | ')}`);
+            return ligne;
           }],
         ];
 

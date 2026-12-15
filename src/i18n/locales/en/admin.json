@@ -508,7 +508,8 @@
     },
     "toastNotified_one": "{{count}} person notified.",
     "toastNotified_other": "{{count}} people notified.",
-    "toastNotifyError": "Article published, but the alert didn't go out. Save again to retry."
+    "toastNotifyError": "Article published, but the alert didn't go out. Save again to retry.",
+    "toastTranslateError": "Article published, but the English version couldn't be produced. It will be caught up at the next automatic pass (every morning at 8:00), or save the article again to retry."
   },
   "formations": {
     "pageTitle": "Courses",

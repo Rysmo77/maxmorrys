@@ -1,4 +1,5 @@
 import type { DocSnapshot, Firestore } from '@mm/firestore-rest';
+import { empreinteArticleEn } from '@mm/shared';
 
 import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '../constants';
 import { asText } from '../seo/values';
@@ -81,6 +82,46 @@ function joinBody(lead: string | undefined, extra: string): string {
   return (lead ?? '') + extra;
 }
 
+/** Corps SEO d'un article : chapô, puis les 2 000 premiers caractères du corps. */
+function articleBody(excerpt: string | undefined, content: string | undefined): string {
+  return joinBody(excerpt, content ? `\n\n${stripMarkdown(content).slice(0, 2000)}` : '');
+}
+
+/**
+ * Vrai quand `meta.en` fournit chacun des quatre champs que la traduction automatique
+ * toucherait (title, description, h1, bodyText) : le pré-rendu peut alors sauter l'appel au
+ * modèle. Un champ absent de la meta n'a rien à traduire.
+ */
+export function enCouvreLaMeta(meta: PageMeta): boolean {
+  const en = meta.en;
+  if (!en) return false;
+  return (['title', 'description', 'h1', 'bodyText'] as const).every(
+    (champ) => meta[champ] === undefined || en[champ] !== undefined,
+  );
+}
+
+/**
+ * L'anglais STOCKÉ d'un article (`en`, écrit par l'api — voir `lib/article-en.ts`), s'il est
+ * à jour : son empreinte doit correspondre aux sources FR actuelles. Périmé ou absent →
+ * `undefined`, et la page anglaise retombe sur la traduction à la volée.
+ *
+ * Couvre les quatre champs traduits (title, description, h1, bodyText) : le pré-rendu peut
+ * alors sauter l'appel au modèle.
+ */
+async function articleEnStocke(post: Doc): Promise<PageMeta['en'] | undefined> {
+  const en = post.en as Record<string, unknown> | undefined;
+  if (!en || typeof en !== 'object' || typeof en.sourceHash !== 'string') return undefined;
+  if (en.sourceHash !== (await empreinteArticleEn(post))) return undefined;
+  const titre = str(en.title);
+  if (!titre) return undefined;
+  return {
+    title: `${str(en.metaTitle) || titre} | ${SITE_NAME}`,
+    description: str(en.metaDescription) || str(en.excerpt) || '',
+    h1: titre,
+    bodyText: articleBody(str(en.excerpt), str(en.content)),
+  };
+}
+
 export async function getContentMeta(
   db: Firestore,
   path: string,
@@ -128,6 +169,7 @@ export async function getContentMeta(
 
     const content = str(post.content);
     const readTime = num(post.readTime);
+    const en = lang === 'en' ? await articleEnStocke(post) : undefined;
 
     return {
       title: `${str(post.metaTitle) || str(post.title)} | ${SITE_NAME}`,
@@ -139,10 +181,7 @@ export async function getContentMeta(
       publishedAt: str(post.publishedAt),
       modifiedAt: str(post.updatedAt),
       h1: str(post.title),
-      bodyText: joinBody(
-        str(post.excerpt),
-        content ? `\n\n${stripMarkdown(content).slice(0, 2000)}` : '',
-      ),
+      bodyText: articleBody(str(post.excerpt), content),
       jsonLd: {
         '@context': 'https://schema.org',
         '@type': 'Article',
@@ -169,6 +208,7 @@ export async function getContentMeta(
         { name: str(post.title) ?? '', url: `${SITE_URL}/blog/${str(post.slug) ?? ''}` },
       ],
       ...altMeta('blog', post, lang),
+      ...(en ? { en } : {}),
     };
   }
 

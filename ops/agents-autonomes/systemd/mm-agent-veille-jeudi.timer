@@ -1,0 +1,10 @@
+[Unit]
+Description=Veille du jeudi « Ça vient de sortir » (Thierry), jeudi 07:00 Dakar (décision de Max, 15/12/2026)
+
+[Timer]
+OnCalendar=Thu *-*-* 07:00:00 Africa/Dakar
+Persistent=false
+Unit=mm-agent@veille-jeudi.service
+
+[Install]
+WantedBy=timers.target

@@ -3,7 +3,6 @@ import type { Firestore } from '@mm/firestore-rest';
 import { SITE_URL } from '../constants';
 import { publier, type Espace } from '../espaces';
 import { placer } from '../../../../../src/lib/espaces';
-import { getFaqSlugs } from '../prerender/faq';
 import { enPath } from '../prerender/segments';
 import { REALISATIONS } from '../prerender/realisations';
 import { asIsoDate, asText, escapeXml } from './values';
@@ -252,31 +251,11 @@ export async function buildSitemap(db: Firestore, espace: Espace = 'hub'): Promi
   pushDynamic(videos, 'videos', 'monthly', '0.6', 'thumbnailUrl');
 
   /*
-   * LES QUESTIONS DE LA FAQ.
-   *
-   * Elles ont une adresse depuis que `/faq/:slug` existe, et le sitemap n'en déclarait
-   * AUCUNE : autant de pages que rien n'annonçait aux moteurs — ni le sitemap, ni un lien
-   * interne dans le corps pré-rendu, ni la page elle-même, qui repartait en `noindex`. Les
-   * trois manques se tenaient, et se réparent ensemble.
-   *
-   * Pas de `lastmod` : les documents `faq` ne portent pas de date de modification. Mieux vaut
-   * l'omettre qu'inventer une date, qu'un moteur croirait.
-   *
-   * En cas d'échec, le sitemap sort SANS les questions plutôt que pas du tout : perdre
-   * les questions est un moindre mal ; perdre tout le reste du sitemap n'en est pas un.
+   * LES QUESTIONS DE LA FAQ NE SONT PLUS DÉCLARÉES (08/12/2026). Elles y étaient depuis le
+   * 03/09 ; Search Console n'en a indexé AUCUNE sur 64 en trois mois. Elles sont désormais
+   * en `noindex, follow` (`prerender/faq.ts`) et leurs réponses vivent dans le JSON-LD
+   * `FAQPage` de l'index `/faq`, seule adresse FAQ déclarée ici.
    */
-  try {
-    for (const slug of await getFaqSlugs(db)) {
-      pushPair({
-        frPath: `/faq/${slug}`,
-        enFullPath: enPath(`/faq/${slug}`),
-        changefreq: 'monthly',
-        priority: '0.4',
-      });
-    }
-  } catch (error: unknown) {
-    console.error('Questions de la FAQ absentes du sitemap :', error);
-  }
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
