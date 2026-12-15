@@ -1,0 +1,34 @@
+{
+  "slug": "site-vitrine-claude",
+  "idee": 63,
+  "direction": "carnet",
+  "territoire": "forme",
+  "accents": ["digitalise", "informe"],
+  "rubrique": "L'outil de la semaine",
+  "sources": [
+    "Netlify, « Get started with Drop » (docs.netlify.com) et changelog Netlify Drop du 27/07/2026 : dépôt d'un dossier sur app.netlify.com/drop ; site sans compte supprimé après environ 1 h (Vercel KB, comparatif Netlify Drop) — consulté le 15/12/2026",
+    "Claude (claude.ai) : génération d'une page HTML avec aperçu et téléchargement du fichier — testé"
+  ],
+  "ce_que_tu_apprends": "Passer de l'idée à une vraie page en ligne, sans coder et sans payer d'hébergement.",
+  "coupures": {
+    "1": { "photo": "095eb3cfc63eb35a", "cadre": "50% 55%" },
+    "2": { "glyphe": "chat" },
+    "3": { "glyphe": "check-circle" },
+    "4": { "photo": "0073a5b441919ef0", "cadre": "50% 60%" },
+    "5": { "glyphe": "upload" },
+    "6": { "glyphe": "globe" }
+  },
+  "slides": [
+    { "type": "couverture", "titre": "Ton site vitrine avec [Claude], en une soirée", "chapo": "Sans coder, sans payer d'hébergement. 5 étapes." },
+    { "type": "etape", "folio": "Étape 1", "numero": "01", "titre": "Prépare tes infos", "corps": "Ton nom, ce que tu vends, tes prix, tes horaires, ton numéro WhatsApp. Écris-les avant de commencer.", "note": "5 minutes" },
+    { "type": "etape", "folio": "Étape 2", "numero": "02", "titre": "Demande ta page à Claude", "corps": "« Crée une page web d'une seule page pour ma boutique », puis colle tes infos. L'aperçu s'affiche à côté." },
+    { "type": "etape", "folio": "Étape 3", "numero": "03", "titre": "Vérifie [chaque info]", "corps": "Prix, horaires, numéro : l'IA peut inventer. Corrige en lui parlant normalement : « mets le prix à 15 000 F »." },
+    { "type": "etape", "folio": "Étape 4", "numero": "04", "titre": "Télécharge le fichier", "corps": "Récupère ta page en fichier HTML et range-la seule dans un dossier de ton ordinateur." },
+    { "type": "etape", "folio": "Étape 5", "numero": "05", "titre": "Mets-la en ligne", "corps": "Glisse le dossier sur app.netlify.com/drop. Crée ensuite un compte gratuit : sans compte, le site disparaît au bout d'une heure.", "note": "Gratuit" },
+    { "type": "fin", "folio": "C'est en ligne", "titre": "Ta vitrine [existe].", "corps": "Ajoute le lien à ta bio Instagram et à ta fiche Google.", "cta": "Enregistre-le pour ce soir" }
+  ],
+  "story": { "titre": "Ton site avec [Claude], ce soir", "chapo": "Sans coder, sans payer l'hébergement.", "points": ["Prépare tes infos", "Demande ta page à Claude", "Vérifie, puis mets en ligne"] },
+  "reel": { "titre": "Ton site avec [Claude], en une soirée", "sur": "L'outil de la semaine" },
+  "legende": "Pas de site parce que « c'est trop cher » ? 👀\n\nCe soir, tu peux avoir une vraie page en ligne : Claude l'écrit, toi tu vérifies, Netlify l'héberge gratuitement.\n\n5 étapes dans le carrousel 👉 enregistre-le pour ce soir.",
+  "hashtags": "#MaxMorrys #Claude #IA #SiteWeb #Dakar #EntrepreneurAfricain"
+}

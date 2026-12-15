@@ -55,6 +55,7 @@ const REGLAGES = (() => {
   }
   return {};
 })();
+const DIRECTIONS = ['editorial', 'carnet'];
 const FOND_MAX = Number.isInteger(REGLAGES.fondamentaux_max_semaine) ? REGLAGES.fondamentaux_max_semaine : 2;
 const PORTRAITS = REGLAGES.ils_performent || 'tous';
 const APPRENDS = /ce que tu apprends\s*:\s*\S.{8,}/i;
@@ -96,6 +97,9 @@ rows.forEach((r, i) => {
   }
   if (r.Univers === 'ils_performent' && PORTRAITS === 'non') ko(r, i, 'Univers « ils_performent » désactivé par Max (reglages-ligne.json : ils_performent = non)');
   if (r.Univers && !UNIVERS.includes(r.Univers)) ko(r, i, `Univers inconnu « ${r.Univers} » (valeurs : ${UNIVERS.join(', ')})`);
+  // Directions artistiques retenues par Max (carte 119, 15/12/2026) : A editorial, D carnet.
+  if (['post', 'carrousel'].includes(r.Format_Post) && !r.Direction) ko(r, i, 'Direction manquante : « editorial » ou « carnet » (directions-artistiques.md)');
+  if (r.Direction && !DIRECTIONS.includes(r.Direction)) ko(r, i, `Direction « ${r.Direction} » : seules ${DIRECTIONS.join(' et ')} sont retenues par Max (B Interface et C Affiche écartées le 15/12/2026)`);
   if (!APPRENDS.test(String(r.Brief || ''))) ko(r, i, 'Brief sans la ligne « Ce que tu apprends : … » (une phrase concrète) — règle du 15/12/2026 : un post qui n\'apprend rien ne part pas');
   for (const k of REQUIS) if (r[k] == null || String(r[k]).trim() === '') {
     if (k === 'Hashtags' || (k === 'Texte' && r.Format_Post === 'story')) continue;
@@ -214,6 +218,12 @@ if (lundi) {
   if (nFond > FOND_MAX) defauts.push(`univers : ${nFond} posts « fondamentaux_commercants » (Google, WhatsApp, paiement en boutique) — ${FOND_MAX} au plus par semaine (reglages-ligne.json) ; remplace-les par de l'IA, des tendances marketing, du business Afrique…`);
   if (pu.length >= 5 && nU < 4) defauts.push(`univers : ${nU} univers différents — au moins 4 par semaine (docs/growth-kb/14-ligne-ouverte.md)`);
   if (pu.length >= 5 && nActu < 2) defauts.push(`univers : ${nActu} post(s) IA/outils, tendances marketing ou business Afrique — au moins 2 par semaine`);
+  // Rotation des directions : au moins 1 post de chaque, jamais 3 de suite identiques sur un réseau.
+  const pd = pu.filter((r) => ['post', 'carrousel'].includes(r.Format_Post));
+  if (pd.length >= 4) for (const d of DIRECTIONS) if (!pd.some((r) => r.Direction === d)) defauts.push(`directions : aucun post « ${d} » cette semaine — au moins 1 post de chaque direction (A editorial, D carnet)`);
+  const parReseau = {};
+  for (const r of [...pd].sort((a, b) => String(a.Date_Publication_Prevue).localeCompare(String(b.Date_Publication_Prevue)))) (parReseau[r.Reseau] ||= []).push(r.Direction);
+  for (const [res, ds] of Object.entries(parReseau)) for (let k = 2; k < ds.length; k++) if (ds[k] && ds[k] === ds[k - 1] && ds[k] === ds[k - 2]) { defauts.push(`directions : « ${ds[k]} » trois fois de suite sur ${res} — alterne A et D`); break; }
 }
 if (defauts.length) { console.log(`✖ ${defauts.length} défaut(s) :`); for (const d of defauts) console.log('  - ' + d); process.exit(1); }
 console.log('✔ aucun défaut mécanique');
