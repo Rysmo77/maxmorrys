@@ -1,7 +1,12 @@
 #!/usr/bin/env node
-/* DÉPOSER UN REEL — envoie un MP4 du studio sur media.maxmorrys.me et affiche son URL publique.
+/* DÉPOSER UN REEL OU DES IMAGES — envoie des fichiers du studio sur media.maxmorrys.me et
+   affiche leur URL publique.
 
        node design/studio/deposer.mjs <dossier>/story.mp4 [<dossier>/story-sans-musique.mp4]
+       node design/studio/deposer.mjs <slide-1>.jpg <slide-2>.jpg …     (carrousel, dans l'ordre)
+
+   Images (15/12/2026) : JPEG, PNG ou WebP, rangées sous social-cards/ ; une ligne `URL=` par
+   fichier, dans l'ordre reçu. ⚠️ Instagram ne publie que du JPEG : déposer des .jpg pour un post.
 
    Route : POST https://media-api.maxmorrys.me/internal/upload (Worker media, MP4 ≤ 40 Mo,
    rangé sous social-videos/, clé imposée par le Worker : rien n'est écrasé).
@@ -24,25 +29,35 @@ if (!fichiers.length) die("usage : node design/studio/deposer.mjs <fichier.mp4> 
 const API = (process.env.MEDIA_API_URL || "https://media-api.maxmorrys.me").replace(/\/$/, "") + "/internal/upload";
 for (const fichier of fichiers) {
   if (!existsSync(fichier)) die(`introuvable : ${fichier}`);
-  if (!/\.mp4$/i.test(fichier)) die("seul un MP4 se dépose ici");
+  const type = typeDe(fichier);
+  if (!type) die(`type non pris en charge (MP4, JPEG, PNG ou WebP) : ${fichier}`);
   const taille = statSync(fichier).size;
-  if (taille > 40 * 1024 * 1024) die(`fichier de ${Math.round(taille / 1048576)} Mo : 40 Mo au plus`);
-  const url = await deposer(fichier, taille);
+  const max = type === "video/mp4" ? 40 : 10;
+  if (taille > max * 1024 * 1024) die(`fichier de ${Math.round(taille / 1048576)} Mo : ${max} Mo au plus`);
+  const url = await deposer(fichier, taille, type);
   console.log(`${/sans-musique/.test(fichier) ? "URL_SANS_MUSIQUE" : "URL"}=${url}`);
 }
 
-async function deposer(fichier, taille) {
+function typeDe(f) {
+  if (/\.mp4$/i.test(f)) return "video/mp4";
+  if (/\.jpe?g$/i.test(f)) return "image/jpeg";
+  if (/\.png$/i.test(f)) return "image/png";
+  if (/\.webp$/i.test(f)) return "image/webp";
+  return null;
+}
+
+async function deposer(fichier, taille, type) {
 let reponse;
 if (process.env.MEDIA_INTERNAL_KEY) {
   const r = await fetch(API, {
     method: "POST",
-    headers: { "Content-Type": "video/mp4", "Content-Length": String(taille), "X-Internal-Key": process.env.MEDIA_INTERNAL_KEY },
+    headers: { "Content-Type": type, "Content-Length": String(taille), "X-Internal-Key": process.env.MEDIA_INTERNAL_KEY },
     body: readFileSync(fichier),
   });
   reponse = await r.text();
 } else {
   const cmd = 'K=$(grep ^MEDIA_INTERNAL_KEY= /etc/render-card/env | cut -d= -f2-); ' +
-    `curl -sS -m 300 -X POST ${API} -H "Content-Type: video/mp4" -H "X-Internal-Key: $K" --data-binary @-`;
+    `curl -sS -m 300 -X POST ${API} -H "Content-Type: ${type}" -H "X-Internal-Key: $K" --data-binary @-`;
   let essais = 0;
   for (;;) {
     try {
