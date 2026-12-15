@@ -3,28 +3,100 @@
   "idee": 65,
   "direction": "editorial",
   "territoire": "informe",
-  "accents": ["forme", "digitalise"],
+  "accents": [
+    "forme",
+    "digitalise"
+  ],
   "rubrique": "Business Afrique",
   "sources": [
-    "TechCabal Insights, « African startups raise $3.28 billion in 11 months », 10/12/2026 (techcabal.com/2026/12/10/african-startups-raise-3-28-billion-in-11-months/) : 3,28 Md$ en 539 opérations sur janvier-novembre 2026, +1,2 % (3,24 Md$, 553 opérations en 2025) ; Nigeria 877 M$, Afrique du Sud 440 M$, Kenya 327 M$",
-    "Africa: The Big Deal (cité par TechCabal et Launch Base Africa) : environ 2,6 Md$ sur la même période, -7 %, en ne comptant que les levées d'au moins 100 000 $ et sans les rachats"
+    "TechCabal Insights, « African startups raise $3.28 billion in 11 months », 10/12/2026 (techcabal.com/2026/12/10/african-startups-raise-3-28-billion-in-11-months/ — page inaccessible aux robots, chiffres vérifiés le 15/12 dans les reprises presse) : 3,28 Md$ en 539 opérations sur janvier-novembre 2026, +1,2 % (3,24 Md$, 553 opérations en 2025)",
+    "Nigeria 877 M$ : reprises de PM News (pmnewsnigeria.com/2026/12/10/african-startups-raise-3-28bn-in-11-months-nigeria-leads-with-877m/), Geeky Nigeria et QNC News, toutes citant TechCabal Insights",
+    "Égypte 551 M$, Afrique du Sud 440 M$ : Geeky Nigeria (geeky.com.ng/2026/12/10/african-startup-funding-puts-nigeria-first-with-877-million/), citant TechCabal Insights ; total confirmé aussi par Social Net Link (socialnetlink.org/2026/12/10/african-startup-funding-november-2026/)",
+    "Africa: The Big Deal (cité par TechCabal et Launch Base Africa) : environ 2,6 Md$ sur la même période, -7 %, en ne comptant que les levées d'au moins 100 000 $ et sans les rachats",
+    "Corrigé le 15/12/2026 : le « Kenya 327 M$ » de la première version ne figurait dans aucune source (retiré) ; l'Égypte, n° 2, manquait (ajoutée)."
   ],
   "ce_que_tu_apprends": "Lire un chiffre de levées : qui compte, comment, et pourquoi deux sources ne disent pas la même chose.",
   "coupures": {
-    "1": { "glyphe": "bars" },
-    "2": { "photo": "d490f634cf765085", "cadre": "50% 80%" },
-    "3": { "glyphe": "search" },
-    "4": { "glyphe": "bookmark" }
+    "1": {
+      "glyphe": "bars"
+    },
+    "2": {
+      "photo": "d490f634cf765085",
+      "cadre": "50% 80%"
+    },
+    "3": {
+      "glyphe": "search"
+    },
+    "4": {
+      "glyphe": "bookmark"
+    }
   },
   "slides": [
-    { "type": "couverture", "titre": "3,28 milliards levés en Afrique. [Vraiment ?]", "chapo": "Ce que disent les chiffres des startups africaines en 2026, et pourquoi ils ne disent pas tous la même chose." },
-    { "type": "chiffre", "folio": "Le chiffre", "chiffre": "3,28 Md$", "titre": "levés de janvier à novembre 2026", "corps": "539 opérations, +1,2 % sur un an.", "source": "TechCabal Insights, 10/12/2026" },
-    { "type": "barres", "folio": "Où va l'argent", "titre": "Où va l'argent", "barres": [{ "label": "Nigeria", "valeur": 877, "affiche": "877 M$" }, { "label": "Afrique du Sud", "valeur": 440, "affiche": "440 M$" }, { "label": "Kenya", "valeur": 327, "affiche": "327 M$" }], "source": "TechCabal Insights, 10/12/2026" },
-    { "type": "chiffre", "folio": "L'autre décompte", "chiffre": "2,6 Md$", "titre": "selon Africa: The Big Deal", "corps": "Il ne compte que les levées d'au moins 100 000 $, sans les rachats : -7 % sur un an.", "source": "Africa: The Big Deal, via TechCabal" },
-    { "type": "fin", "folio": "Ce que tu en retiens", "titre": "Un chiffre a un [auteur].", "corps": "Avant de partager une statistique, cherche qui la publie et comment elle est comptée.", "cta": "Enregistre-le pour ta prochaine veille" }
+    {
+      "type": "couverture",
+      "titre": "3,28 milliards levés en Afrique. [Vraiment ?]",
+      "chapo": "Ce que disent les chiffres des startups africaines en 2026, et pourquoi ils ne disent pas tous la même chose."
+    },
+    {
+      "type": "chiffre",
+      "folio": "Le chiffre",
+      "chiffre": "3,28 Md$",
+      "titre": "levés de janvier à novembre 2026",
+      "corps": "539 opérations, +1,2 % sur un an.",
+      "source": "TechCabal Insights, 10/12/2026"
+    },
+    {
+      "type": "barres",
+      "folio": "Où va l'argent",
+      "titre": "Où va l'argent",
+      "barres": [
+        {
+          "label": "Nigeria",
+          "valeur": 877,
+          "affiche": "877 M$"
+        },
+        {
+          "label": "Égypte",
+          "valeur": 551,
+          "affiche": "551 M$"
+        },
+        {
+          "label": "Afrique du Sud",
+          "valeur": 440,
+          "affiche": "440 M$"
+        }
+      ],
+      "source": "TechCabal Insights, 10/12/2026, d'après les reprises presse"
+    },
+    {
+      "type": "chiffre",
+      "folio": "L'autre décompte",
+      "chiffre": "2,6 Md$",
+      "titre": "selon Africa: The Big Deal",
+      "corps": "Il ne compte que les levées d'au moins 100 000 $, sans les rachats : -7 % sur un an.",
+      "source": "Africa: The Big Deal, via TechCabal"
+    },
+    {
+      "type": "fin",
+      "folio": "Ce que tu en retiens",
+      "titre": "Un chiffre a un [auteur].",
+      "corps": "Avant de partager une statistique, cherche qui la publie et comment elle est comptée.",
+      "cta": "Enregistre-le pour ta prochaine veille"
+    }
   ],
-  "story": { "titre": "3,28 milliards. [Vraiment ?]", "chapo": "Deux décomptes, deux chiffres.", "points": ["TechCabal : 3,28 Md$", "The Big Deal : 2,6 Md$", "La méthode change tout"] },
-  "reel": { "titre": "3,28 milliards. [Vraiment ?]", "sur": "Business Afrique" },
+  "story": {
+    "titre": "3,28 milliards. [Vraiment ?]",
+    "chapo": "Deux décomptes, deux chiffres.",
+    "points": [
+      "TechCabal : 3,28 Md$",
+      "The Big Deal : 2,6 Md$",
+      "La méthode change tout"
+    ]
+  },
+  "reel": {
+    "titre": "3,28 milliards. [Vraiment ?]",
+    "sur": "Business Afrique"
+  },
   "legende": "3,28 milliards de dollars levés par les startups africaines en 2026 📊\n\nOu 2,6 milliards. Ça dépend de qui compte, et comment.\n\nLe carrousel t'explique la différence. Enregistre-le pour ta prochaine veille 📌",
-  "hashtags": "#MaxMorrys #BusinessAfrique #Startups #Nigeria #Kenya #Tech"
+  "hashtags": "#MaxMorrys #BusinessAfrique #Startups #Nigeria #Egypte #Tech"
 }
