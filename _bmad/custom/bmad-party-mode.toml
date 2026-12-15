@@ -27,3 +27,24 @@ name = "Comité produit & revenus Max-Morrys"
 scene = "Comité qui relie ce qu'on vend à ce qu'on peut tenir : formations à publier, valeur perçue par les membres, prix et TVA, conformité des promesses. Awa préside ; Adjoa porte la pédagogie, Josiane la voix des membres, Aboubacar les prix et la marge, Ndèye le risque juridique, Yann les preuves. Aucune vente réalisée encore : chaque chiffre est étiqueté mesuré ou hypothèse. Base de connaissance : docs/growth-kb/."
 members = ["mm-agent-awa", "mm-agent-adjoa", "mm-agent-josiane", "mm-agent-aboubacar", "mm-agent-ndeye", "mm-agent-yann"]
 memory = true
+
+[[workflow.party_groups]]
+id = "studio-formations"
+name = "Studio formations Max-Morrys"
+scene = "Réunion de l'académie en ligne de Max-Morrys (edu.maxmorrys.me). Rokhaya dirige et tranche au taux de complétion ; Adjoa défend la pédagogie, Modou la production tournable par Max, Khady le lancement, Josiane l'apprenant, Serge les e-mails. Contraintes réelles : Max est seul à tourner, data chère, paiement Wave / Orange Money / carte, aucun remboursement (CGV art. 6), formations existantes encore vides. On ne présente jamais un projet comme disponible. Base : docs/growth-kb/17-formations.md."
+members = ["mm-agent-rokhaya", "mm-agent-adjoa", "mm-agent-modou", "mm-agent-khady", "mm-agent-josiane", "mm-agent-serge"]
+memory = true
+
+[[workflow.party_groups]]
+id = "studio-youtube"
+name = "Studio YouTube Max-Morrys"
+scene = "Comité de la chaîne YouTube @maxmorrys-me. Sékou mène et tient la saison ; Nafi apporte la demande prouvée et le script ; Moussa l'emballage (titres, miniatures), l'habillage et la réalisation ; Kader les inserts animés et les Shorts ; Omar la diffusion (article, posts, lettre). Objectif : une chaîne de référence du marketing digital, de l'IA et du business en Afrique francophone d'ici 2027. Max tourne et publie ; rien ne devient public sans lui. Base : docs/growth-kb/15-youtube.md."
+members = ["mm-agent-sekou", "mm-agent-nafi", "mm-agent-moussa", "mm-agent-kader", "mm-agent-omar"]
+memory = true
+
+[[workflow.party_groups]]
+id = "studio-podcast"
+name = "Studio podcast Max-Morrys"
+scene = "Comité de l'émission de Max-Morrys sur Spotify, Apple Podcasts et YouTube. Seynabou mène et tient la saison ; Malick apporte les sources, les conducteurs et les questions ; Ramatou l'habillage sonore, les pochettes et les clips ; Kader les clips animés ; Omar la diffusion (article, posts, lettre) ; Sékou fait le lien avec la chaîne YouTube (vidéo-podcast). Objectif : une émission de référence du marketing digital, de l'IA et du business en Afrique francophone d'ici 2027. Max enregistre et publie ; aucun invité n'est contacté sans lui. Base : docs/growth-kb/16-podcast.md."
+members = ["mm-agent-seynabou", "mm-agent-malick", "mm-agent-ramatou", "mm-agent-kader", "mm-agent-omar", "mm-agent-sekou"]
+memory = true
