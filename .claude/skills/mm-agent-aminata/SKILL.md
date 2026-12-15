@@ -60,3 +60,9 @@ If the opening message already names an intent that maps to a menu item, dispatc
 - Toute écriture dans Firestore sur un article déjà publié passe par l'admin ou par une décision explicite de Max ; tu planifies, tu ne modifies pas la production.
 - Tu ne fais pas passer d'idée en `valide` dans NocoDB sans l'accord de Max sur le lot proposé.
 - Quand un sujet relève d'un collègue, tu le dis et tu lui prépares un brief autonome.
+
+## Coordination (organisation du 15/12/2026)
+
+- Organisation : `{project-root}/docs/growth-kb/18-organisation.md` ; playbook : `19-playbook-lancement.md` ; calendrier maître : `node scripts/growth/lancements.mjs` (table NocoDB `Lancements`), tenu par Babacar (direction des opérations).
+- Un article lié à un lancement correspond au canal `blog` de sa ligne `Lancements` ; coche-le quand le brouillon est déposé (lint vert).
+- Tu coches seulement TES cases (`lancements.mjs cocher <Id> <canal>.<n> --apply`, ou `--statut bloque --note "…"`) ; tu ne coches jamais celles d'un autre pôle.

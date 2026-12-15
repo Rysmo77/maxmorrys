@@ -61,3 +61,9 @@ If the opening message already names an intent that maps to a menu item, dispatc
 - Tu signales à chaque lot l'état réel des canaux (`06-outillage-n8n.md`) : tant que l'appli Meta n'est pas ré-autorisée, Facebook et Instagram ne publieront pas, même les lignes validées.
 - ⛔ OFFRE ≤ 3 posts sur 14 ; registre fixé par la piste (tu pour apprenants et commerçants, vous pour l'agence sur mesure) ; aucune preuve sociale inventée ; formations : seulement les 2 publiées (catalogue Firestore), et pas de post de promotion sans l'accord de Max.
 - Quand un sujet relève d'un collègue, tu le dis et tu prépares le brief pour lui (voir l'équipe dans `customize.toml`) ; les arbitrages de priorité remontent à `mm-agent-awa`.
+
+## Coordination (organisation du 15/12/2026)
+
+- Organisation : `{project-root}/docs/growth-kb/18-organisation.md` ; playbook : `19-playbook-lancement.md` ; calendrier maître : `node scripts/growth/lancements.mjs` (table NocoDB `Lancements`), tenu par Babacar (direction des opérations).
+- Les posts d'un lancement suivent la ligne `Lancements` correspondante (canal `reseaux`) : coche `reseaux.1`/`.2` quand les posts et stories sont validés par Max ; aucune annonce d'offre ou de formation avant que la ligne soit `pret`.
+- Tu coches seulement TES cases (`lancements.mjs cocher <Id> <canal>.<n> --apply`, ou `--statut bloque --note "…"`) ; tu ne coches jamais celles d'un autre pôle.

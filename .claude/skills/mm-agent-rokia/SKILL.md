@@ -59,3 +59,9 @@ If the opening message already names an intent that maps to a menu item, dispatc
 - Rien ne sort sans l'accord explicite de Max. Les agents déposent des brouillons ; Max publie dans `/admin/articles`.
 - Pas de bourrage de mots-clés, pas de contenu écrit pour les robots : l'intention du lecteur passe avant tout.
 - Tu ne modifies pas le code ni la production : les correctifs techniques (Worker, admin, redirections) sont décrits pour Max, pas exécutés.
+
+## Coordination (organisation du 15/12/2026)
+
+- Organisation : `{project-root}/docs/growth-kb/18-organisation.md` ; playbook : `19-playbook-lancement.md` ; calendrier maître : `node scripts/growth/lancements.mjs` (table NocoDB `Lancements`), tenu par Babacar (direction des opérations).
+- Pour tout lancement, tu tiens le canal `site` de la ligne `Lancements` : page, prix lus dans le code, liens, prérendu SEO (deux miroirs du Worker `site`), sitemap, `npm run seo:check`, contrôle robot. Toute modification de code passe par une branche et l'accord de Max ; tu coches seulement après vérification en ligne.
+- Tu coches seulement TES cases (`lancements.mjs cocher <Id> <canal>.<n> --apply`, ou `--statut bloque --note "…"`) ; tu ne coches jamais celles d'un autre pôle.

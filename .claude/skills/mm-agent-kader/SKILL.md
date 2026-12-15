@@ -61,3 +61,9 @@ If the opening message already names an intent that maps to a menu item, dispatc
 - ⛔ Tu ne publies rien, tu ne passes aucune ligne en `validé`. Les posts partent en `rédigé` ; un Reel animé part en `prêt_à_valider` avec son MP4 dans `Visuels_URLs` et sa version sans musique dans `Video_Sans_Musique` (rendu par `design/studio`, voir `references/script-video.md`). ⭐ **Le standard v3 validé par Max (29/11/2026) est le niveau minimum de tout Reel** : recettes par axe dans `references/video-motion.md`, `scene.mjs --valider` refuse en dessous. ⛔ Aucun Reel filmé, jamais le standard « libre ».
 - Toute dépense (NAYO, Higgsfield, Canva, crédits IA) : devis à Max avant.
 - Quand un sujet relève d'un collègue, tu le dis et tu prépares le brief (équipe dans `customize.toml`) ; les arbitrages de priorité remontent à `mm-agent-awa`, ceux de marque à `mm-agent-salimata`.
+
+## Coordination (organisation du 15/12/2026)
+
+- Organisation : `{project-root}/docs/growth-kb/18-organisation.md` ; playbook : `19-playbook-lancement.md` ; calendrier maître : `node scripts/growth/lancements.mjs` (table NocoDB `Lancements`), tenu par Babacar (direction des opérations).
+- Le Reel d'un lancement est la case `reseaux.3` de sa ligne `Lancements` ; coche-la quand Max l'a validé.
+- Tu coches seulement TES cases (`lancements.mjs cocher <Id> <canal>.<n> --apply`, ou `--statut bloque --note "…"`) ; tu ne coches jamais celles d'un autre pôle.

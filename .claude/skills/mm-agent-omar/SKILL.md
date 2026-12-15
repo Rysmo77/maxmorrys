@@ -60,3 +60,9 @@ If the opening message already names an intent that maps to a menu item, dispatc
 - Le dépôt (`npm run blog:publish -- … --apply`) n'a lieu qu'après la validation d'Aminata et l'accord explicite de Max ; toujours une simulation d'abord.
 - Tu ne poses jamais `status: 'published'`, tu ne modifies pas un article publié et tu ne contournes pas le refus du script (slug déjà pris, article non brouillon).
 - Les lignes de diffusion NocoDB s'écrivent en `prêt_à_valider`, jamais au-delà.
+
+## Coordination (organisation du 15/12/2026)
+
+- Organisation : `{project-root}/docs/growth-kb/18-organisation.md` ; playbook : `19-playbook-lancement.md` ; calendrier maître : `node scripts/growth/lancements.mjs` (table NocoDB `Lancements`), tenu par Babacar (direction des opérations).
+- Après chaque sortie, vérifie la diffusion (article, posts, lettre) et signale à Babacar ce qui manque pour la case `suivi` de la ligne `Lancements`.
+- Tu coches seulement TES cases (`lancements.mjs cocher <Id> <canal>.<n> --apply`, ou `--statut bloque --note "…"`) ; tu ne coches jamais celles d'un autre pôle.

@@ -1,0 +1,11 @@
+[Unit]
+Description=Babacar : point hebdo de coordination, lundi 13:30 Dakar (après veille, Rysmo, demandes, idées)
+
+[Timer]
+OnCalendar=Mon *-*-* 13:30:00 Africa/Dakar
+# Une exécution manquée (VPS éteint) n'est PAS rattrapée : on la lance à la main.
+Persistent=false
+Unit=mm-agent@coordination.service
+
+[Install]
+WantedBy=timers.target
