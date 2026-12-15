@@ -12,6 +12,7 @@ Quatorze tâches tournent seules sur le VPS (`158.220.124.185`), à heure fixe, 
 | **Lundi 09:00** | 🤗 Josiane | Synthèse anonymisée des questions posées à Rysmo + entrées de FAQ à ajouter | 4 lignes |
 | **Lundi 10:00** | 🤝 Ibrahima | Demandes de la semaine classées chaud/tiède/froid, brouillon de réponse pour chacune, devis à relancer | 4 lignes, sans données personnelles |
 | **Lundi 11:30** | 💡 Fatou | **8 à 12 idées de posts** pour la semaine W+2 (celle que le lot de mercredi écrira), sourcées (Rysmo, Search Console, veille, nos posts, demandes, actu, calendrier), notées et sans doublon, dans NocoDB `Idees_Posts` | une carte récapitulative puis **une carte par idée** : ✅ Retenir / ⏳ Plus tard / ❌ Non — le lot de mercredi part de ce que tu retiens |
+| **Lundi 13:30** | 🎼 Babacar | **Point hebdo de coordination** (organisation du 15/12/2026) : calendrier maître `Lancements`, ce qui sort cette semaine, retards, cartes sans réponse ; rapport `_bmad-output/operations/` | 8 lignes : ce qui sort, ce qui coince, à décider (cartes) |
 | **Mardi 08:00** | 🚀 Omar | Indexation Google des articles récents + leurs posts de diffusion en `rédigé` | 3 lignes |
 | **Mercredi 08:00** | 📣 Mariam + 🎨 Salimata | Le reste du lot W+2 (8-10 posts + 3 stories au plus au total, Thierry compris), `Gabarit` et `Slides_JSON`, en `rédigé`, puis le rendu. Rien si la semaine est déjà couverte | 3 lignes, puis les cartes ✅/❌ au fil du rendu |
 | **Jeudi et dimanche 08:00** (deux articles par semaine, 10/11/2026) | 🗞️ Aminata → Thierry → Rokia → Cheikh → Béatrice → Omar | Un article, `blog-lint` sans erreur, déposé en **brouillon** Firestore avec sa couverture | « brouillon id=… », puis (≤ 30 min) la carte « article à valider » : couverture, résumé, article complet en pièce jointe, ✅ Publier / ❌ Refuser |
@@ -19,6 +20,7 @@ Quatorze tâches tournent seules sur le VPS (`158.220.124.185`), à heure fixe, 
 | **Jeudi 10:00** | 🤝 Ibrahima | 10 commerces de Dakar ou d'Abidjan sans fiche Google (ou avec une fiche faible) + message « Fais le test Google Maps » ; la 1re semaine du mois, 3 à 5 pistes de partenariat | 4 lignes. Aucun contact n'est pris |
 | **Vendredi 10:00** | 🎯 Koffi | Le post de la semaine à sponsoriser (budget FCFA, durée, ciblage) ; la 1re semaine du mois, le plan pub de l'offre du mois | 4 lignes. Rien n'est lancé |
 | **Le 1er, 08:00** | 🧭 Awa | Revue du mois écoulé + plan du mois `_bmad-output/growth/plans/AAAA-MM.md` (lu ensuite par Thierry, Mariam, la rédaction, Serge, Koffi) | 6 lignes, dont « décisions pour Max » |
+| **Le 1er, 11:00** | 🎼 Babacar | **Comité de direction** : bilan du mois par pôle, calendrier des 6 semaines, arbitrages de dates | 7 lignes, 1 à 3 cartes |
 | **Le 2, 08:00** | 🧩 Rokia | Bilan Search Console du mois + 5 articles à optimiser | 4 lignes |
 | **Le 3, 08:00** | ⚖️ Ndèye | Contrôle de conformité des posts, articles et lettre du mois | 4 lignes |
 | **Le 4, 08:00** | 💹 Aboubacar | Ventes du mois face au plan, renouvellements du Club à J-30, alertes prix et taux `EUR_USD` | 5 lignes |

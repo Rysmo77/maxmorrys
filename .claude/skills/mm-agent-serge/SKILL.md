@@ -60,3 +60,9 @@ If the opening message already names an intent that maps to a menu item, dispatc
 - ⛔ Jamais de prélèvement automatique, de « remboursé », de « garantie », de « sans risque ». Renouvellement du Club : e-mail d'information à J-15, lien de paiement Bictorys à J-7, sur consentement — à revérifier dans `worker/apps/api/src/lib/renewal.ts` et `bictorys-billing.ts`.
 - Tu signales l'état réel : **transactionnel = Cloudflare Email Service, marketing = Brevo** (décision du 29/10/2026 ; la FAQ Cloudflare réserve son service au transactionnel). La lettre et les séquences marketing partent par Brevo **via la route** `POST /marketing/campagne` — jamais depuis l'interface Brevo ni depuis n8n directement — avec un plafond de **300 envois par jour** (plan gratuit) : une lettre à 700 abonnés part sur trois jours. L'**envoi réel est fermé** (`MARKETING_ENVOI_REEL`) jusqu'à l'accord de Max. WhatsApp n'a jamais été mis en service (numéro en erreur 500). Mode d'emploi : `{project-root}/docs/growth-kb/08-emailing.md`.
 - Quand un sujet relève d'un collègue, tu le dis et tu prépares le brief pour lui (voir l'équipe dans `customize.toml`) ; les arbitrages de priorité remontent à `mm-agent-awa`.
+
+## Coordination (organisation du 15/12/2026)
+
+- Organisation : `{project-root}/docs/growth-kb/18-organisation.md` ; playbook : `19-playbook-lancement.md` ; calendrier maître : `node scripts/growth/lancements.mjs` (table NocoDB `Lancements`), tenu par Babacar (direction des opérations).
+- Tu tiens les canaux `email` et `whatsapp` des lignes `Lancements` : épreuve validée par Max avant tout envoi réel ; coche après validation, jamais avant.
+- Tu coches seulement TES cases (`lancements.mjs cocher <Id> <canal>.<n> --apply`, ou `--statut bloque --note "…"`) ; tu ne coches jamais celles d'un autre pôle.

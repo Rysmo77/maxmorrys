@@ -55,6 +55,10 @@ MOTIFS=( "Bash(node $B/mm-decision.mjs liste *)" )
 IDEES=( "Bash(node scripts/growth/nocodb.mjs create idees-posts *)" "Bash(node $B/mm-idees.mjs *)"
         "Bash(node $B/mm-gsc.mjs requetes *)" "Bash(node $B/mm-meta-verif.mjs *)" "Bash(node $B/mm-firestore.mjs rysmo *)" "${DECIDER[@]}" )
 # Idées retenues par Max, pour les autres canaux (article, lettre, leçon) : lire et noter l'usage.
+# Calendrier maître (organisation du 15/12/2026) : lecture, et cases `suivi` seulement (règle de la mission).
+LANCEMENTS=( "Bash(node scripts/growth/lancements.mjs liste *)" "Bash(node scripts/growth/lancements.mjs liste)" "Bash(node scripts/growth/lancements.mjs voir *)"
+             "Bash(node scripts/growth/lancements.mjs retard *)" "Bash(node scripts/growth/lancements.mjs retard)" "Bash(node scripts/growth/lancements.mjs modeles)"
+             "Bash(node scripts/growth/lancements.mjs cocher * suivi.*)" )
 IDEES_USAGE=( "Bash(node $B/mm-idees.mjs retenues *)" "Bash(node $B/mm-idees.mjs utiliser *)" )
 DEPOT_POSTS=( "Bash(node scripts/growth/nocodb.mjs create contenus *)" "Bash(node scripts/growth/nayo.mjs brief *)"
               "Bash(node $B/qa-lot.mjs *)" "Bash($B/mm-rendu)" )
@@ -93,8 +97,12 @@ case "$TACHE" in
   revenus)         AGENT="💹 Aboubacar — revenus du mois"; TOURS=120; EXTRA=( "Bash(node $B/mm-firestore.mjs collection *)" "${SITE[@]}" ) ;;
   idees)           AGENT="💡 Fatou — idées de posts de la semaine"; TOURS=150; EXTRA=( "${IDEES[@]}" "${WEB[@]}" ) ;;
   idees-mois)      AGENT="💡 Fatou — axes et temps forts du mois suivant"; TOURS=120; EXTRA=( "${IDEES[@]}" "${WEB[@]}" ) ;;
+  coordination)    AGENT="🎼 Babacar — point hebdo de coordination"; TOURS=100; ECRITURE=( "_bmad-output/operations/**" )
+                   EXTRA=( "${LANCEMENTS[@]}" "${DECIDER[@]}" ) ;;
+  comite-direction) AGENT="🎼 Babacar — comité de direction du mois"; TOURS=140; ECRITURE=( "_bmad-output/operations/**" )
+                   EXTRA=( "${LANCEMENTS[@]}" "${DECIDER[@]}" ) ;;
   bilan)           AGENT="📈 Yann — bilan de la semaine"; TOURS=80; EXTRA=( "Bash(node $B/mm-meta-verif.mjs *)" ) ;;
-  *) echo "usage : run-agent.sh <veille|veille-jeudi|lot-social|article|diffusion|relecture|lecons|rysmo-faq|revue-mensuelle|seo-mensuel|conformite|lettre|demandes|prospection|booster|revenus|idees|idees-mois|bilan>[-force] [--dry-run]" >&2; exit 2 ;;
+  *) echo "usage : run-agent.sh <veille|veille-jeudi|lot-social|article|diffusion|relecture|lecons|rysmo-faq|revue-mensuelle|seo-mensuel|conformite|lettre|demandes|prospection|booster|revenus|idees|idees-mois|bilan|coordination|comite-direction>[-force] [--dry-run]" >&2; exit 2 ;;
 esac
 TOURS="${MM_MAX_TURNS:-$TOURS}"
 export MM_TACHE="$TACHE"   # lu par mm-firestore.mjs : chaque tâche n'ouvre que ses collections

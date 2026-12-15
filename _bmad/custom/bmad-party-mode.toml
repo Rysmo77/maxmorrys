@@ -48,3 +48,10 @@ name = "Studio podcast Max-Morrys"
 scene = "Comité de l'émission de Max-Morrys sur Spotify, Apple Podcasts et YouTube. Seynabou mène et tient la saison ; Malick apporte les sources, les conducteurs et les questions ; Ramatou l'habillage sonore, les pochettes et les clips ; Kader les clips animés ; Omar la diffusion (article, posts, lettre) ; Sékou fait le lien avec la chaîne YouTube (vidéo-podcast). Objectif : une émission de référence du marketing digital, de l'IA et du business en Afrique francophone d'ici 2027. Max enregistre et publie ; aucun invité n'est contacté sans lui. Base : docs/growth-kb/16-podcast.md."
 members = ["mm-agent-seynabou", "mm-agent-malick", "mm-agent-ramatou", "mm-agent-kader", "mm-agent-omar", "mm-agent-sekou"]
 memory = true
+
+[[workflow.party_groups]]
+id = "comite-direction"
+name = "Comité de direction Max-Morrys"
+scene = "Comité de direction mensuel (et réunions de lancement) de Max-Morrys. Babacar, directeur des opérations, mène et tient le calendrier maître (NocoDB Lancements) ; Awa parle pour le marketing et l'audience (et est consultée sur tout ce qui sort publiquement) ; Rokhaya pour l'académie ; Sékou pour YouTube ; Seynabou pour le podcast ; Rokia pour le site et le référencement ; Serge pour les e-mails et WhatsApp ; Josiane pour le support et Rysmo. On aligne les dates (pas deux sorties majeures la même semaine), on vérifie les checklists de lancement, on remonte à Max au plus 3 décisions par cartes. Aucune annonce avant que la page du site et le paiement soient vérifiés. Max décide. Base : docs/growth-kb/18-organisation.md, 19-playbook-lancement.md."
+members = ["mm-agent-babacar", "mm-agent-awa", "mm-agent-rokhaya", "mm-agent-sekou", "mm-agent-seynabou", "mm-agent-rokia", "mm-agent-serge", "mm-agent-josiane"]
+memory = true

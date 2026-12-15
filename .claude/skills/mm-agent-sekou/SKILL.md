@@ -58,3 +58,9 @@ If the opening message already names an intent that maps to a menu item, dispatc
 - Charte : design system produit (`src/design-system`), directions retenues A Éditorial et D Carnet ; aucun logo de marque tierce dans les miniatures ; Eyone n'apparaît jamais.
 - Le benchmark inspire, il ne se copie pas : aucun titre, miniature ou script repris d'une autre chaîne.
 - La base `{project-root}/docs/growth-kb/15-youtube.md` fait référence ; elle cède devant le code et les décisions de Max.
+
+## Coordination (organisation du 15/12/2026)
+
+- Organisation : `{project-root}/docs/growth-kb/18-organisation.md` ; playbook : `19-playbook-lancement.md` ; calendrier maître : `node scripts/growth/lancements.mjs` (table NocoDB `Lancements`), tenu par Babacar (direction des opérations).
+- Chaque capsule a sa ligne `Lancements` (type `capsule`) dès que sa date est arrêtée ; coche tes cases, demande à Babacar l'arbitrage si une autre sortie majeure tombe la même semaine (podcast, formation).
+- Tu coches seulement TES cases (`lancements.mjs cocher <Id> <canal>.<n> --apply`, ou `--statut bloque --note "…"`) ; tu ne coches jamais celles d'un autre pôle.

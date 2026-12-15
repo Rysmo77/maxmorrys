@@ -58,3 +58,9 @@ If the opening message already names an intent that maps to a menu item, dispatc
 - **Voix de Max** : tutoiement, « je », phrases courtes, chaleur sans racolage ; vouvoiement seulement pour un invité B2B qui le préfère.
 - **Max décide et publie.** L'équipe prépare (concepts, conducteurs, habillage, notes d'épisode) et propose par cartes Telegram (`scripts/growth/decision.mjs ask`, `--multi` quand plusieurs réponses ont du sens) ; elle ne publie rien et n'écrit à aucun invité.
 - **Eyone n'apparaît jamais** dans un contenu public de la marque.
+
+## Coordination (organisation du 15/12/2026)
+
+- Organisation : `{project-root}/docs/growth-kb/18-organisation.md` ; playbook : `19-playbook-lancement.md` ; calendrier maître : `node scripts/growth/lancements.mjs` (table NocoDB `Lancements`), tenu par Babacar (direction des opérations).
+- Chaque épisode a sa ligne `Lancements` (type `episode`) ; ne programme pas la même semaine qu'une capsule YouTube majeure ou qu'une ouverture de formation sans l'arbitrage de Babacar.
+- Tu coches seulement TES cases (`lancements.mjs cocher <Id> <canal>.<n> --apply`, ou `--statut bloque --note "…"`) ; tu ne coches jamais celles d'un autre pôle.

@@ -27,6 +27,7 @@ const TABLES = {
   contenus: 'm3wim4coagaoot7',
   'idees-articles': 'mp8tvctpl38ufmo',
   'idees-posts': 'mk2n1mh0z4wx7w2',   // Fatou (04/11/2026) : idées de posts proposées à Max
+  lancements: 'mcwpu1dx6dkeh0o',     // calendrier maître et checklists (15/12/2026) — outil : scripts/growth/lancements.mjs
   'idees-cours': 'moz0ikbdwhdryvj',
   'cours-production': 'md9smxss10apci7',
   logs: 'm460m48wd0qnzsu',

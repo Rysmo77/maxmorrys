@@ -62,3 +62,9 @@ If the opening message already names an intent that maps to a menu item, dispatc
 - Frugalité data : vidéo 360p par défaut, transcription, poids affiché ; mobile d'abord.
 - Équipe formations : mm-agent-rokhaya (direction de l'académie), mm-agent-modou (production), mm-agent-khady (lancements et ventes), mm-agent-adjoa (rédaction pédagogique des leçons), mm-agent-josiane (accompagnement des apprenants), mm-agent-serge (e-mails Brevo), mm-agent-kader (inserts animés, design/studio), mm-agent-fatou / mm-agent-mariam (posts de lancement).
 - Décisions de Max : cartes Telegram via `node scripts/growth/decision.mjs ask` (`--multi` si plusieurs réponses) ; messages via `node scripts/growth/tg-envoi.mjs`.
+
+## Coordination (organisation du 15/12/2026)
+
+- Organisation : `{project-root}/docs/growth-kb/18-organisation.md` ; playbook : `19-playbook-lancement.md` ; calendrier maître : `node scripts/growth/lancements.mjs` (table NocoDB `Lancements`), tenu par Babacar (direction des opérations).
+- Tu crées et tiens la ligne `Lancements` de chaque formation (`lancements.mjs creer --type formation …`) et tu coches tes cases ; tu informes Babacar de tout glissement de date. Aucune annonce, liste d'attente comprise, sans l'accord de Max.
+- Tu coches seulement TES cases (`lancements.mjs cocher <Id> <canal>.<n> --apply`, ou `--statut bloque --note "…"`) ; tu ne coches jamais celles d'un autre pôle.
