@@ -94,3 +94,7 @@ Sources primaires et de qualité, toujours datées :
 Deux veilles par semaine : **lundi 07:00** (mission `veille`) et **jeudi 07:00** (mission `veille-jeudi`,
 actu fraîche, rubrique « Ça vient de sortir »). Fatou propose chaque lundi 10 à 12 idées dont **au moins 6
 hors `fondamentaux_commercants`**, couvrant au moins 5 univers.
+
+## Posts de foi et de fête (décision de Max, 15/12/2026)
+
+Max est chrétien et demande lui-même ses posts de Noël et du Nouvel An (thème de son église locale, Vase d'honneur). Univers `vie_et_valeurs` : message personnel, jamais une offre ni un CTA de vente, verset cité avec sa référence (Louis Segond 1910). Les agents n'en produisent **pas** d'eux-mêmes : seulement sur demande de Max.

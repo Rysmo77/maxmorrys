@@ -43,7 +43,10 @@ const DONNEES = {
 const VIDEO = ['reel', 'short'];
 // Ligne ouverte (décision de Max, 15/12/2026) — docs/growth-kb/14-ligne-ouverte.md.
 const UNIVERS = ['ia_outils', 'tendances_marketing', 'business_afrique', 'ils_performent', 'carriere_competences',
-  'reseaux_sociaux', 'contenu_creation', 'fondamentaux_commercants', 'offre'];
+  'reseaux_sociaux', 'contenu_creation', 'fondamentaux_commercants', 'offre',
+  // Post de foi ou de fête demandé expressément par Max (Noël, Nouvel An — 15/12/2026) : message
+  // personnel, jamais une offre ; hors quotas d'actualité, compté comme les autres dans la cadence.
+  'vie_et_valeurs'];
 const UNIVERS_ACTU = ['ia_outils', 'tendances_marketing', 'business_afrique'];
 // Réglages de Max (cartes Telegram 97-100) : ops/agents-autonomes/reglages-ligne.json, à côté du dépôt
 // ou de /opt/mm-agents. Absent ou illisible → valeurs par défaut du 15/12/2026.
@@ -159,7 +162,8 @@ rows.forEach((r, i) => {
   if (texte.split('\n').filter((l) => /^\s*\p{Extended_Pictographic}/u.test(l)).length >= 2) ko(r, i, 'liste à puces en emojis (utiliser « – »)');
   if (/[·;]/.test(texte)) ko(r, i, '« · » ou « ; » dans Texte');
   if (/#/.test(texte)) ko(r, i, 'hashtag dans Texte (ils vont dans Hashtags)');
-  if (/\b(vous|votre|vos)\b/i.test(texte)) ko(r, i, 'vouvoiement (vous/votre/vos)');
+  // Une parole rapportée entre « » (citation, verset) ne compte pas : même règle que blog-lint.
+  if (/\b(vous|votre|vos)\b/i.test(texte.replace(/«[^»]*»/g, ''))) ko(r, i, 'vouvoiement (vous/votre/vos)');
   if (/n['’]hésitez pas|en sus\b/i.test(texte)) ko(r, i, 'tournure interdite (n’hésitez pas, en sus)');
   if (r.Reseau === 'ig' && /https?:\/\//.test(texte)) ko(r, i, 'URL dans une légende Instagram (« le lien est dans ma bio »)');
   if (r.Reseau === 'fb' && (texte.match(/https?:\/\//g) || []).length > 1) ko(r, i, 'plus d’un lien sur Facebook');
