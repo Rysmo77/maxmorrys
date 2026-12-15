@@ -173,3 +173,9 @@ Toute dépense NAYO : devis montré à Max avant, comme pour Higgsfield et Canva
 - **Directions retenues par Max** (carte 119) : **A Éditorial « le Journal »** et **D Carnet « l'Atelier »** ; B Interface et C Affiche écartées. Champ NocoDB `Direction` (`editorial` | `carnet`), obligatoire sur posts et carrousels ; au moins 1 de chaque par semaine (`qa-lot.mjs`).
 - **Carrousels panoramiques** : une bande de N × 1080 px découpée en slides ; champs de couleur dont les frontières tombent au milieu des slides, fil conducteur continu qui se referme sur la dernière, élément à cheval sur chaque coupure ; textes confinés à leur slide. Outil : `design/studio/directions/carrousel-panorama.mjs`.
 - **Palette** (DS produit uniquement) : 1 teinte dominante (le territoire) + 1 ou 2 accents qui alternent de slide en slide, sur fond clair ou papier, 3 teintes au plus par slide, textes en version AA. Détail : `.claude/skills/mm-agent-salimata/references/directions-artistiques.md`.
+
+## Packaging hors charte : YouTube, podcast, formations seulement (15/12/2026)
+
+Sur décision de Max (cartes 148-151), les miniatures et bannières YouTube, les pochettes et vignettes de podcast et les couvertures de formations (avec leurs posts et stories de lancement) **sortent de la charte réseaux** : polices OFL dédiées, aplats saturés, portraits détourés N&B. Générateur : `design/studio/packaging-v2/generer.mjs` ; règles de rotation dans `15-youtube.md`, `16-podcast.md`, `17-formations.md`.
+
+**Tout le reste des réseaux sociaux reste sur les directions A Éditorial et D Carnet** (kit DS produit). Une exception ne s'étend pas : un carrousel ordinaire n'emprunte pas le style packaging.

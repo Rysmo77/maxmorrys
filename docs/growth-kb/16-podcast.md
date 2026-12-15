@@ -59,3 +59,10 @@ Pochette 3000×3000 lisible à 300 px, charte DS produit (directions A Éditoria
 3. Publier la bande-annonce (conducteur fourni).
 4. Récupérer le lien RSS de l'émission (Paramètres › Disponibilité) et le soumettre à Apple Podcasts Connect, YouTube Studio (Contenu › Podcasts › flux RSS, si on choisit l'audio sur YouTube) et Deezer.
 5. Pour chaque épisode : téléverser le fichier préparé, coller titre et description (chapitres inclus), choisir la vignette, programmer la date.
+
+## Identité visuelle retenue le 15/12
+
+Carte 150 : Max a retenu trois concepts **hors charte réseaux** : **A** aplat bleu + portrait N&B, **B** papier crème + titre orange, **C** titre fluo sur le visage.
+- **Pochette d'émission : une seule**, choisie par Max (carte dédiée), puis figée.
+- **Vignettes d'épisode : rotation** A interview · B solo · C débrief/actu.
+Production : `node design/studio/packaging-v2/generer.mjs podcast-pochette|podcast-episode <A|B|C> <contenu.json>` (3000 × 3000, vérifiée à 300 px). Remplace le § 4 pour le visuel.

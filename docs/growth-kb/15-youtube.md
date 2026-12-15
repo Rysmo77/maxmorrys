@@ -99,3 +99,13 @@ Test de compréhension avant tournage (`script.md` de Nafi). Jargon expliqué au
 
 `scripts/growth/youtube.mjs` (préparé le 15/12/2026) : lire les statistiques (YouTube Analytics API), mettre à jour titres, descriptions, tags, miniatures, playlists, et **téléverser en PRIVÉ**. Autorisation unique de Max (OAuth « application de bureau ») : pas-à-pas dans `ops/youtube-acces.md`. Jeton rangé hors dépôt (`~/.config/maxmorrys/youtube-token.json`), jamais affiché.
 ⚠️ Google indique qu'un projet non audité voit ses vidéos téléversées **verrouillées en privé** ; une révision de l'API de novembre 2026 lèverait cette restriction (non confirmé à la source le 15/12/2026). Dans tous les cas : **téléversement en privé, Max publie lui-même**.
+
+## Identité visuelle retenue le 15/12
+
+Max a choisi (cartes 148-149) une identité **hors charte réseaux**, issue d'un moodboard Pinterest : portrait détouré, aplats saturés, typographie énorme, un seul élément d'interface.
+- **B, portrait couleur + pastille façon notification** → tutoriels et outils (« j'ai testé », outil de la semaine).
+- **C, éditorial serif italique + écriture manuscrite** → décryptages, tendances, « Ils performent ».
+- **D, mot ou nombre géant derrière le portrait N&B** → grandes promesses, listes chiffrées.
+Le concept A est abandonné. Jamais trois capsules de suite dans le même concept.
+
+Production : `node design/studio/packaging-v2/generer.mjs youtube <B|C|D> <contenu.json>` (1280 × 720) et `node design/studio/packaging-v2/generer.mjs banniere <B|C> <contenu.json>` (2560 × 1440, zone sûre 1546 × 423). Le générateur vérifie la lisibilité à 160 px, l'absence de chevauchement et la zone sûre ; la sortie va dans `_bmad-output/packaging-v2/`. Gabarits : `design/studio/packaging-v2/gabarits.mjs`. Polices OFL locales : `design/studio/polices-packaging/`.

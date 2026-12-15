@@ -52,3 +52,16 @@ Version 2 du 15/12/2026, **révisée selon les tendances** à la demande de Max 
 - **Règle d'entrée** : une formation n'entre au catalogue qu'avec **au moins 2 signaux de demande** (un mesuré, un publié), **un angle africain concret** (mobile d'abord, data chère, FCFA, mobile money, cas locaux) et **un résultat professionnel mesurable** (« à la fin tu sais / tu peux facturer… »).
 - **Protocole mesuré** : saisie semi-automatique Google (web) et YouTube, `hl=fr`, `gl=sn` et `gl=ci`, sur une liste fixe de requêtes ; données brutes datées dans `_bmad-output/formations/signaux/`. À refaire avant chaque production et chaque année.
 - **Constat du 15/12/2026** (détail et sources : `_bmad-output/formations/2026-12-15-demande-tendances.md`) : demande la plus vive = **l'IA pour gagner de l'argent** (Claude et ChatGPT nommés), puis freelance (Fiverr, montage vidéo), vidéo courte (CapCut + IA), sites avec l'IA, vente en ligne locale (WhatsApp, Facebook, Chariow, Jumia) ; forte recherche « gratuite avec certificat » → porte d'entrée gratuite certifiante. Rapports : WEF 2025 (IA n°1), Upwork 2026 (IA +109 %, vidéo IA +329 %, prime IA +34 %/h), Fiverr 06/2026 (vidéo IA +278 %, Claude Code +938 %). Concurrent le plus visible : CM Freelance en ligne à 100 000 F (Kolonell, Dakar).
+
+## Identité visuelle retenue le 15/12
+
+Hors charte réseaux. **Une identité par formation**, tenue sur toutes ses pièces :
+- **A, masterclass N&B** → formations premium ou longues (ex. CM Freelance 2027) ;
+- **B, aplat orange + portrait souriant + manuscrit** → formations grand public ou courtes ;
+- **C, cinéma néon** → lancements, masterclasses gratuites, cohortes.
+
+Pièces, toutes depuis un même JSON (`design/studio/packaging-v2/exemples/formation-cm-freelance-2027.json`) :
+- couverture du site, 16:9 (1600 × 900) : `node design/studio/packaging-v2/generer.mjs formation-couverture <A|B|C> <contenu.json>` ;
+- post de lancement 1080 × 1350 : `formation-lancement` ;
+- story 1080 × 1920 : `formation-story`.
+Les posts de lancement prennent l'identité de la formation, ou C pour une annonce de lancement. Le générateur bloque textes illisibles, chevauchements et sorties de cadre. Aucune promesse de remboursement, aucun nombre de leçons non arrêté.
