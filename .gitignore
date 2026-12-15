@@ -57,3 +57,6 @@ worker/apps/api/.email-preview/
 _bmad-output/commercial/
 # Secrets déposés pour install.sh (compte de service Firebase, clé marketing) — jamais dans git
 ops/agents-autonomes/secrets/
+
+# Photos de Max pour le modèle de visage : privées, jamais dans git
+design/studio/visage/
