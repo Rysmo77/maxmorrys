@@ -12,16 +12,15 @@
 
 ## 0. Réglages de Max (à jour dans `ops/agents-autonomes/reglages-ligne.json`)
 
-Quatre questions posées à Max sur Telegram le 15/12/2026 (cartes 97 à 100). Tant qu'il n'a pas répondu, les
-valeurs par défaut ci-dessous s'appliquent ; **le fichier JSON fait foi** (qa-lot le lit) et ce paragraphe se met
-à jour avec lui.
+Réponses de Max sur Telegram le 15/12/2026 (cartes 97 à 100). **Le fichier JSON fait foi** (qa-lot le lit) ;
+ce paragraphe se met à jour avec lui.
 
 | Réglage | Valeur | Ce que ça veut dire |
 |---|---|---|
-| `ils_performent` (carte 97) | **tous** | portraits de personnalités publiques du monde entier, faits sourcés (`afrique` : surtout l'Afrique ; `afrique_seule` ; `non` : pas de portraits) |
-| `actu_affaires` (carte 98) | **si_apprend** | l'actu générale des affaires seulement si elle apprend quelque chose d'utilisable (`marketing_ia_seulement` ; `une_par_semaine`) |
-| `fondamentaux_max_semaine` (carte 99) | **2** | posts Google / WhatsApp / paiement en boutique au plus par semaine |
-| `outils_ia` (carte 100) | **tous** | outils gratuits et payants, prix vérifié (`surtout_gratuits` ; `pros_aussi`) |
+| `ils_performent` (carte 97) | **afrique** — « Surtout Afrique » | portraits surtout de personnalités publiques africaines ; une figure internationale reste possible de temps en temps, faits sourcés |
+| `actu_affaires` (carte 98) | **une_par_semaine** — « Une fois par semaine max » | au plus **un** post d'actualité générale des affaires (hors marketing et IA) par semaine, et seulement s'il apprend quelque chose |
+| `fondamentaux_max_semaine` (carte 99) | **2** — « 2 au plus » | posts Google / WhatsApp / paiement en boutique au plus par semaine |
+| `outils_ia` (carte 100) | **tous** — « Tous (Claude, ChatGPT…) » | tous les outils, gratuits et payants, prix vérifié à la source |
 
 ## 1. Le cadre : sept univers ouverts, pas une liste de sujets
 
