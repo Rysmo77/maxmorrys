@@ -48,3 +48,28 @@ Un script exemple par recette : `design/studio/scripts/recette-*.json`.
   intégrée, ni téléchargeable ni utilisable par l'API), puis appuie sur **« C'est publié »**.
   Sans ce clic, rappel au bout de 48 h (WF-HEALTH).
 - ❌ : il choisit un motif en un clic ; Kader en tient compte la semaine suivante.
+
+## Le test de compréhension (obligatoire, retour de Max du 29/11/2026)
+Max : « je ne comprends pas le texte, j'ai peur que les visiteurs ne comprennent pas ». Une vidéo
+peut être belle, conforme et incompréhensible. Entre le script et le rendu, **Béatrice** (à défaut
+Mariam) lit **seulement le texte affiché**, dans l'ordre :
+
+    node design/studio/scene.mjs design/studio/scripts/<slug>.json --texte
+
+et répond par écrit, comme si elle tombait dessus en faisant défiler :
+1. **Quel est le problème ?** (vécu, concret, posé dans les 3 premières secondes)
+2. **Que dois-je faire, concrètement ?** (le geste, pas le thème)
+3. **Qu'est-ce que j'y gagne ?**
+4. **Pour qui c'est ?** — et quel savoir préalable cela demande (réponse attendue : aucun).
+Une réponse manquante, ou qui demande un savoir préalable → le script repart chez Kader. Les
+réponses vont dans `"comprehension": { probleme, geste, gain, pour_qui, savoir_prealable }` du script
+et dans le `Brief` du post.
+
+**Structure narrative par défaut** : problème vécu → conséquence → solution en gestes → bénéfice → CTA.
+Chaque scène porte un `"role"` : `probleme`, `question`, `consequence`, `solution`, `benefice`, `cta`.
+
+Règles tenues par `scene.mjs` (code 4) : problème ou question dès la 1re scène ; une `solution` ; pas de
+date abrégée (« 25 déc. », « le 25 ») ; jargon (fiche Google, SEO, ciblage, PI-SPI…) expliqué à l'écran à
+sa première apparition (`"explique": true`) ; le geste montré dans un téléphone `"grand": true` (texte
+d'interface ≥ 40 px, contrôlé par `verifier.mjs`).
+

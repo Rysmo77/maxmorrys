@@ -10,13 +10,74 @@
     "Avis, nom et réponse affichés : exemples fictifs"
   ],
   "scenes": [
-    { "type": "photo", "photo": { "scene": "a woman shopkeeper reading her smartphone with a slightly concerned expression behind the counter of a small clothing shop, fabrics and shelves around her", "lieu": "a neighborhood boutique", "plein": true, "cadre": "50% 40%" },
-      "titre": "Un avis 1 étoile ? Réponds en [4 phrases]", "duree": 3.43 },
-    { "type": "telephone", "titre": "La réponse qui [rassure]", "ecran": "avis",
-      "avis": { "auteur": "Coumba", "note": 1, "texte": "Livraison en retard, déçue.", "reponse": "Merci Coumba. Ce retard n'est pas normal. Nouvelle livraison demain. Écrivez-nous en privé.", "pas": 0.12 }, "duree": 3.92, "affiche": true },
-    { "type": "etapes", "titre": "Les [4 phrases]", "etapes": ["Tu remercies", "Tu reconnais le problème", "Tu proposes une solution", "Tu invites en privé"], "duree": 3.92 },
-    { "type": "erreur", "titre": "Ce qu'on n'écrit [jamais]", "erreur": "« C'est faux, vous mentez. »", "correction": "« Merci, je regarde ça tout de suite. »", "duree": 3.43 },
-    { "type": "cta", "photo": { "scene": "close-up of hands typing a message on a smartphone resting on a wooden shop counter, warm daylight, fabrics softly blurred behind", "lieu": "a neighborhood boutique", "plein": true, "cadre": "50% 50%" },
-      "titre": "Enregistre-le", "corps": "Pour ton prochain avis difficile.", "bouton": "Enregistre ce Reel", "duree": 2.94 }
-  ]
+    {
+      "type": "photo",
+      "photo": {
+        "scene": "a woman shopkeeper reading her smartphone with a slightly concerned expression behind the counter of a small clothing shop, fabrics and shelves around her",
+        "lieu": "a neighborhood boutique",
+        "plein": true,
+        "cadre": "50% 40%"
+      },
+      "titre": "Un avis 1 étoile ? Réponds en [4 phrases]",
+      "duree": 3.43,
+      "role": "question"
+    },
+    {
+      "type": "telephone",
+      "titre": "La réponse qui [rassure]",
+      "ecran": "avis",
+      "avis": {
+        "auteur": "Coumba",
+        "note": 1,
+        "texte": "Livraison en retard, déçue.",
+        "reponse": "Merci Coumba. Ce retard n'est pas normal. Nouvelle livraison demain. Écrivez-nous en privé.",
+        "pas": 0.12
+      },
+      "duree": 3.92,
+      "affiche": true,
+      "role": "solution",
+      "grand": true
+    },
+    {
+      "type": "etapes",
+      "titre": "Les [4 phrases]",
+      "etapes": [
+        "Tu remercies",
+        "Tu reconnais le problème",
+        "Tu proposes une solution",
+        "Tu invites en privé"
+      ],
+      "duree": 3.92,
+      "role": "solution"
+    },
+    {
+      "type": "erreur",
+      "titre": "Ce qu'on n'écrit [jamais]",
+      "erreur": "« C'est faux, vous mentez. »",
+      "correction": "« Merci, je regarde ça tout de suite. »",
+      "duree": 3.43,
+      "role": "solution"
+    },
+    {
+      "type": "cta",
+      "photo": {
+        "scene": "close-up of hands typing a message on a smartphone resting on a wooden shop counter, warm daylight, fabrics softly blurred behind",
+        "lieu": "a neighborhood boutique",
+        "plein": true,
+        "cadre": "50% 50%"
+      },
+      "titre": "Enregistre-le",
+      "corps": "Pour ton prochain avis difficile.",
+      "bouton": "Enregistre ce Reel",
+      "duree": 2.94,
+      "role": "cta"
+    }
+  ],
+  "comprehension": {
+    "probleme": "Un client m'a laissé un avis 1 étoile et je ne sais pas quoi répondre.",
+    "geste": "Répondre en 4 phrases : remercier, reconnaître le problème, proposer une solution, inviter en privé ; ne jamais accuser le client.",
+    "gain": "Les futurs clients voient un commerce qui écoute, et l'avis négatif pèse moins.",
+    "pour_qui": "Un commerçant qui reçoit des avis sur Google.",
+    "savoir_prealable": "Aucun."
+  }
 }

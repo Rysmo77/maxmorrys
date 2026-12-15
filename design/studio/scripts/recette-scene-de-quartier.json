@@ -18,7 +18,8 @@
         "cadre": "50% 45%"
       },
       "titre": "Samedi, 11 h, la boutique [déborde]",
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "probleme"
     },
     {
       "type": "telephone",
@@ -41,7 +42,9 @@
           "etiquette": "Livré"
         }
       ],
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "solution",
+      "grand": true
     },
     {
       "type": "photo",
@@ -52,7 +55,8 @@
         "cadre": "50% 45%"
       },
       "titre": "Tout le monde [suit]",
-      "duree": 2.5
+      "duree": 2.5,
+      "role": "benefice"
     },
     {
       "type": "etapes",
@@ -62,13 +66,15 @@
         "Icône étiquette",
         "Commande, Payé, Livré"
       ],
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "solution"
     },
     {
       "type": "illustration",
       "glyphe": "check-circle",
       "titre": "Tu ne perds plus [rien]",
-      "duree": 2.9
+      "duree": 2.9,
+      "role": "benefice"
     },
     {
       "type": "cta",
@@ -81,7 +87,15 @@
       "titre": "Partage-le",
       "corps": "À un commerçant débordé le samedi.",
       "bouton": "Enregistre ce Reel",
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "cta"
     }
-  ]
+  ],
+  "comprehension": {
+    "probleme": "Le samedi, la boutique déborde et j'oublie des commandes.",
+    "geste": "Dans WhatsApp Business : appui long sur la discussion, icône étiquette, Commande / Payé / Livré.",
+    "gain": "Plus aucune commande oubliée, toute l'équipe suit.",
+    "pour_qui": "Un commerçant qui prend ses commandes sur WhatsApp.",
+    "savoir_prealable": "Aucun."
+  }
 }

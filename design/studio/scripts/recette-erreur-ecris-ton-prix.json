@@ -17,15 +17,17 @@
         "plein": true,
         "cadre": "50% 45%"
       },
-      "titre": "Écris ton [prix]",
-      "duree": 2.9
+      "titre": "« Prix en inbox » ? Le client [passe]",
+      "duree": 2.9,
+      "role": "probleme"
     },
     {
       "type": "erreur",
       "erreur": "« Prix en inbox »",
       "correction": "« 12 000 F, livraison à Dakar comprise »",
       "pourquoi": "Une question en moins avant de commander.",
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "solution"
     },
     {
       "type": "telephone",
@@ -53,7 +55,9 @@
         ],
         "choisi": 0
       },
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "solution",
+      "grand": true
     },
     {
       "type": "cta",
@@ -66,7 +70,15 @@
       "titre": "Essaie",
       "corps": "Et dis-moi si les questions baissent.",
       "bouton": "Enregistre ce Reel",
-      "duree": 2.9
+      "duree": 2.9,
+      "role": "cta"
     }
-  ]
+  ],
+  "comprehension": {
+    "probleme": "J'écris « prix en inbox » et des clients ne demandent même pas.",
+    "geste": "Écrire le montant en francs et ce qui est compris.",
+    "gain": "Une question en moins avant de commander.",
+    "pour_qui": "Un vendeur qui publie ses produits.",
+    "savoir_prealable": "Aucun."
+  }
 }

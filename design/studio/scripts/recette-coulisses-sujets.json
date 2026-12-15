@@ -17,8 +17,9 @@
         "plein": true,
         "cadre": "50% 45%"
       },
-      "titre": "D'où viennent mes [sujets]",
-      "duree": 3.4
+      "titre": "D'où viennent mes [sujets] ?",
+      "duree": 3.4,
+      "role": "question"
     },
     {
       "type": "etapes",
@@ -28,7 +29,8 @@
         "Les questions posées à Rysmo",
         "Ce que vous cherchez sur Google"
       ],
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "solution"
     },
     {
       "type": "telephone",
@@ -39,7 +41,8 @@
         "precise": "Comment trouver des clients à Dakar ?",
         "reponse": "1. Ta fiche Google. 2. Ton WhatsApp. 3. Tes avis."
       },
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "benefice"
     },
     {
       "type": "photo",
@@ -50,7 +53,8 @@
         "cadre": "50% 45%"
       },
       "titre": "Puis je [teste]",
-      "duree": 2.5
+      "duree": 2.5,
+      "role": "solution"
     },
     {
       "type": "cta",
@@ -63,7 +67,15 @@
       "titre": "Pose ta question",
       "corps": "Elle sera peut-être le prochain post.",
       "bouton": "Écris-la en commentaire",
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "cta"
     }
-  ]
+  ],
+  "comprehension": {
+    "probleme": "Je me demande d'où viennent les sujets des posts.",
+    "geste": "Max lit les questions en commentaire, celles posées à Rysmo et ce qu'on cherche sur Google, puis il teste.",
+    "gain": "Ma propre question peut devenir le prochain post.",
+    "pour_qui": "Un abonné curieux.",
+    "savoir_prealable": "Aucun."
+  }
 }

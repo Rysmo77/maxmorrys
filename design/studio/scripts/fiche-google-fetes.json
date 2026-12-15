@@ -2,52 +2,91 @@
   "slug": "fiche-google-fetes",
   "format": "story",
   "territoire": "digitalise",
-  "etiquette": "Astuce · Fiche Google",
+  "etiquette": "Astuce · Commerçants",
   "musique": "funky-house",
+  "version": "2 — réécrite le 01/12/2026 après le retour de Max (« je ne comprends pas le texte »)",
+  "comprehension": {
+    "probleme": "Mon commerce est fermé le 25 décembre, mais Google affiche « Ouvert » à mes clients.",
+    "geste": "Sur ma fiche Google (ma page sur Google Maps) : Modifier la fiche, Horaires, Ajouter une date, puis « 25 décembre : Fermé ». Pareil pour le 1er janvier.",
+    "gain": "Mes clients ne se déplacent pas pour rien et ne m'en veulent pas.",
+    "pour_qui": "Un commerçant qui a une fiche Google et qui ferme pendant les fêtes.",
+    "savoir_prealable": "Aucun : la fiche Google est expliquée à l'écran (« ta page sur Google Maps »)."
+  },
   "sources": [
     "Idée n° 13 « Ta fiche Google prête pour Noël et le Nouvel An », retenue par Max",
-    "Article publié le 10/11/2026 « Horaires de fêtes sur ta fiche Google » (maxmorrys.me/blog/horaires-fiche-google-fetes), qui cite l'aide Google Business Profile (horaires exceptionnels, photos, avis)",
+    "Article publié le 10/11/2026 « Horaires de fêtes sur ta fiche Google » (maxmorrys.me/blog/horaires-fiche-google-fetes) : « Modifier la fiche » puis « Horaires », onglet des horaires exceptionnels ; Google peut afficher que les horaires « peuvent différer » tant que le commerce ne précise rien",
     "25 décembre et 1er janvier fériés au Sénégal (source citée dans l'article)",
-    "Interface générique, données fictives"
+    "Interface générique sans logo, commerce et recherche fictifs"
   ],
   "scenes": [
     {
       "type": "photo",
+      "role": "probleme",
       "photo": {
-        "scene": "a shopkeeper arranging festive decorations in the window of a small clothing boutique in the evening, warm lights",
-        "lieu": "a neighborhood shop in Dakar",
+        "scene": "a man standing in front of the closed metal shutter of a small shop at night, looking at his phone, street lights",
+        "lieu": "a neighborhood street in Dakar",
         "plein": true,
         "cadre": "50% 45%"
       },
-      "titre": "Ta fiche Google prête pour les [fêtes]",
-      "duree": 3.4
+      "titre": "Le 25 décembre, ta boutique est [fermée]",
+      "duree": 3.0
     },
     {
       "type": "telephone",
-      "titre": "Le 25, tu es [fermé] ?",
+      "role": "probleme",
+      "titre": "Mais sur Google, elle s'affiche [ouverte]",
       "ecran": "fiche",
+      "grand": true,
       "fiche": {
+        "mode": "recherche",
+        "recherche": "boutique tissus Médina",
         "nom": "Boutique du quartier",
-        "categorie": "Boutique · Dakar",
-        "horaire": "9h-20h",
-        "jour": "25 déc.",
-        "exception": "Fermé"
+        "categorie": "Tissus · Médina, Dakar",
+        "statut": "Ouvert",
+        "detail": "Ferme à 20 h"
       },
-      "duree": 3.9,
-      "affiche": true,
+      "duree": 3.8,
       "fond": {
-        "scene": "a small clothing boutique interior with festive string lights, shelves of folded fabrics, nobody in frame",
+        "scene": "a small fabric shop interior at night with the lights off, shelves of folded fabrics, nobody in frame",
         "lieu": "a neighborhood shop in Dakar"
       }
     },
     {
-      "type": "etapes",
-      "titre": "En [3 réglages]",
-      "etapes": [
-        "Horaires exceptionnels du 25 et du 1er",
-        "Une photo de ta vitrine des fêtes",
-        "Réponds vite aux avis de décembre"
-      ],
+      "type": "photo",
+      "role": "consequence",
+      "photo": {
+        "scene": "a man walking away from a closed shop at night, seen from behind, disappointed, street lights",
+        "lieu": "a neighborhood street in Dakar",
+        "plein": true,
+        "cadre": "50% 45%"
+      },
+      "titre": "Il s'est déplacé pour [rien]",
+      "corps": "Et la prochaine fois, il ira ailleurs.",
+      "duree": 3.2
+    },
+    {
+      "type": "reflexe",
+      "role": "solution",
+      "numero": "01",
+      "titre": "Ouvre ta [fiche Google]",
+      "corps": "C'est ta page sur Google Maps.",
+      "explique": true,
+      "ecran": "fiche",
+      "grand": true,
+      "fiche": {
+        "mode": "reglage",
+        "menu": [
+          "Modifier la fiche",
+          "Horaires",
+          "Ajouter une date"
+        ],
+        "dates": [
+          {
+            "date": "25 décembre",
+            "statut": "Fermé"
+          }
+        ]
+      },
       "duree": 4.4,
       "fond": {
         "scene": "a shop counter with a smartphone, a notebook and festive decorations, shallow depth of field, nobody in frame",
@@ -55,17 +94,55 @@
       }
     },
     {
+      "type": "reflexe",
+      "role": "solution",
+      "numero": "02",
+      "titre": "Pareil pour le [1er janvier]",
+      "corps": "Chaque jour de fermeture se règle à part.",
+      "ecran": "fiche",
+      "grand": true,
+      "fiche": {
+        "mode": "reglage",
+        "deja": true,
+        "dates": [
+          {
+            "date": "25 décembre",
+            "statut": "Fermé",
+            "nouveau": false
+          },
+          {
+            "date": "1er janvier",
+            "statut": "Fermé"
+          }
+        ]
+      },
+      "duree": 3.6,
+      "affiche": true,
+      "fond": {
+        "scene": "a shop counter with a smartphone, a notebook and festive decorations, shallow depth of field, nobody in frame",
+        "lieu": "a neighborhood shop in Dakar"
+      }
+    },
+    {
+      "type": "mots",
+      "role": "benefice",
+      "texte": "Tes clients sont [prévenus]. Ils reviendront.",
+      "tempo": 0.3,
+      "duree": 2.6
+    },
+    {
       "type": "cta",
+      "role": "cta",
       "photo": {
         "scene": "close-up of a hand holding a smartphone above a shop counter decorated for the holidays",
         "lieu": "a neighborhood shop in Dakar",
         "plein": true,
         "cadre": "50% 45%"
       },
-      "titre": "Enregistre-le",
-      "corps": "Et règle tes horaires deux semaines avant, pas la veille.",
+      "titre": "Fais-le tout de suite",
+      "corps": "Pas la veille : Google met du temps à l'afficher.",
       "bouton": "Enregistre ce Reel",
-      "duree": 3.4
+      "duree": 3.0
     }
   ]
 }

@@ -16,8 +16,11 @@
         "plein": true,
         "cadre": "50% 45%"
       },
-      "titre": "PI-SPI : ce qui [change]",
-      "duree": 3.4
+      "titre": "Wave vers Orange Money, ça [passe] ?",
+      "duree": 3.4,
+      "role": "question",
+      "corps": "Oui, avec PI-SPI, le système de paiement de la BCEAO.",
+      "explique": true
     },
     {
       "type": "chiffre",
@@ -25,7 +28,8 @@
       "chiffre": "8 000 F",
       "corps": "par jour, puis 0 à 0,8 %.",
       "source": "BCEAO, décision d'octobre 2026",
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "benefice"
     },
     {
       "type": "telephone",
@@ -47,7 +51,9 @@
           "montant": "−1 000 F"
         }
       ],
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "solution",
+      "grand": true
     },
     {
       "type": "photo",
@@ -58,7 +64,8 @@
         "cadre": "50% 45%"
       },
       "titre": "Moins de [détours]",
-      "duree": 2.5
+      "duree": 2.5,
+      "role": "benefice"
     },
     {
       "type": "etapes",
@@ -67,7 +74,8 @@
         "Tu acceptes l'autre opérateur",
         "Tu vérifies l'alias reçu"
       ],
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "solution"
     },
     {
       "type": "cta",
@@ -80,7 +88,15 @@
       "titre": "Partage-le",
       "corps": "À un commerçant qui encaisse en mobile money.",
       "bouton": "Enregistre ce Reel",
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "cta"
     }
-  ]
+  ],
+  "comprehension": {
+    "probleme": "Je ne sais pas si je peux recevoir un paiement d'un autre opérateur mobile money.",
+    "geste": "Accepter un paiement venu d'un autre opérateur, vérifier l'alias reçu.",
+    "gain": "Je ne perds plus une vente parce que le client n'a pas le même opérateur ; envoi gratuit jusqu'à 8 000 F par jour.",
+    "pour_qui": "Un commerçant qui encaisse par mobile money.",
+    "savoir_prealable": "Aucun : PI-SPI est expliqué à l'écran (« le système de paiement de la BCEAO »)."
+  }
 }

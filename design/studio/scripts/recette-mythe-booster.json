@@ -18,13 +18,15 @@
         "cadre": "50% 45%"
       },
       "titre": "Booster, c'est jeter son [argent] ?",
-      "duree": 2.9
+      "duree": 2.9,
+      "role": "question"
     },
     {
       "type": "mythe_realite",
       "mythe": "Booster ne sert à rien",
       "realite": "Booster pousse un post qui marche déjà",
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "solution"
     },
     {
       "type": "telephone",
@@ -41,7 +43,8 @@
           100
         ]
       },
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "benefice"
     },
     {
       "type": "cta",
@@ -54,7 +57,15 @@
       "titre": "Dis-moi",
       "corps": "Tu as déjà boosté un post ?",
       "bouton": "Réponds en commentaire",
-      "duree": 2.9
+      "duree": 2.9,
+      "role": "cta"
     }
-  ]
+  ],
+  "comprehension": {
+    "probleme": "On me dit que booster un post, c'est jeter son argent.",
+    "geste": "Booster un post qui marche déjà, avec un petit budget.",
+    "gain": "Mon argent pousse un post qui a déjà fait ses preuves.",
+    "pour_qui": "Un commerçant qui hésite à payer de la pub.",
+    "savoir_prealable": "Aucun."
+  }
 }

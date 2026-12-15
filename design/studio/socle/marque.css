@@ -596,3 +596,29 @@ body {
 .mini-barres { display: flex; align-items: flex-end; gap: 14px; height: 200px; margin-top: 20px; }
 .mini-barres span { flex: 1; height: var(--h, 50%); border-radius: 14px 14px 6px 6px; background: linear-gradient(180deg, var(--teinte), var(--teinte-2)); transform-origin: bottom; animation: mm-monte-barre 800ms var(--expo-out) var(--t, 0s) both; }
 .bulle--ia { background: color-mix(in srgb, var(--pastel-1) 70%, #fff); }
+
+/* ── Écran `fiche` : modes « recherche » et « réglage », téléphone grand (01/12/2026) ──
+   Retour de Max : le texte du téléphone doit se lire au pouce. `"grand": true` sur la scène
+   agrandit le téléphone ; tout texte d'interface y fait au moins 44 px. */
+.grille .tel.tel--grand, .grille .support--ecran .tel.tel--grand { width: 620px; height: 1120px; border-radius: 86px; padding: 16px; }
+.grille .tel--grand .ecran { border-radius: 72px; }
+.tel--grand .ecran-titre { font-size: 54px; line-height: 1.1; }
+.tel--grand .ecran-meta, .tel--grand .ecran-lib, .tel--grand .ecran-rangee { font-size: 44px; }
+.recherche { display: flex; align-items: center; gap: 18px; margin-top: 120px; border-radius: 999px; padding: 22px 30px; }
+.recherche .loupe { width: 48px; height: 48px; flex: 0 0 48px; color: var(--ink-2); }
+.recherche-txt { font-size: 44px; color: var(--ink); }
+.fiche-resultat { margin-top: 22px !important; }
+.fiche-detail { margin-top: 12px; }
+.statut { display: inline-block; margin-top: 18px; padding: 10px 26px; border-radius: 999px; font-weight: 700; font-size: 44px; line-height: 1.2; color: #fff; }
+.statut--ouvert { background: #1E7F45; }
+.statut--ferme { background: var(--stop); }
+.date-ligne .statut { margin-top: 0; font-size: 40px; padding: 8px 22px; }
+.reglage { position: absolute; left: 0; right: 0; top: 120px; display: flex; flex-direction: column; gap: 18px; padding: 0 24px; }
+.menu-ligne, .date-ligne { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 28px 30px; border-radius: 30px; background-color: #fff;
+  box-shadow: 0 4px 14px rgba(14,17,22,.06); font-weight: 600; font-size: 46px; color: var(--ink); }
+.menu-ligne .chevron { width: 44px; height: 44px; color: var(--ink-2); }
+/* Dans une scène `telephone` (pas de clip), le grand téléphone doit finir au-dessus de la zone
+   d'interface du Reel (1520 px) : il garde sa largeur, perd de la hauteur. */
+.grille .support--tel .tel.tel--grand { height: 900px; }
+/* Téléphone grand : aucun texte d'interface sous 40 px, quel que soit l'écran. */
+.tel--grand :is(.bulle, .notif-titre, .notif-texte, .piece, .fiche-meta, .lien, .histo-montant, .histo-lib, .ecran-texte, .avatar, .produit-nom, .produit-prix, .raccourci, .etiquette-chip, .pastille-alerte, .appel-statut, .appel-num) { font-size: 40px !important; line-height: 1.4; }

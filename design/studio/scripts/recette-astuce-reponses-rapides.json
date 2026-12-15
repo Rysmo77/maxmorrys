@@ -17,8 +17,9 @@
         "plein": true,
         "cadre": "50% 45%"
       },
-      "titre": "Le même message, tapé [une fois]",
-      "duree": 3.4
+      "titre": "Tu tapes 20 fois le [même message] ?",
+      "duree": 3.4,
+      "role": "question"
     },
     {
       "type": "telephone",
@@ -34,7 +35,9 @@
           "/livraison"
         ]
       },
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "solution",
+      "grand": true
     },
     {
       "type": "etapes",
@@ -44,7 +47,8 @@
         "Écris ta réponse",
         "Donne-lui un raccourci"
       ],
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "solution"
     },
     {
       "type": "cta",
@@ -57,7 +61,15 @@
       "titre": "Enregistre-le",
       "corps": "Et essaie ce soir.",
       "bouton": "Enregistre ce Reel",
-      "duree": 2.9
+      "duree": 2.9,
+      "role": "cta"
     }
-  ]
+  ],
+  "comprehension": {
+    "probleme": "Je tape les mêmes réponses (horaires, paiement) toute la journée.",
+    "geste": "Dans WhatsApp Business : Outils, Réponses rapides, j'écris la réponse et je lui donne un raccourci, puis je tape « / ».",
+    "gain": "Je réponds en un geste et je gagne du temps.",
+    "pour_qui": "Un commerçant qui répond aux clients sur WhatsApp Business.",
+    "savoir_prealable": "Aucun."
+  }
 }

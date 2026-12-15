@@ -17,8 +17,9 @@
         "plein": true,
         "cadre": "50% 45%"
       },
-      "titre": "Une bonne question à l'[IA]",
-      "duree": 3.4
+      "titre": "L'IA te répond [à côté] ?",
+      "duree": 3.4,
+      "role": "question"
     },
     {
       "type": "telephone",
@@ -29,7 +30,9 @@
         "precise": "Je vends des tissus à Dakar, je débute. Le ciblage en 3 points ?",
         "reponse": "1. Qui achète. 2. Où il est. 3. Quand il achète."
       },
-      "duree": 3.9
+      "duree": 3.9,
+      "role": "solution",
+      "grand": true
     },
     {
       "type": "etapes",
@@ -39,7 +42,8 @@
         "Ce que tu veux",
         "Sous quelle forme"
       ],
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "solution"
     },
     {
       "type": "chiffre",
@@ -47,7 +51,8 @@
       "chiffre": "2",
       "corps": "questions gratuites par jour.",
       "source": "Max-Morrys, tarifs Rysmo",
-      "duree": 2.9
+      "duree": 2.9,
+      "role": "benefice"
     },
     {
       "type": "cta",
@@ -60,7 +65,15 @@
       "titre": "Essaie-le",
       "corps": "Pose ta question à Rysmo, lien dans ma bio.",
       "bouton": "Enregistre ce Reel",
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "cta"
     }
-  ]
+  ],
+  "comprehension": {
+    "probleme": "L'IA me répond à côté quand je lui pose une question.",
+    "geste": "Dire qui je suis, ce que je veux et sous quelle forme.",
+    "gain": "Une réponse utile du premier coup ; Rysmo donne 2 questions gratuites par jour.",
+    "pour_qui": "Un apprenant qui utilise une IA.",
+    "savoir_prealable": "Aucun."
+  }
 }

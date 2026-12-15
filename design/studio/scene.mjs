@@ -160,10 +160,67 @@ if (standard === "v3") {
   if (refus.length) {
     console.error(`✖ script sous le standard v3 (${refus.length} point(s)) — corrige le JSON (voir .claude/skills/mm-agent-kader/references/video-motion.md) :`);
     for (const r of refus) console.error(`  - ${r}`);
-    process.exit(3);
+    if (!args.includes("--texte")) process.exit(3);
   }
 } else console.error("⚠ standard « libre » : règles v3 levées (créa faite à la main ; refusée par qa-lot dans la mission automatique)");
-if (args.includes("--valider")) { console.log(`script conforme au standard ${standard} : ${fichier}`); process.exit(0); }
+// ─── LE TEST DE COMPRÉHENSION (01/12/2026, retour de Max sur « fiche Google ») ───────────
+// La forme ne suffit pas : un inconnu qui fait défiler doit comprendre le problème, le geste
+// et ce qu'il y gagne, sans savoir préalable. Règles exécutables ici ; la relecture humaine
+// (Béatrice ou Mariam : « Quel est le problème ? Que dois-je faire ? Qu'est-ce que j'y gagne ?
+// Pour qui ? ») reste obligatoire avant le rendu, réponses dans "comprehension" du script.
+const textesAffiches = (sc) => {
+  const f = sc.fiche || {};
+  return [sc.etiquette, sc.titre, sc.corps, sc.question, ...(sc.options || []), sc.mythe, sc.realite, sc.erreur, sc.correction,
+    sc.pourquoi, sc.texte, ...(sc.etapes || []), sc.chiffre, sc.bouton, sc.citation,
+    f.recherche, f.nom, f.statut, f.detail, ...(f.menu || []), ...(f.dates || []).map((x) => `${x.date} : ${x.statut}`),
+    ...(sc.messages || []).map((m) => m.texte), sc.appel?.nom, sc.notification?.titre, sc.notification?.texte]
+    .filter((x) => x != null && String(x).trim()).map((x) => brut(String(x)));
+};
+if (args.includes("--texte")) {
+  console.log(`Texte affiché, dans l'ordre (${fichier}) :`);
+  for (const [i, sc] of s.scenes.entries()) console.log(`  ${i + 1}. [${sc.role || "sans rôle"}] ${textesAffiches(sc).join(" · ")}`);
+  process.exit(0);
+}
+if (standard === "v3") {
+  const refus = [];
+  const ROLES = ["probleme", "consequence", "solution", "benefice", "cta", "question"];
+  const S = s.scenes;
+  for (const [i, sc] of S.entries()) if (!ROLES.includes(sc.role)) refus.push(`scène ${i + 1} : "role" manquant ou inconnu (${ROLES.join(", ")}) — dis ce que la scène fait comprendre`);
+  const debut = S.slice(0, 2);
+  if (!debut.some((x) => ["probleme", "question"].includes(x.role)))
+    refus.push("aucun problème posé dans les 2 premières scènes : ouvre sur le problème vécu par la cible (role probleme) ou une question qu'elle se pose (role question)");
+  if (!(["probleme", "question"].includes(S[0].role) || /\?\s*$/.test(brut(S[0].titre || ""))))
+    refus.push("ouverture : la première scène (lue en moins de 3 s) doit poser le problème ou une question, pas un thème (« Ta fiche Google prête pour les fêtes » ne dit pas ce qui ne va pas)");
+  if (!S.some((x) => x.role === "solution")) refus.push("aucune solution concrète (role solution) : montre le geste à faire");
+  const MOIS = "janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre";
+  const ABREGE = new RegExp(`\\b\\d{1,2}(er)?\\s*(janv|févr?|fev|avr|juil|sept|oct|nov|déc|dec)\\.?(?![a-zéû])`, "i");
+  const NU = new RegExp(`(?<!appelle |compose |numéro |au |le numéro )\\b(le|du|au) (\\d{1,2}(er)?)\\b(?!\\s*(${MOIS}|%|F\\b|FCFA|h\\b|heures?|ans?|jours?|mois|minutes?|secondes?|questions?|[0-9]))`, "i");
+  const JARGON = ["fiche Google", "horaires exceptionnels", "SEO", "référencement", "algorithme", "ciblage", "taux de conversion", "CTR", "engagement",
+    "portée", "pixel", "API", "interopérab", "Ads Manager", "CPC", "KPI", "lead", "funnel", "tunnel", "landing", "PI-SPI"];
+  const expliques = new Set();
+  for (const [i, sc] of S.entries()) {
+    for (const t of textesAffiches(sc)) {
+      if (ABREGE.test(t)) refus.push(`scène ${i + 1} : date abrégée « ${t.match(ABREGE)[0]} » — écris le mois en toutes lettres (« 25 décembre »)`);
+      const nu = t.match(NU);
+      if (nu) refus.push(`scène ${i + 1} : « ${nu[0]} » sans mois — écris la date entière (« le 25 décembre »)`);
+      for (const j of JARGON) {
+        if (!new RegExp(`(^|[^\\p{L}])${j.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "iu").test(t) || expliques.has(j)) continue;
+        if (sc.explique) expliques.add(j);
+        else refus.push(`scène ${i + 1} : « ${j} » n'est pas expliqué à sa première apparition — explique-le à l'écran (« ta page sur Google Maps ») et pose "explique": true, ou dis-le sans jargon`);
+      }
+    }
+    if (sc.role === "solution" && (sc.ecran || sc.appel || sc.messages) && !sc.grand)
+      refus.push(`scène ${i + 1} : le geste se montre dans le téléphone — "grand": true (texte d'interface ≥ 40 px, lisible au pouce)`);
+  }
+  if (!s.comprehension || ["probleme", "geste", "gain", "pour_qui"].some((k) => !String(s.comprehension[k] || "").trim()))
+    refus.push('test de compréhension manquant : "comprehension": { "probleme", "geste", "gain", "pour_qui", "savoir_prealable" } — réponses écrites par Béatrice ou Mariam en lisant SEULEMENT le texte affiché (node design/studio/scene.mjs <script> --texte)');
+  if (refus.length) {
+    console.error(`✖ test de compréhension raté (${refus.length} point(s)) :`);
+    for (const r of [...new Set(refus)]) console.error(`  - ${r}`);
+    process.exit(4);
+  }
+}
+if (args.includes("--valider")) { console.log(`script conforme au standard ${standard} et au test de compréhension : ${fichier}`); process.exit(0); }
 
 // Coupes calées sur la musique : chaque durée est arrondie à un nombre entier de temps
 // (5 temps au moins, soit ≈ 2,5 s à 122 BPM). Le rendu démarre la piste sur le premier temps.
@@ -293,7 +350,26 @@ s.scenes.forEach((sc, i) => {
     // Mots qui s'écrivent un à un (frappe), pour une réponse, une légende, une question.
     const tape = (texte, t, pas = 0.09) => insec(String(texte ?? "")).split(" ").map((m, q) => `<span class="frappe-mot" style="--t:${T(t + q * pas)}">${esc(m)}</span>`).join(" ");
     const etoiles = (n) => `<span class="etoiles">${[1, 2, 3, 4, 5].map((q) => `<i class="${q <= n ? "pleine" : ""}">${glypheBrut("star")}</i>`).join("")}</span>`;
-    if (e === "fiche") {
+    if (e === "fiche" && (o.fiche || {}).mode === "recherche") {
+      // Ce que voit le client : sa recherche, puis le commerce affiché « Ouvert » (ou « Fermé »).
+      const f = o.fiche;
+      const ouvert = (f.statut || "Ouvert") === "Ouvert";
+      ecran.push(`<div class="carte-ecran recherche"><span class="loupe">${glypheBrut("search")}</span><span class="recherche-txt">${tape(f.recherche || "boutique près de moi", 0.3, 0.12)}</span></div>
+        <div class="carte-ecran fiche-commerce fiche-resultat glisse-haut" style="${tf(1.2)}"><p class="ecran-titre">${txt(f.nom || "Boutique du quartier")}</p>
+          <p class="ecran-meta">${txt(f.categorie || "Commerce · Dakar")}</p>
+          <p class="statut ${ouvert ? "statut--ouvert" : "statut--ferme"} rebond" style="${tf(1.7)}">${txt(f.statut || "Ouvert")}</p>
+          ${f.detail ? `<p class="ecran-meta fiche-detail">${txt(f.detail)}</p>` : ""}</div>`);
+    } else if (e === "fiche" && (o.fiche || {}).mode === "reglage") {
+      // Le geste, pas à pas : les lignes du menu se pressent l'une après l'autre, puis les dates
+      // ajoutées apparaissent avec leur statut. Libellés courts, lisibles au pouce.
+      const f = o.fiche;
+      const menu = f.menu || ["Horaires", "Ajouter une date"];
+      const dates = f.dates || [{ date: "25 décembre", statut: "Fermé" }];
+      const tMenu = (q) => 0.5 + q * 0.75;
+      const tDate = (q) => (f.deja ? 0.4 : tMenu(menu.length)) + q * 0.7;
+      ecran.push(`<div class="reglage">${(f.deja ? [] : menu).map((m, q) => `<div class="glisse-haut" style="${tf(0.2 + q * 0.12)}"><div class="menu-ligne presse" style="--tp:${T(tMenu(q))}"><span>${txt(m)}</span><span class="chevron">${glypheBrut("chevron-right")}</span></div></div>`).join("")}
+          ${dates.map((x, q) => `<div class="glisse-haut" style="${tf(tDate(q))}"><div class="date-ligne${x.nouveau === false ? "" : " surbrille"}" style="--ts:${T(tDate(q) + 0.3)}"><span>${txt(x.date)}</span><span class="statut ${x.statut === "Ouvert" ? "statut--ouvert" : "statut--ferme"}">${txt(x.statut)}</span></div></div>`).join("")}</div>`);
+    } else if (e === "fiche") {
       const f = o.fiche || {};
       ecran.push(`<div class="carte-ecran fiche-commerce"><p class="ecran-titre">${txt(f.nom || "Boutique du quartier")}</p>
           <p class="ecran-meta">${txt(f.categorie || "Commerce · Dakar")}</p>
@@ -349,7 +425,7 @@ s.scenes.forEach((sc, i) => {
     }
     // Le téléphone entre DÉJÀ rempli ; il vibre si on l'appelle (ondes de sonnerie derrière).
     const ondes = e === "appel" ? `<div class="ondes" style="--t:${T(0.2)}; --fin:${T(1.4)}"><i></i><i></i><i></i></div>` : "";
-    return `${ondes}<div class="vibreur${e === "appel" ? " vibre" : ""}" style="--tv:${T(0.45)}"><div class="tel arrive" style="--t:${T(0.1)}; --fin:${fin}" data-garde><div class="ecran">${ecran.join("")}</div></div></div>`;
+    return `${ondes}<div class="vibreur${e === "appel" ? " vibre" : ""}" style="--tv:${T(0.45)}"><div class="tel${o.grand ? " tel--grand" : ""} arrive" style="--t:${T(0.1)}; --fin:${fin}" data-garde><div class="ecran">${ecran.join("")}</div></div></div>`;
   };
   const glypheBrut = (nom, classeAnse) => {
     const g = MM_ICONS[nom], w = g.w ?? 2.2;

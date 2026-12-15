@@ -19,8 +19,9 @@
         "plein": true,
         "cadre": "50% 45%"
       },
-      "titre": "5 réflexes pour protéger ton [compte]",
-      "duree": 3.43
+      "titre": "Ton compte mobile money peut être [vidé]",
+      "duree": 3.43,
+      "role": "probleme"
     },
     {
       "type": "reflexe",
@@ -38,7 +39,9 @@
         "scene": "close-up of a woman's hands holding a smartphone at a busy outdoor market stall with colorful fabrics, her face out of frame",
         "lieu": "an outdoor market"
       },
-      "duree": 3.43
+      "duree": 3.43,
+      "role": "solution",
+      "grand": true
     },
     {
       "type": "reflexe",
@@ -58,7 +61,9 @@
         "scene": "close-up of a woman's hands holding a smartphone at a busy outdoor market stall with colorful fabrics, her face out of frame",
         "lieu": "an outdoor market"
       },
-      "duree": 3.43
+      "duree": 3.43,
+      "role": "solution",
+      "grand": true
     },
     {
       "type": "reflexe",
@@ -76,7 +81,9 @@
         "lieu": "the Plateau business district"
       },
       "duree": 2.94,
-      "affiche": true
+      "affiche": true,
+      "role": "solution",
+      "grand": true
     },
     {
       "type": "photo",
@@ -87,7 +94,8 @@
         "cadre": "50% 40%"
       },
       "titre": "Garde la [main].",
-      "duree": 2.45
+      "duree": 2.45,
+      "role": "benefice"
     },
     {
       "type": "reflexe",
@@ -100,7 +108,9 @@
         "scene": "a young man pushing the glass door of a modern bank branch, seen from behind, calm morning light, full body in frame",
         "lieu": "the Plateau business district"
       },
-      "duree": 3.43
+      "duree": 3.43,
+      "role": "solution",
+      "grand": true
     },
     {
       "type": "reflexe",
@@ -140,7 +150,9 @@
         "scene": "a young man pushing the glass door of a modern bank branch, seen from behind, calm morning light, full body in frame",
         "lieu": "the Plateau business district"
       },
-      "duree": 3.43
+      "duree": 3.43,
+      "role": "solution",
+      "grand": true
     },
     {
       "type": "chiffre",
@@ -149,7 +161,8 @@
       "pulse": true,
       "corps": "Ou le 800 00 17 00, gratuit.",
       "source": "Police nationale, communiqué du 09/10/2026",
-      "duree": 2.45
+      "duree": 2.45,
+      "role": "solution"
     },
     {
       "type": "cta",
@@ -162,7 +175,15 @@
       "titre": "Enregistre-le",
       "corps": "Partage-le à qui utilise Wave.",
       "bouton": "Enregistre ce Reel",
-      "duree": 2.94
+      "duree": 2.94,
+      "role": "cta"
     }
-  ]
+  ],
+  "comprehension": {
+    "probleme": "Des escrocs peuvent vider mon compte mobile money avec une appli, un lien ou un faux agent.",
+    "geste": "Installer seulement depuis la boutique officielle, ne pas cliquer les liens suspects, raccrocher au faux agent, garder mon code secret, vérifier l'historique, appeler le 17.",
+    "gain": "Mon argent reste à moi.",
+    "pour_qui": "Toute personne qui utilise un compte mobile money.",
+    "savoir_prealable": "Aucun."
+  }
 }

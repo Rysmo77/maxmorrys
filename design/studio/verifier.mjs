@@ -18,7 +18,7 @@
      · urgence artificielle : offre limitée, plus que N, dernière chance, compte à
        rebours, Black Friday, prix barré
      · police hors charte (Fraunces, Schibsted Grotesk, JetBrains Mono)
-     · texte de moins de 36 px sur le canevas de 1080
+     · texte de moins de 36 px sur le canevas de 1080 (40 px dans un téléphone `grand`, qui porte le geste)
      · contraste sous 4,5:1 (3:1 pour un grand texte) ; sur une image, `data-fond`
      · deux textes visibles au même instant qui se chevauchent
      · texte hors du canevas ou sous l'interface de la plateforme (ZONES)
@@ -111,6 +111,9 @@ function marquerTextes() {
       texte: (el.innerText || el.textContent).replace(/\s+/g, " ").trim(),
       garde: el.closest("[data-garde]") !== null,
       illustration: el.closest("[data-illustration]") !== null,
+      // Téléphone grand (`"grand": true`) : son texte porte le message, il doit se lire au pouce.
+      telGrand: el.closest(".tel--grand") !== null,
+      telephone: el.closest(".tel") !== null,
       habillage: el.closest(".progression, .entete-scene, .entete, .pied") !== null,
       // Superposition voulue (tampon posé sur un message, cadenas sur un clavier) : pas une collision.
       recouvre: el.closest("[data-recouvre]") !== null,
@@ -433,7 +436,9 @@ export async function verifierCrea({ page, format, duree }) {
         const lettres = textes[id].texte.replace(/[^\p{L}]/gu, "");
         if (lettres.length >= 4 && lettres === lettres.toUpperCase()) erreurs.push(`display saisi en capitales : ${q}`);
       }
-      if (textes[id].illustration) {
+      if (textes[id].telGrand && m.taille < 40) {
+        erreurs.push(`texte d'interface de ${m.taille} px dans un téléphone grand, sur ${q} : 40 px minimum (il porte le geste, il doit se lire au pouce)`);
+      } else if (textes[id].illustration) {
         /* texte d'interface dans un téléphone illustré : taille non contrôlée */
       } else if (m.taille < (m.surtitre ? 28 : 36)) erreurs.push(`texte de ${m.taille} px sur ${q} : ${m.surtitre ? 28 : 36} px minimum sur un canevas de 1080${m.surtitre ? " (étiquette mono)" : ""}`);
       else if (m.taille < 40 && !m.surtitre) avertissements.push(`texte de ${m.taille} px sur ${q} : sous le corps de la grille (40 px)`);

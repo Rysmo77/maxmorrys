@@ -17,15 +17,18 @@
         "plein": true,
         "cadre": "50% 45%"
       },
-      "titre": "Le [SEO local]",
-      "duree": 2.9
+      "titre": "C'est quoi, le [SEO local] ?",
+      "duree": 2.9,
+      "role": "question",
+      "explique": true
     },
     {
       "type": "illustration",
       "glyphe": "pin",
       "titre": "Être trouvé [près] de toi",
       "corps": "Quand on cherche « près de moi ».",
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "solution"
     },
     {
       "type": "telephone",
@@ -38,7 +41,8 @@
         "jour": "Dim.",
         "exception": "9 h - 13 h"
       },
-      "duree": 3.4
+      "duree": 3.4,
+      "role": "benefice"
     },
     {
       "type": "cta",
@@ -51,7 +55,15 @@
       "titre": "Retiens-le",
       "corps": "Le mot de la semaine prochaine ?",
       "bouton": "Dis-le en commentaire",
-      "duree": 2.9
+      "duree": 2.9,
+      "role": "cta"
     }
-  ]
+  ],
+  "comprehension": {
+    "probleme": "J'entends « SEO local » sans savoir ce que c'est.",
+    "geste": "Comprendre que c'est être trouvé quand quelqu'un cherche « près de moi », grâce à une fiche à jour.",
+    "gain": "Des clients du quartier me trouvent sur Google.",
+    "pour_qui": "Un commerçant ou un apprenant qui débute.",
+    "savoir_prealable": "Aucun : le mot est défini à l'écran."
+  }
 }
