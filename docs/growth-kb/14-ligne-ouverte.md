@@ -21,6 +21,7 @@ ce paragraphe se met à jour avec lui.
 | `actu_affaires` (carte 98) | **une_par_semaine** — « Une fois par semaine max » | au plus **un** post d'actualité générale des affaires (hors marketing et IA) par semaine, et seulement s'il apprend quelque chose |
 | `fondamentaux_max_semaine` (carte 99) | **2** — « 2 au plus » | posts Google / WhatsApp / paiement en boutique au plus par semaine |
 | `outils_ia` (carte 100) | **tous** — « Tous (Claude, ChatGPT…) » | tous les outils, gratuits et payants, prix vérifié à la source |
+| `outils_ia_angles` (carte 116, choix multiple) | **gratuits, nocode_sites, image_video** | en plus des grands outils : mettre en avant les outils gratuits, le no-code et la création de sites, l'image et la vidéo IA |
 
 ## 1. Le cadre : sept univers ouverts, pas une liste de sujets
 
