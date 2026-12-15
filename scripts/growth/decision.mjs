@@ -4,6 +4,7 @@
 //
 //   node scripts/growth/decision.mjs ask --agent <nom> --question "…" --options "code1:Libellé 1,code2:Libellé 2"
 //        [--contexte "…"] [--lien <url>] [--objet <type:id>] [--dry-run]
+//   … ask … --multi            carte à CASES : Max coche une ou plusieurs options puis « ✅ Valider »
 //   node scripts/growth/decision.mjs lire <Id>
 //   node scripts/growth/decision.mjs liste [--en-attente] [--agent <nom>] [--motifs] [--depuis <jours>]
 //   node scripts/growth/decision.mjs expirer [--jours 14]        (en_attente trop vieilles → expiré, boutons retirés)
@@ -13,6 +14,10 @@
 // Objet). La carte part directement (sendMessage, HTML échappé, 2 à 6 boutons,
 // `callback_data = choix:<Id>:<code>` ≤ 64 octets). Le CLIC est traité par n8n WF-TG-ROUTER
 // (branche `choix`) : Choix + Status `répondu` + RepondueAt, boutons retirés, « ✅ Noté : … ».
+// Choix MULTIPLE (--multi, 15/12/2026, demande de Max) : `Mode = multi`, boutons « ☐ Libellé » un par
+// ligne + « ✅ Valider », `callback_data = multi:<Id>:<code>` (bascule) / `multi:<Id>:__ok` (valider).
+// La sélection en cours vit dans `Selection` (JSON des codes) ; à la validation le routeur écrit
+// `Choix` = codes séparés par des virgules, `ChoixLibelle` = libellés, Status `répondu`.
 // Les motifs de refus des posts et des articles (boutons envoyés par le routeur après un ❌)
 // vivent dans la même table, avec `Agent = motif-refus` et `Objet = post:<Id>` / `article:<docId>` :
 // `liste --motifs --depuis 14` les rend.
@@ -115,6 +120,7 @@ export function lireOptions(brut) {
   const vus = new Set();
   for (const o of options) {
     if (!/^[a-z0-9_-]{1,24}$/i.test(o.code)) die(`code « ${o.code} » : lettres, chiffres, _ ou -, 24 au plus`);
+    if (o.code === '__ok') die('code « __ok » réservé (bouton Valider)');
     if (vus.has(o.code)) die(`code « ${o.code} » en double`);
     vus.add(o.code);
     if (!o.libelle || o.libelle.length > 60) die(`libellé de « ${o.code} » vide ou > 60 caractères`);
@@ -131,18 +137,31 @@ export function clavier(id, options) {
   return { inline_keyboard: lignes };
 }
 
+/** Carte à cases : une option par ligne (☐ / ☑), puis « ✅ Valider ». Même forme côté n8n. */
+export function clavierMulti(id, options, selection = []) {
+  const sel = new Set(selection);
+  const lignes = options.map((o) => [{ text: (sel.has(o.code) ? '☑ ' : '☐ ') + o.libelle, callback_data: `multi:${id}:${o.code}` }]);
+  lignes.push([{ text: '✅ Valider', callback_data: `multi:${id}:__ok` }]);
+  for (const [b] of lignes) if (Buffer.byteLength(b.callback_data) > 64) die(`callback_data > 64 octets : ${b.callback_data}`);
+  return { inline_keyboard: lignes };
+}
+
 export function texteCarte(id, d) {
   return '🤔 <b>Décision à prendre</b> — ' + esc(d.agent) + '\n\n<b>' + esc(d.question) + '</b>' +
     (d.contexte ? '\n\n' + esc(String(d.contexte).slice(0, 2500)) : '') +
     (d.lien ? '\n\n🔗 ' + esc(d.lien) : '') +
-    '\n\n<i>Décision #' + id + ' · clique un bouton</i>';
+    '\n\n<i>Décision #' + id + (d.multi ? ' · coche une ou plusieurs options, puis ✅ Valider' : ' · clique un bouton') + '</i>';
 }
 
 const plat = (r) => {
   let options = [];
   try { options = JSON.parse(r.Options || '[]'); } catch { /* illisible */ }
+  let selection = [];
+  try { selection = JSON.parse(r.Selection || '[]'); } catch { /* illisible */ }
+  const multi = r.Mode === 'multi';
   return {
     id: r.Id, agent: r.Agent, question: r.Question, contexte: r.Contexte || '', options,
+    multi, ...(multi ? { choixListe: String(r.Choix || '').split(',').map((x) => x.trim()).filter(Boolean), selectionEnCours: selection } : {}),
     statut: r.Status, choix: r.Choix || '', choixLibelle: r.ChoixLibelle || '', commentaire: r.Commentaire || '',
     repondueAt: r.RepondueAt || '', creeeAt: r.CreatedAt || '', lien: r.Lien || '', objet: r.Objet || '',
   };
@@ -156,9 +175,11 @@ async function ask(a) {
     agent: String(a.agent).slice(0, 40), question: String(a.question).slice(0, 300),
     contexte: a.contexte && a.contexte !== true ? String(a.contexte) : '',
     lien: a.lien && a.lien !== true ? String(a.lien) : '', objet: a.objet && a.objet !== true ? String(a.objet).slice(0, 80) : '',
+    multi: !!a.multi,
   };
+  const kb = (id) => (d.multi ? clavierMulti(id, options) : clavier(id, options));
   if (a['dry-run'] || process.env.MM_DRY_RUN === '1') {
-    console.log(JSON.stringify({ simulation: true, carte: texteCarte('…', d), boutons: clavier('9999', options) }, null, 2));
+    console.log(JSON.stringify({ simulation: true, carte: texteCarte('…', d), boutons: kb('9999') }, null, 2));
     return;
   }
   const t = await table();
@@ -167,6 +188,7 @@ async function ask(a) {
     body: JSON.stringify({
       Question: d.question, Contexte: d.contexte, Options: JSON.stringify(options), Agent: d.agent,
       Status: 'en_attente', Lien: d.lien, Objet: d.objet,
+      ...(d.multi ? { Mode: 'multi', Selection: '[]' } : {}),
     }),
   });
   const id = cree.Id ?? cree.id;
@@ -175,11 +197,11 @@ async function ask(a) {
   if (!chat) die('TELEGRAM_CHAT_ID absent de Config', 3);
   try {
     const m = await telegram('sendMessage', {
-      chat_id: chat, text: texteCarte(id, d), parse_mode: 'HTML', reply_markup: clavier(id, options),
+      chat_id: chat, text: texteCarte(id, d), parse_mode: 'HTML', reply_markup: kb(id),
       link_preview_options: { is_disabled: true },
     });
     await noco(`/api/v2/tables/${t}/records`, { method: 'PATCH', body: JSON.stringify({ Id: id, TG_MsgId: String(m.message_id) }) });
-    console.log(JSON.stringify({ id, statut: 'en_attente', carte: 'envoyée', tg_msg_id: m.message_id }));
+    console.log(JSON.stringify({ id, statut: 'en_attente', carte: 'envoyée', tg_msg_id: m.message_id, ...(d.multi ? { mode: 'multi' } : {}) }));
   } catch (e) {
     await noco(`/api/v2/tables/${t}/records`, { method: 'PATCH', body: JSON.stringify({ Id: id, Status: 'expiré', Commentaire: `carte non envoyée : ${e.message}` }) });
     die(`décision #${id} créée mais carte non envoyée (${e.message}) : marquée expirée`);
@@ -234,7 +256,7 @@ async function main() {
   if (cmd === 'lire') return lire(a._[1]);
   if (cmd === 'liste') return liste(a);
   if (cmd === 'expirer') return expirer(a);
-  die('usage : decision.mjs ask --agent <nom> --question "…" --options "code:Libellé,…" [--contexte "…"] [--lien URL] [--objet type:id] [--dry-run]\n' +
+  die('usage : decision.mjs ask --agent <nom> --question "…" --options "code:Libellé,…" [--multi] [--contexte "…"] [--lien URL] [--objet type:id] [--dry-run]\n' +
     '        decision.mjs lire <Id> · liste [--en-attente] [--agent <nom>] [--motifs] [--depuis <jours>] · expirer [--jours 14]');
 }
 
