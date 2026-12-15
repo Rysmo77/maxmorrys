@@ -70,7 +70,7 @@ Lis ces fichiers avec l'outil Read (ne lance pas les skills en mode conversation
 
 ## Étape 3 — Faits (rubriques Mythe ou réalité, Le vrai prix, L'outil à 0 F, RADAR du fil rouge)
 
-Règles de veille de `12-rubriques-editoriales.md` : chaque fait a une URL, une date de publication, une date de consultation (aujourd'hui) et une citation exacte, **dans le `Brief`**. Reprends d'abord les faits du dossier de Thierry ; sinon WebSearch / WebFetch sur des sources primaires. Si une rubrique ne trouve pas sa preuve, remplace-la par un post ATELIER sans fait daté plutôt que d'inventer.
+Règles de veille de `12-rubriques-editoriales.md` : chaque fait a une URL, une date de publication, une date de consultation (aujourd'hui) et une citation exacte, **dans le `Brief`**. Reprends d'abord les faits du dossier de Thierry ; sinon WebSearch / WebFetch sur des sources primaires. Si une rubrique ne trouve pas sa preuve, remplace-la par un post ATELIER sans fait daté plutôt que d'inventer. ⛔ **Chiffre par pays, entreprise ou personne** (15/12/2026) : il doit être retrouvé tel quel dans la source primaire, ou, si elle est inaccessible, dans au moins deux reprises indépendantes qui la citent ; un chiffre introuvable est retiré, jamais estimé ; un classement se vérifie rang par rang (`mm-agent-thierry/references/fact-check.md`).
 
 ## Étape 4 — Rédaction (Mariam) et direction artistique (Salimata)
 
