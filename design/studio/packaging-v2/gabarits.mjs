@@ -112,8 +112,53 @@ const youtube = {
 
 // ═════════════════════════════ YouTube : bannière 2560 × 1440 ═════════════════════════════
 // Zone sûre (tous écrans) : 1546 × 423 centrée → x 507-2053, y 509-932. Tout texte y tient.
+// Bannières SANS VISAGE (demande de Max, 15/12) : texte centré dans la zone sûre (1546 × 423,
+// la seule partie visible partout), décor sur toute la largeur pour la télé.
+const bannieresSansVisage = {
+  B(d) {
+    const c = coul(d.couleur || "bleu");
+    const pastilles = (d.pastilles || ["Marketing digital", "IA", "Business en Afrique"]).map((t) =>
+      `<div class="pastille" style="position:static"><div class="pastille-icone" style="background:${c.accent};color:${c.encre}"><div style="width:26px;height:26px">${ICONES.eclair}</div></div>
+       <div ${T("sous")} data-zone="sure" style="font-family:Inter;font-weight:700;font-size:32px;color:#fff;white-space:nowrap">${fr(t)}</div></div>`).join("");
+    return page(2560, 1440, `
+      <div class="abs" style="inset:0;background:${c.fond}"></div>
+      <div class="abs" style="left:-200px;top:-260px;width:1100px;height:1100px;border-radius:50%;background:${c.accent};opacity:.16;filter:blur(40px)"></div>
+      <div class="abs" style="right:-260px;bottom:-320px;width:1200px;height:1200px;border-radius:50%;background:#fff;opacity:.08;filter:blur(40px)"></div>
+      <div class="abs" style="left:507px;top:520px;width:1546px;text-align:center">
+        <div ${T("titre", "inter-noir")} data-zone="sure" style="font-size:150px;line-height:1;color:#fff;white-space:nowrap">${fr(d.titre || "MAX-MORRYS")}</div>
+        <div ${T("titre", "inter-noir")} data-zone="sure" style="font-size:54px;color:${c.accent};margin-top:14px;white-space:nowrap;letter-spacing:-1px">${fr(d.accent || "")}</div>
+      </div>
+      <div class="abs" style="left:507px;top:810px;width:1546px;display:flex;justify-content:center;gap:24px">${pastilles}</div>`);
+  },
+  C(d) {
+    const c = coul(d.couleur || "orange");
+    return page(2560, 1440, `
+      <div class="abs" style="inset:0;background:radial-gradient(ellipse 70% 90% at 50% 45%, #F4F1EC 0%, #DCD6CC 60%, #C7C0B4 100%)"></div>
+      <div class="abs" style="left:0;right:0;top:470px;height:2px;background:#1a1a1a;opacity:.18"></div>
+      <div class="abs" style="left:0;right:0;top:960px;height:2px;background:#1a1a1a;opacity:.18"></div>
+      <div class="abs" style="left:507px;top:520px;width:1546px;text-align:center">
+        <div ${T("sous", "signe")} data-zone="sure" style="font-size:30px;color:#1a1a1a;letter-spacing:8px">${fr(d.petit || "MAX-MORRYS")}</div>
+        <div ${T("titre", "serif")} data-zone="sure" style="font-size:180px;line-height:1;font-style:italic;color:#111;letter-spacing:-5px;white-space:nowrap;margin-top:6px">${fr(d.motcle || "marketing & IA")}</div>
+        <div ${T("titre", "script")} data-zone="sure" style="font-size:104px;line-height:1;color:${c.script};transform:rotate(-3deg);white-space:nowrap;margin-top:22px">${fr(d.script || "en Afrique")}</div>
+      </div>`);
+  },
+  D(d) {
+    const c = coul(d.couleur || "orange");
+    const mot = d.geant || "MARKETING";
+    return page(2560, 1440, `
+      <div class="abs" style="inset:0;background:${c.fond}"></div>
+      <div class="abs anton" aria-hidden="true" style="left:-40px;right:-40px;top:250px;text-align:center;font-size:520px;line-height:.85;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.28);white-space:nowrap">${fr(mot)}</div>
+      <div class="abs anton" aria-hidden="true" style="left:-40px;right:-40px;top:700px;text-align:center;font-size:520px;line-height:.85;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.18);white-space:nowrap">${fr(mot)}</div>
+      <div class="abs" style="left:507px;top:560px;width:1546px;text-align:center">
+        <div ${T("titre", "anton")} data-zone="sure" style="font-size:170px;line-height:.95;color:#fff;white-space:nowrap;letter-spacing:-2px">${fr(d.titre || "MAX-MORRYS")}</div>
+        <div ${T("titre", "bebas")} data-zone="sure" style="font-size:72px;line-height:1;color:#111;background:#fff;display:inline-block;padding:4px 22px;margin-top:14px;white-space:nowrap">${fr(d.accent || "")}</div>
+      </div>`);
+  },
+};
+
 const banniere = {
   B(d) {
+    if (d.sansVisage) return bannieresSansVisage.B(d);
     const c = coul(d.couleur || "bleu");
     return page(2560, 1440, `
       <div class="abs" style="inset:0;background:${c.fond}"></div>
@@ -127,6 +172,7 @@ const banniere = {
         <div ${T("sous")} data-zone="sure" style="font-family:Inter;font-weight:700;font-size:36px;color:#fff;white-space:nowrap">${fr(d.pastille)}</div></div>` : ""}`);
   },
   C(d) {
+    if (d.sansVisage) return bannieresSansVisage.C(d);
     const c = coul(d.couleur || "orange");
     return page(2560, 1440, `
       <div class="abs" style="inset:0;background:radial-gradient(ellipse 70% 90% at 40% 45%, #F4F1EC 0%, #DCD6CC 60%, #C7C0B4 100%)"></div>
@@ -135,6 +181,7 @@ const banniere = {
       <div ${T("titre", "abs serif")} data-zone="sure" style="left:548px;top:580px;font-size:190px;line-height:1;font-style:italic;color:#111;letter-spacing:-5px;white-space:nowrap">${fr(d.motcle || "marketing & IA")}</div>
       <div ${T("titre", "abs script")} data-zone="sure" style="left:640px;top:790px;font-size:110px;line-height:1;color:${c.script};transform:rotate(-4deg);transform-origin:left;white-space:nowrap">${fr(d.script || "en Afrique")}</div>`);
   },
+  D(d) { return bannieresSansVisage.D(d); },
 };
 
 // ═════════════════════════════ Podcast : 1000 × 1000 dessiné, rendu × 3 = 3000 × 3000 ═════════════════════════════
@@ -228,7 +275,7 @@ function formation(concept, format, d) {
 // ═════════════════════════════ Registre : type → concept → { w, h, echelle, vignette, html } ═════════════════════════════
 export const GABARITS = {
   youtube: { concepts: ["B", "C", "D"], w: 1280, h: 720, echelle: 1, vignette: 160, rendu: (k, d) => youtube[k](d) },
-  banniere: { concepts: ["B", "C"], w: 2560, h: 1440, echelle: 1, vignette: 640, zone: { x: 507, y: 509, w: 1546, h: 423 }, rendu: (k, d) => banniere[k](d) },
+  banniere: { concepts: ["B", "C", "D"], w: 2560, h: 1440, echelle: 1, vignette: 640, zone: { x: 507, y: 509, w: 1546, h: 423 }, rendu: (k, d) => banniere[k](d) },
   "podcast-pochette": { concepts: ["A", "B", "C"], w: 1000, h: 1000, echelle: 3, vignette: 300, rendu: (k, d) => podcastPiece(k, d, false) },
   "podcast-episode": { concepts: ["A", "B", "C"], w: 1000, h: 1000, echelle: 3, vignette: 300, rendu: (k, d) => podcastPiece(k, d, true) },
   "formation-couverture": { concepts: ["A", "B", "C"], w: 1600, h: 900, echelle: 1, vignette: 400, rendu: (k, d) => formation(k, "couverture", d) },
