@@ -42,7 +42,7 @@ Quand une mission a besoin d'un **choix** de ta part, elle ne te le demande plus
 | 🎓 Adjoa (jeudi) | « Lot de leçons : valider ou retoucher ? » | Valider le lot / À retoucher / Plus tard |
 | *(routeur)* après chaque ❌ sur un post, une story ou un article | « Pourquoi ? » | Trop business · Pas assez éducatif · Trop long · Visuel raté · Erreur de fait · Autre — Mariam et Aminata les relisent avant de produire |
 
-Répondre en texte à une carte y ajoute un commentaire. Outil : `/opt/mm-agents/bin/mm-decision.mjs` (= `scripts/growth/decision.mjs`, table NocoDB `Decisions`) ; détails dans `docs/growth-kb/06-outillage-n8n.md` § Décisions par boutons. Les cartes sans réponse ne bloquent rien ; `node scripts/growth/decision.mjs expirer` les range.
+Une question qui admet plusieurs réponses se pose avec `--multi` : la carte affiche des cases à cocher et un bouton « ✅ Valider » (réponse = codes séparés par des virgules). Répondre en texte à une carte y ajoute un commentaire. Outil : `/opt/mm-agents/bin/mm-decision.mjs` (= `scripts/growth/decision.mjs`, table NocoDB `Decisions`) ; détails dans `docs/growth-kb/06-outillage-n8n.md` § Décisions par boutons. Les cartes sans réponse ne bloquent rien ; `node scripts/growth/decision.mjs expirer` les range.
 
 ## Garde-fous
 
