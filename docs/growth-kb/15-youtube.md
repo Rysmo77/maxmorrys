@@ -109,3 +109,6 @@ Max a choisi (cartes 148-149) une identité **hors charte réseaux**, issue d'un
 Le concept A est abandonné. Jamais trois capsules de suite dans le même concept.
 
 Production : `node design/studio/packaging-v2/generer.mjs youtube <B|C|D> <contenu.json>` (1280 × 720) et `node design/studio/packaging-v2/generer.mjs banniere <B|C> <contenu.json>` (2560 × 1440, zone sûre 1546 × 423). Le générateur vérifie la lisibilité à 160 px, l'absence de chevauchement et la zone sûre ; la sortie va dans `_bmad-output/packaging-v2/`. Gabarits : `design/studio/packaging-v2/gabarits.mjs`. Polices OFL locales : `design/studio/polices-packaging/`.
+
+### Bannière de chaîne retenue (carte 154, 15/12/2026)
+Bannière **C éditoriale, sans visage** : `_bmad-output/packaging-v2/banniere/banniere-sans-visage-C.png` (2560 × 1440, texte dans la zone sûre). Max ne veut pas son visage sur la bannière. À poser dans YouTube Studio (Personnalisation → Branding) ou par `scripts/growth/youtube.mjs chaine-maj` une fois l'accès API autorisé.
