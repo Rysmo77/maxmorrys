@@ -16,6 +16,8 @@ WorkingDirectory=/home/maxmorrys/agents
 #  - NocoDB local, branche, mode de rendu local
 EnvironmentFile=/etc/paperclip/maxmorrys.env
 EnvironmentFile=/etc/mm-agents/env
+# Clé d'API Anthropic (15/12/2026) — facultative tant qu'elle n'est pas posée (le « - »).
+EnvironmentFile=-/etc/mm-agents/anthropic.env
 Environment=HOME=/home/maxmorrys TZ=Africa/Dakar DISABLE_AUTOUPDATER=1 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1
 ExecStart=/opt/mm-agents/bin/run-agent.sh %i
 # 45 min pour claude + jusqu’à 90 min d’attente du verrou (un agent à la fois) + marge.

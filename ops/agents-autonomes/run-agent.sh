@@ -270,6 +270,21 @@ if [ "$MM_DRY_RUN" = 1 ]; then
 fi
 
 # ── 6. Exécution ─────────────────────────────────────────────────────────────────
+# Clé d'API Anthropic (décision de Max, 15/12/2026 : l'organisation a coupé l'accès par
+# abonnement à Claude Code). Posée dans /etc/mm-agents/anthropic.env (ops/cle-api-agents.sh).
+# Présente → elle seule sert (le jeton d'abonnement est retiré de l'environnement).
+COUTS="${MM_COUTS:-/home/maxmorrys/agents/couts.tsv}"
+BUDGET="${MM_BUDGET_MOIS_USD:-60}"
+if [ -n "${ANTHROPIC_API_KEY:-}" ]; then
+  unset CLAUDE_CODE_OAUTH_TOKEN
+  MOIS_COUT="$(awk -F'\t' -v m="$(date +%Y-%m)" 'index($1,m)==1 {s+=$3} END {printf "%.2f", s+0}' "$COUTS" 2>/dev/null || echo 0)"
+  if [ "$MM_DRY_RUN" = 0 ] && awk -v a="$MOIS_COUT" -v b="$BUDGET" 'BEGIN {exit !(a+0 >= b+0)}'; then
+    log "⛔ budget du mois atteint : ${MOIS_COUT} \$ sur ${BUDGET} \$ — « $TACHE » ne tourne pas"
+    tg_send "⛔ Budget API du mois atteint (${MOIS_COUT} \$ sur ${BUDGET} \$) : « $TACHE » n'a pas tourné. Relève le plafond (MM_BUDGET_MOIS_USD dans /etc/mm-agents/env) ou attends le 1er."
+    exit 0
+  fi
+  log "clé d'API : dépensé ce mois ${MOIS_COUT} \$ sur ${BUDGET} \$"
+fi
 [ "$PAS_DE_DEBUT" = 1 ] || tg_send "$DEBUT_TXT"
 SORTIE="$(mktemp)"
 T0=$(date +%s)
@@ -285,9 +300,14 @@ champ() { node -e '
   try { j = JSON.parse(fs.readFileSync(process.argv[1], "utf8")); } catch {}
   const k = process.argv[2];
   if (k === "ok") process.stdout.write(String(j.is_error === false && j.subtype === "success"));
-  else if (k === "info") process.stdout.write((j.subtype || "?") + ", " + (j.num_turns ?? "?") + " tours");
+  else if (k === "info") process.stdout.write((j.subtype || "?") + ", " + (j.num_turns ?? "?") + " tours" + (j.total_cost_usd != null ? ", " + Number(j.total_cost_usd).toFixed(2) + " $" : ""));
+  else if (k === "cout") process.stdout.write(String(Number(j.total_cost_usd || 0).toFixed(4)));
   else process.stdout.write(String(j.result || "").trim());' "$SORTIE" "$1"; }
 OK="$(champ ok)"; INFO="$(champ info)"; TEXTE="$(champ texte)"
+# Journal des coûts (clé d'API) : date, tâche, dollars — lu par le plafond mensuel ci-dessus.
+if [ -n "${ANTHROPIC_API_KEY:-}" ] && [ "$MM_DRY_RUN" = 0 ]; then
+  printf '%s\t%s\t%s\n' "$(date '+%Y-%m-%d %H:%M')" "$TACHE" "$(champ cout)" >> "$COUTS" 2>/dev/null || true
+fi
 log "claude : code=$RC ($INFO), ${DUREE} min"
 printf '%s\n' "$TEXTE" | sed 's/^/    > /'
 
