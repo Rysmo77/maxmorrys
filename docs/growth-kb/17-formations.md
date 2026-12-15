@@ -43,6 +43,12 @@
 
 Ce qui manque pour ouvrir à la vente (les deux) : contenu de toutes les leçons, vidéos et transcriptions, quiz, missions avec exemples, page de vente, test du module 1 sur 5 apprenants réels, réponses types de Josiane, validation du prix par Max. Détail : `_bmad-output/formations/2026-12-15-diagnostic.md`.
 
-## 4. Catalogue proposé 2026-2027 (EN PROJET — rien n'est publié, prix indicatifs à valider par Max)
+## 4. Catalogue proposé 2027 (EN PROJET — rien n'est publié, prix indicatifs à valider par Max)
 
-Voir `_bmad-output/formations/2026-12-15-catalogue.md` (8 formations, parcours gratuit → Club → formations, calendrier trimestriel).
+Version 2 du 15/12/2026, **révisée selon les tendances** à la demande de Max (« vraiment tendance, besoins actuels, contexte africain ») : `_bmad-output/formations/2026-12-15-catalogue.md` — 5 formations du socle choisi par Max (carte 124) + 4 nouvelles (vidéo courte avec l'IA et CapCut, automatisation IA, freelance international en devises, produits numériques) ; « Personal branding LinkedIn » retirée faute de demande mesurée ; pas de formation TikTok Shop (non ouvert en Afrique au 15/12/2026). Calendrier en **2027** (la v1 disait 2026 par erreur).
+
+## 5. Demande réelle : la règle et le protocole (15/12/2026)
+
+- **Règle d'entrée** : une formation n'entre au catalogue qu'avec **au moins 2 signaux de demande** (un mesuré, un publié), **un angle africain concret** (mobile d'abord, data chère, FCFA, mobile money, cas locaux) et **un résultat professionnel mesurable** (« à la fin tu sais / tu peux facturer… »).
+- **Protocole mesuré** : saisie semi-automatique Google (web) et YouTube, `hl=fr`, `gl=sn` et `gl=ci`, sur une liste fixe de requêtes ; données brutes datées dans `_bmad-output/formations/signaux/`. À refaire avant chaque production et chaque année.
+- **Constat du 15/12/2026** (détail et sources : `_bmad-output/formations/2026-12-15-demande-tendances.md`) : demande la plus vive = **l'IA pour gagner de l'argent** (Claude et ChatGPT nommés), puis freelance (Fiverr, montage vidéo), vidéo courte (CapCut + IA), sites avec l'IA, vente en ligne locale (WhatsApp, Facebook, Chariow, Jumia) ; forte recherche « gratuite avec certificat » → porte d'entrée gratuite certifiante. Rapports : WEF 2025 (IA n°1), Upwork 2026 (IA +109 %, vidéo IA +329 %, prime IA +34 %/h), Fiverr 06/2026 (vidéo IA +278 %, Claude Code +938 %). Concurrent le plus visible : CM Freelance en ligne à 100 000 F (Kolonell, Dakar).
