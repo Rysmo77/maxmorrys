@@ -1,9 +1,8 @@
-# Directions artistiques (proposées à Max le 15/12/2026 — EN ATTENTE DE SON CHOIX)
+# Directions artistiques — A Éditorial et D Carnet ACTIVES (choix de Max, carte 119, 15/12/2026)
 
-> ⛔ Rien ici n'est actif tant que Max n'a pas répondu à la carte « Directions graphiques :
-> lesquelles gardes-tu ? » (decision.mjs, choix multiple, agent Salimata). Après son choix :
-> créer le champ NocoDB `Direction` (SingleSelect : les directions retenues), puis appliquer
-> la rotation ci-dessous. Les directions non retenues restent dans le dépôt, inutilisées.
+> ✅ Max a retenu **A Éditorial « le Journal »** et **D Carnet « l'Atelier »**. ⛔ **B Interface et C
+> Affiche sont écartées par Max le 15/12** : leurs fichiers restent dans le dépôt, hors rotation.
+> Champ NocoDB `Direction` (Contenus) : `editorial` | `carnet`, obligatoire sur les posts et carrousels.
 
 Quatre manières de mettre en page, UNE charte : couleurs du DS produit = territoires
 (bleu forme, orange informe, violet transforme, teal digitalise), Fraunces / Schibsted Grotesk /
@@ -17,13 +16,38 @@ Planches : `_bmad-output/growth/directions/` (planche-comparative, planche-<nom>
 | | Direction | Intention | Pour (rubriques / univers) | Règles clés | Interdit |
 |---|---|---|---|---|---|
 | A | **Éditorial — le Journal** | la page de magazine | Ils performent, Business Afrique, Tendance marketing, Décryptages, portraits | papier blanc, filet encre 6 px sous le folio mono, grand titre Fraunces 900, photo cadrée 3 px + légende mono, listes numérotées Fraunces dans la teinte, un seul mot accentué | fond coloré plein, cartes arrondies, plus d'une photo |
-| B | **Interface — le Bureau** | l'outil à l'écran | L'outil de la semaine, Prompt du jour, Ça vient de sortir (IA), tutoriels | fond nuit + lueurs du territoire, cartes en verre (bento 2×2), fenêtre d'application générique (3 points + titre mono), bulles de conversation, accent `--teinte-nuit` | logo ou capture réelle d'un outil (ChatGPT, Claude…), interface qui imite une marque |
-| C | **Affiche — le Manifeste** | un message, en grand | Tendance marketing, Mythe ou réalité, chiffre fort, citations, couvertures de Reels | aplat plein de la teinte, mots géants Fraunces 900 (130-230 px), arc de marque, 3 éléments au plus ; texte blanc sur bleu/violet, encre sur orange/teal | photo, plus de 12 mots de titre, deux teintes de territoire |
+| ~~B~~ | ~~**Interface — le Bureau**~~ ⛔ écartée par Max le 15/12 | l'outil à l'écran | L'outil de la semaine, Prompt du jour, Ça vient de sortir (IA), tutoriels | fond nuit + lueurs du territoire, cartes en verre (bento 2×2), fenêtre d'application générique (3 points + titre mono), bulles de conversation, accent `--teinte-nuit` | logo ou capture réelle d'un outil (ChatGPT, Claude…), interface qui imite une marque |
+| ~~C~~ | ~~**Affiche — le Manifeste**~~ ⛔ écartée par Max le 15/12 | un message, en grand | Tendance marketing, Mythe ou réalité, chiffre fort, citations, couvertures de Reels | aplat plein de la teinte, mots géants Fraunces 900 (130-230 px), arc de marque, 3 éléments au plus ; texte blanc sur bleu/violet, encre sur orange/teal | photo, plus de 12 mots de titre, deux teintes de territoire |
 | D | **Carnet — l'Atelier** | la main qui explique | Astuces, Erreur, Coulisses, Carrière, Prompt du jour | papier quadrillé, photo en polaroid scotchée (légère rotation), flèche dessinée, surligneur de la teinte, liseré à motif (losanges/cercles, inspiré des tissus d'Afrique de l'Ouest) | police manuscrite (hors charte), plus de 2 annotations, photo d'une vraie personne sans accord |
 
-**Rotation (après le choix de Max)** : au moins 3 directions différentes par semaine parmi celles
-retenues ; la direction suit la rubrique (tableau) ; jamais la même direction deux posts de
-suite sur un réseau. Kader choisit la direction des couvertures de Reels selon la même table.
+**Rotation (active depuis le 15/12/2026)** : A et D en alternance, **au moins 1 post de chaque par
+semaine** (contrôlé par `qa-lot.mjs`), jamais la même direction trois posts de suite sur un réseau.
+La direction suit la rubrique :
+- **A Éditorial** : Ils performent, Business Afrique, Tendance marketing, Décryptages, Ça vient de sortir, Campagne décortiquée ;
+- **D Carnet** : L'outil de la semaine, Prompt du jour, Astuces, Erreurs, Carrière, Création de contenu.
+Kader applique la même table aux couvertures de Reels.
+
+## Carrousels panoramiques (15/12/2026 — demande de Max : « qu'on sente qu'on passe d'une slide à l'autre »)
+
+Un carrousel est conçu comme **une seule bande** de N × 1080 px, découpée en slides 1080 × 1350 :
+- des **champs de couleur pâle** dont les frontières tombent au milieu des slides : la couleur suivante arrive toujours sur le bord droit ;
+- un **fil conducteur** continu (A : filet + repères carrés ; D : trait de crayon pointillé + ronds) qui se referme sur la dernière slide par un sceau coché ;
+- à chaque coupure, un **élément à cheval** (photo, polaroid, pastille avec un glyphe du DS) : moitié sur une slide, moitié sur la suivante ;
+- les **textes n'appartiennent qu'à leur slide** (zone 110-860 px, marges 80 px) ; un texte qui déborde est refusé par le vérificateur.
+
+Outil : `node design/studio/directions/carrousel-panorama.mjs <script.json> --rendre` → slides, story et
+couverture de Reel assorties, plus `bande.png` (la bande entière). Exemples :
+`design/studio/directions/panoramas/scripts/*.json` (site vitrine avec Claude — D ; Chowdeck — A ; levées
+africaines 2026 — A). Types de slides : couverture, etape, chiffre (source obligatoire), liste, barres, lecon, fin.
+
+## Palette élargie, toujours sobre (15/12/2026 — Max : « plus de couleurs, mais sobre »)
+
+Toutes les couleurs viennent du DS produit : bleu #0057BC (forme), orange #F38B0A (informe), violet
+#6C23DD (transforme), teal #02AC9C (digitalise), corail #FF6E7F, et leurs surfaces pâles (gForme, gInforme,
+gTransforme, gDigitalise). Système par carrousel :
+- **1 teinte dominante** = le territoire du sujet ;
+- **1 ou 2 teintes d'accent** qui **alternent de slide en slide** (dominante, accent 1, dominante, accent 2…) : fond pâle, numéro, repère du fil, bordure de l'élément à cheval ;
+- toujours sur **fond clair ou papier** ; **3 teintes au plus par slide** ; texte dans la version « texte » AA de chaque teinte (orange #A35400, violet #5B1BC0, teal #00756A).
 
 ## Références (recherche du 15/12/2026)
 - Adobe Express, *Graphic design trends 2026* — mises en page éditoriales « zine », maximalisme : https://www.adobe.com/express/learn/blog/graphic-design-trends-2026

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>levees-afrique-2026 — feed</title>
+<link rel="stylesheet" href="../../../../socle/marque.css">
+<link rel="stylesheet" href="../../../editorial/direction.css">
+<style>
+.pa-bande { position: absolute; left: 0; top: 0; height: 1350px; width: 5400px; }
+.pa-champ { position: absolute; top: 0; height: 1350px; }
+.pa-quadrillage { position: absolute; left: 0; top: 0; height: 1350px;
+  background: repeating-linear-gradient(0deg, transparent 0 53px, rgba(14,17,22,.06) 53px 55px),
+              repeating-linear-gradient(90deg, transparent 0 53px, rgba(14,17,22,.06) 53px 55px); }
+.pa-fil { position: absolute; left: 0; top: 0; }
+.pa-coche { position: absolute; width: 48px; height: 48px; }
+.pa-photo { position: absolute; border: 6px solid; overflow: hidden; box-shadow: 0 14px 40px rgba(14,17,22,.18); }
+.pa-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pa-polaroid { position: absolute; background: #fff; padding: 20px 20px 64px; box-shadow: 0 12px 32px rgba(14,17,22,.18); }
+.pa-polaroid img { width: 100%; object-fit: cover; display: block; }
+.pa-pastille { position: absolute; width: 240px; height: 240px; display: grid; place-items: center; border: 6px solid; }
+.pa-pastille--carnet { width: 220px; height: 220px; border-radius: 50%; background: #fff; border: 7px dashed; }
+.pa-tete { left: 80px; right: 80px; top: 70px; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 5px solid var(--ink); }
+.pa-tete--carnet { border-bottom: 0; }
+.pa-folio { font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.pa-zone { left: 80px; top: 180px; width: 920px; max-height: 680px; }
+.pa-titre { font-family: var(--f-display); font-weight: 900; font-size: 84px; line-height: 1.02; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+.pa-titre--une { font-size: 112px; }
+.pa-titre--sous { font-size: 64px; margin-top: 28px; }
+.pa-accent { color: var(--c); }
+.pa-chapo { margin-top: 34px; font-size: 44px; }
+.pa-corps { font-family: var(--f-body); font-size: 42px; line-height: 1.32; color: var(--ink-2); margin-top: 26px; text-wrap: pretty; }
+.pa-corps--petit { font-size: 36px; margin-top: 6px; }
+.pa-glisse { margin-top: 40px; font-family: var(--f-mono); font-weight: 700; font-size: 38px; letter-spacing: .12em; text-transform: uppercase; }
+.pa-numero { font-family: var(--f-display); font-weight: 900; font-size: 168px; line-height: .9; letter-spacing: -0.04em; }
+.pa-note { margin-top: 26px; font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .1em; text-transform: uppercase; }
+.pa-chiffre { font-family: var(--f-display); font-weight: 900; font-size: 210px; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+.pa-source { margin-top: 22px; font-family: var(--f-mono); font-size: 36px; letter-spacing: .04em; color: var(--ink-2); }
+.pa-liste { list-style: none; margin-top: 24px; display: grid; gap: 22px; }
+.pa-liste li { display: grid; grid-template-columns: 84px 1fr; gap: 18px; padding-top: 18px; border-top: 2px solid var(--line); }
+.pa-puce { font-family: var(--f-display); font-weight: 900; font-size: 72px; line-height: .9; }
+.pa-item { font-family: var(--f-display); font-weight: 700; font-size: 48px; line-height: 1.08; color: var(--ink); }
+.pa-barres { margin-top: 22px; display: grid; gap: 18px; }
+.pa-barre-ligne { display: grid; grid-template-columns: 1fr 200px; grid-template-areas: 'nom valeur' 'piste piste'; gap: 8px 16px; align-items: baseline; }
+.pa-barre-ligne .pa-item { grid-area: nom; } .pa-barre-ligne .pa-valeur { grid-area: valeur; text-align: right; } .pa-barre-ligne .pa-barre-piste { grid-area: piste; }
+.pa-barre-piste { height: 36px; background: rgba(14,17,22,.06); }
+.pa-barre { height: 100%; }
+.pa-valeur { font-family: var(--f-mono); font-weight: 700; font-size: 36px; }
+.pa-etiquette { font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; text-transform: uppercase; }
+.pa-citation { margin-top: 0; font-family: var(--f-display); font-weight: 700; font-size: 76px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.pa-cta { margin-top: 36px; font-family: var(--f-body); font-weight: 700; font-size: 44px; color: var(--ink); padding-top: 22px; border-top: 6px solid; }
+.pa-marque { left: 80px; top: 790px; display: flex; gap: 18px; align-items: center; }
+.pa-marque .pastille { width: 64px; height: 64px; border-radius: 18px; }
+.pa-marque .pastille img { width: 54px; height: 54px; }
+.pa-marque .nom-marque { font-size: 38px; }
+.dir-carnet .pa-titre { font-size: 90px; }
+.dir-carnet .pa-titre--une { font-size: 108px; }
+.dir-carnet .pa-numero { transform: rotate(-4deg); transform-origin: left bottom; }
+.nom-marque, .ca-surligne, .pa-accent { white-space: nowrap; }
+</style>
+</head>
+<body class="format-feed t-informe dir-editorial " data-duree="1" data-affiche="0.50" data-standard="libre" data-direction="editorial" data-cible="marges">
+<div class="pa-bande" data-recouvre style="transform:translateX(-3240px)">
+<div class="pa-champ" style="left:0px; width:700px; background:linear-gradient(180deg, #fff 0 64%, #FFE6BC 64% 100%)"></div><div class="pa-champ" style="left:700px; width:1080px; background:linear-gradient(180deg, #fff 0 64%, #D6E8FF 64% 100%)"></div><div class="pa-champ" style="left:1780px; width:1080px; background:linear-gradient(180deg, #fff 0 64%, #FFE6BC 64% 100%)"></div><div class="pa-champ" style="left:2860px; width:1080px; background:linear-gradient(180deg, #fff 0 64%, #BEF2EA 64% 100%)"></div><div class="pa-champ" style="left:3940px; width:1460px; background:linear-gradient(180deg, #fff 0 64%, #FFE6BC 64% 100%)"></div>
+<svg class="pa-fil" width="5400" height="1350" viewBox="0 0 5400 1350" aria-hidden="true" data-recouvre>
+<defs><linearGradient id="fil" x1="0" x2="5400" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.000" stop-color="#F38B0A"/><stop offset="0.250" stop-color="#0057BC"/><stop offset="0.500" stop-color="#F38B0A"/><stop offset="0.750" stop-color="#02AC9C"/><stop offset="1.000" stop-color="#F38B0A"/></linearGradient></defs>
+<path d="M 60 1150 C 240 1150, 340 1150, 540 1150 C 1320 1150, 1420 1150, 1620 1150 C 2400 1150, 2500 1150, 2700 1150 C 3480 1150, 3580 1150, 3780 1150 C 4560 1150, 4660 1150, 4860 1150 S 5060 1150, 5180 1150" fill="none" stroke="url(#fil)" stroke-width="6"/><rect x="502" y="1112" width="76" height="76" fill="#F38B0A"/><rect x="1582" y="1112" width="76" height="76" fill="#0057BC"/><rect x="2662" y="1112" width="76" height="76" fill="#F38B0A"/><rect x="3742" y="1112" width="76" height="76" fill="#02AC9C"/><rect x="4822" y="1112" width="76" height="76" fill="#F38B0A"/><circle cx="5228" cy="1150" r="48" fill="#F38B0A"/></svg>
+<div class="pa-coche" style="left:5204px; top:1126px"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
+<div class="pa-pastille" style="left:960px; top:920px; background:#D6E8FF; border-color:#0057BC"><svg width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#0057BC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18v-6M10 18V6M16 18v-9M22 18V3"/></svg></div><figure class="pa-photo" data-recouvre style="left:1910px; top:890px; width:500px; height:370px; border-color:#F38B0A"><img src="../../../../medias/d490f634cf765085.jpg" alt="" style="object-position:50% 80%"></figure><div class="pa-pastille" style="left:3120px; top:920px; background:#BEF2EA; border-color:#02AC9C"><svg width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#00756A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20l-3.5-3.5"/><circle cx="11" cy="11" r="7"/></svg></div><div class="pa-pastille" style="left:4200px; top:920px; background:#FFE6BC; border-color:#F38B0A"><svg width="104" height="104" viewBox="0 0 24 24" fill="none" stroke="#A35400" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></div>
+</div>
+<header class="calque pa-tete"><span class="pa-folio">L'autre décompte</span><span class="pa-folio" style="color:#00756A">04 / 05</span></header>
+<section class="calque pa-zone" style="--c:#00756A">
+  <p class="pa-chiffre" style="color:#00756A; font-size:168px">2,6 Md$</p>
+  <h2 class="pa-titre pa-titre--sous">selon Africa: The Big Deal</h2>
+  <p class="pa-corps ">Il ne compte que les levées d'au moins 100 000 $, sans les rachats : -7 % sur un an.</p>
+  <p class="pa-source">Source · Africa: The Big Deal, via TechCabal</p>
+</section>
+</body>
+</html>

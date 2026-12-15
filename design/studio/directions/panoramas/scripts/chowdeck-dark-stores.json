@@ -1,0 +1,32 @@
+{
+  "slug": "chowdeck-dark-stores",
+  "idee": 69,
+  "direction": "editorial",
+  "territoire": "transforme",
+  "accents": ["informe", "digitalise"],
+  "rubrique": "Ils performent",
+  "sources": [
+    "TechCabal, « The Next Wave: Who still wants food delivery? Chowdeck's investors », 06/12/2026 (techcabal.com/2026/12/06/chowdeck-the-next-wave/) : Série B de 21 M$ annoncée le 01/12/2026, menée par Novastar Ventures et Norrsken22 ; usage : opérations, dark stores Chowstore, services financiers pour vendeurs et livreurs, nouvelles villes au Nigeria, au Ghana et ailleurs ; 16 dark stores ouverts en 2025, objectif 500 fin 2026, aucun chiffre publié depuis ; partenariat GoLemon (déc. 2025), GoLemon fermé en juillet 2026",
+    "TechCrunch, 11/08/2025 : Série A de 9 M$, entreprise déjà rentable"
+  ],
+  "ce_que_tu_apprends": "Comment une entreprise élargit son offre à partir d'un besoin quotidien, et le risque de dépendre d'un partenaire.",
+  "coupures": {
+    "1": { "photo": "63ca8ce153950130", "cadre": "50% 60%" },
+    "2": { "glyphe": "store" },
+    "3": { "photo": "13820bec91e33649", "cadre": "50% 50%" },
+    "4": { "glyphe": "target" },
+    "5": { "glyphe": "alert" }
+  },
+  "slides": [
+    { "type": "couverture", "titre": "Chowdeck : des repas aux [courses]", "chapo": "Comment une appli de livraison nigériane élargit son terrain de jeu. Et ce que tu peux en retenir." },
+    { "type": "chiffre", "folio": "La levée", "chiffre": "21 M$", "titre": "levés le 1er décembre 2026", "corps": "Une série B menée par Novastar Ventures et Norrsken22.", "source": "TechCabal, 06/12/2026" },
+    { "type": "liste", "folio": "Où va l'argent", "titre": "Où va l'argent", "items": [["Des dark stores", "Des entrepôts fermés au public, pour livrer des courses en quelques minutes."], ["Des services financiers", "Pour ses restaurants partenaires et ses livreurs."], ["De nouvelles villes", "Au Nigeria, au Ghana et ailleurs en Afrique."]], "source": "TechCabal, 06/12/2026" },
+    { "type": "chiffre", "folio": "Le pari", "chiffre": "16", "titre": "dark stores ouverts en 2025", "corps": "L'objectif affiché : 500 fin 2026. Aucun chiffre publié depuis.", "source": "TechCabal, 06/12/2026" },
+    { "type": "lecon", "folio": "La leçon", "texte": "Pars d'un besoin [quotidien], puis élargis.", "corps": "Les repas d'abord, puis les courses et la finance, auprès des mêmes clients." },
+    { "type": "fin", "folio": "Le revers", "titre": "Et le risque ?", "corps": "Son partenaire de courses, GoLemon, a fermé en juillet 2026. Grandir vite, c'est aussi dépendre des autres.", "cta": "Dis-moi en commentaire : tu commandes en ligne ?" }
+  ],
+  "story": { "titre": "Chowdeck : des repas aux [courses]", "chapo": "21 M$ levés le 1er décembre 2026.", "points": ["Des dark stores", "Des services financiers", "De nouvelles villes"] },
+  "reel": { "titre": "Des repas aux [courses]", "sur": "Ils performent" },
+  "legende": "Au Nigeria, Chowdeck livrait des repas. Maintenant, il livre aussi tes courses 🛒\n\n21 M$ levés le 1er décembre pour ouvrir des « dark stores » et lancer des services financiers.\n\nLa leçon pour ton business est dans le carrousel. Et toi, tu commandes en ligne ? 💬",
+  "hashtags": "#MaxMorrys #BusinessAfrique #Startup #Lagos #Ecommerce #Entrepreneuriat"
+}

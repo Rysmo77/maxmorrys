@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>site-vitrine-claude — feed</title>
+<link rel="stylesheet" href="../../../../socle/marque.css">
+<link rel="stylesheet" href="../../../carnet/direction.css">
+<style>
+.pa-bande { position: absolute; left: 0; top: 0; height: 1350px; width: 7560px; }
+.pa-champ { position: absolute; top: 0; height: 1350px; }
+.pa-quadrillage { position: absolute; left: 0; top: 0; height: 1350px;
+  background: repeating-linear-gradient(0deg, transparent 0 53px, rgba(14,17,22,.06) 53px 55px),
+              repeating-linear-gradient(90deg, transparent 0 53px, rgba(14,17,22,.06) 53px 55px); }
+.pa-fil { position: absolute; left: 0; top: 0; }
+.pa-coche { position: absolute; width: 48px; height: 48px; }
+.pa-photo { position: absolute; border: 6px solid; overflow: hidden; box-shadow: 0 14px 40px rgba(14,17,22,.18); }
+.pa-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pa-polaroid { position: absolute; background: #fff; padding: 20px 20px 64px; box-shadow: 0 12px 32px rgba(14,17,22,.18); }
+.pa-polaroid img { width: 100%; object-fit: cover; display: block; }
+.pa-pastille { position: absolute; width: 240px; height: 240px; display: grid; place-items: center; border: 6px solid; }
+.pa-pastille--carnet { width: 220px; height: 220px; border-radius: 50%; background: #fff; border: 7px dashed; }
+.pa-tete { left: 80px; right: 80px; top: 70px; display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; border-bottom: 5px solid var(--ink); }
+.pa-tete--carnet { border-bottom: 0; }
+.pa-folio { font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.pa-zone { left: 80px; top: 180px; width: 920px; max-height: 680px; }
+.pa-titre { font-family: var(--f-display); font-weight: 900; font-size: 84px; line-height: 1.02; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+.pa-titre--une { font-size: 112px; }
+.pa-titre--sous { font-size: 64px; margin-top: 28px; }
+.pa-accent { color: var(--c); }
+.pa-chapo { margin-top: 34px; font-size: 44px; }
+.pa-corps { font-family: var(--f-body); font-size: 42px; line-height: 1.32; color: var(--ink-2); margin-top: 26px; text-wrap: pretty; }
+.pa-corps--petit { font-size: 36px; margin-top: 6px; }
+.pa-glisse { margin-top: 40px; font-family: var(--f-mono); font-weight: 700; font-size: 38px; letter-spacing: .12em; text-transform: uppercase; }
+.pa-numero { font-family: var(--f-display); font-weight: 900; font-size: 168px; line-height: .9; letter-spacing: -0.04em; }
+.pa-note { margin-top: 26px; font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .1em; text-transform: uppercase; }
+.pa-chiffre { font-family: var(--f-display); font-weight: 900; font-size: 210px; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+.pa-source { margin-top: 22px; font-family: var(--f-mono); font-size: 36px; letter-spacing: .04em; color: var(--ink-2); }
+.pa-liste { list-style: none; margin-top: 24px; display: grid; gap: 22px; }
+.pa-liste li { display: grid; grid-template-columns: 84px 1fr; gap: 18px; padding-top: 18px; border-top: 2px solid var(--line); }
+.pa-puce { font-family: var(--f-display); font-weight: 900; font-size: 72px; line-height: .9; }
+.pa-item { font-family: var(--f-display); font-weight: 700; font-size: 48px; line-height: 1.08; color: var(--ink); }
+.pa-barres { margin-top: 22px; display: grid; gap: 18px; }
+.pa-barre-ligne { display: grid; grid-template-columns: 1fr 200px; grid-template-areas: 'nom valeur' 'piste piste'; gap: 8px 16px; align-items: baseline; }
+.pa-barre-ligne .pa-item { grid-area: nom; } .pa-barre-ligne .pa-valeur { grid-area: valeur; text-align: right; } .pa-barre-ligne .pa-barre-piste { grid-area: piste; }
+.pa-barre-piste { height: 36px; background: rgba(14,17,22,.06); }
+.pa-barre { height: 100%; }
+.pa-valeur { font-family: var(--f-mono); font-weight: 700; font-size: 36px; }
+.pa-etiquette { font-family: var(--f-mono); font-weight: 700; font-size: 36px; letter-spacing: .14em; text-transform: uppercase; }
+.pa-citation { margin-top: 0; font-family: var(--f-display); font-weight: 700; font-size: 76px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.pa-cta { margin-top: 36px; font-family: var(--f-body); font-weight: 700; font-size: 44px; color: var(--ink); padding-top: 22px; border-top: 6px solid; }
+.pa-marque { left: 80px; top: 790px; display: flex; gap: 18px; align-items: center; }
+.pa-marque .pastille { width: 64px; height: 64px; border-radius: 18px; }
+.pa-marque .pastille img { width: 54px; height: 54px; }
+.pa-marque .nom-marque { font-size: 38px; }
+.dir-carnet .pa-titre { font-size: 90px; }
+.dir-carnet .pa-titre--une { font-size: 108px; }
+.dir-carnet .pa-numero { transform: rotate(-4deg); transform-origin: left bottom; }
+.nom-marque, .ca-surligne, .pa-accent { white-space: nowrap; }
+</style>
+</head>
+<body class="format-feed t-forme dir-carnet " data-duree="1" data-affiche="0.50" data-standard="libre" data-direction="carnet" data-cible="marges">
+<div class="pa-bande" data-recouvre style="transform:translateX(-1080px)">
+<div class="pa-champ" style="left:0px; width:700px; background:linear-gradient(180deg, color-mix(in srgb, #D6E8FF 55%, #fff) 0%, color-mix(in srgb, #D6E8FF 35%, #fff) 100%)"></div><div class="pa-champ" style="left:700px; width:1080px; background:linear-gradient(180deg, color-mix(in srgb, #BEF2EA 55%, #fff) 0%, color-mix(in srgb, #BEF2EA 35%, #fff) 100%)"></div><div class="pa-champ" style="left:1780px; width:1080px; background:linear-gradient(180deg, color-mix(in srgb, #D6E8FF 55%, #fff) 0%, color-mix(in srgb, #D6E8FF 35%, #fff) 100%)"></div><div class="pa-champ" style="left:2860px; width:1080px; background:linear-gradient(180deg, color-mix(in srgb, #FFE6BC 55%, #fff) 0%, color-mix(in srgb, #FFE6BC 35%, #fff) 100%)"></div><div class="pa-champ" style="left:3940px; width:1080px; background:linear-gradient(180deg, color-mix(in srgb, #D6E8FF 55%, #fff) 0%, color-mix(in srgb, #D6E8FF 35%, #fff) 100%)"></div><div class="pa-champ" style="left:5020px; width:1080px; background:linear-gradient(180deg, color-mix(in srgb, #BEF2EA 55%, #fff) 0%, color-mix(in srgb, #BEF2EA 35%, #fff) 100%)"></div><div class="pa-champ" style="left:6100px; width:1460px; background:linear-gradient(180deg, color-mix(in srgb, #D6E8FF 55%, #fff) 0%, color-mix(in srgb, #D6E8FF 35%, #fff) 100%)"></div><div class="pa-quadrillage" style="width:7560px"></div>
+<svg class="pa-fil" width="7560" height="1350" viewBox="0 0 7560 1350" aria-hidden="true" data-recouvre>
+<defs><linearGradient id="fil" x1="0" x2="7560" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0.000" stop-color="#0057BC"/><stop offset="0.167" stop-color="#02AC9C"/><stop offset="0.333" stop-color="#0057BC"/><stop offset="0.500" stop-color="#F38B0A"/><stop offset="0.667" stop-color="#0057BC"/><stop offset="0.833" stop-color="#02AC9C"/><stop offset="1.000" stop-color="#0057BC"/></linearGradient></defs>
+<path d="M 60 1150 C 240 1104, 340 1104, 540 1150 C 1320 1196, 1420 1196, 1620 1150 C 2400 1104, 2500 1104, 2700 1150 C 3480 1196, 3580 1196, 3780 1150 C 4560 1104, 4660 1104, 4860 1150 C 5640 1196, 5740 1196, 5940 1150 C 6720 1104, 6820 1104, 7020 1150 S 7220 1150, 7340 1150" fill="none" stroke="url(#fil)" stroke-width="9" stroke-dasharray="2 22" stroke-linecap="round"/><circle cx="540" cy="1150" r="40" fill="#fff" stroke="#0057BC" stroke-width="7"/><circle cx="1620" cy="1150" r="40" fill="#fff" stroke="#02AC9C" stroke-width="7"/><circle cx="2700" cy="1150" r="40" fill="#fff" stroke="#0057BC" stroke-width="7"/><circle cx="3780" cy="1150" r="40" fill="#fff" stroke="#F38B0A" stroke-width="7"/><circle cx="4860" cy="1150" r="40" fill="#fff" stroke="#0057BC" stroke-width="7"/><circle cx="5940" cy="1150" r="40" fill="#fff" stroke="#02AC9C" stroke-width="7"/><circle cx="7020" cy="1150" r="40" fill="#fff" stroke="#0057BC" stroke-width="7"/><circle cx="7388" cy="1150" r="48" fill="#0057BC"/></svg>
+<div class="pa-coche" style="left:7364px; top:1126px"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg></div>
+<figure class="pa-polaroid" data-recouvre style="left:830px; top:900px; width:500px; transform:rotate(-4deg)"><img src="../../../../medias/095eb3cfc63eb35a.jpg" alt="" style="height:330px; object-position:50% 55%"><span class="ca-scotch"></span></figure><div class="pa-pastille pa-pastille--carnet" style="left:2050px; top:930px; border-color:#0057BC; transform:rotate(6deg)"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0057BC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><div class="pa-pastille pa-pastille--carnet" style="left:3130px; top:930px; border-color:#F38B0A; transform:rotate(-8deg)"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#F38B0A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg></div><figure class="pa-polaroid" data-recouvre style="left:4070px; top:900px; width:500px; transform:rotate(3deg)"><img src="../../../../medias/0073a5b441919ef0.jpg" alt="" style="height:330px; object-position:50% 60%"><span class="ca-scotch"></span></figure><div class="pa-pastille pa-pastille--carnet" style="left:5290px; top:930px; border-color:#02AC9C; transform:rotate(-8deg)"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#02AC9C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M12 3L12 15"/><path d="M17 8L12 3L7 8"/></svg></div><div class="pa-pastille pa-pastille--carnet" style="left:6370px; top:930px; border-color:#0057BC; transform:rotate(6deg)"><svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#0057BC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a9 9 0 100 18 9 9 0 000-18zM3 12h18"/><path d="M12 2a14 14 0 010 18 14 14 0 010-18z"/></svg></div>
+</div>
+<header class="calque pa-tete pa-tete--carnet"><span class="sourcil" style="color:#00756A">Étape 1 · 02 / 07</span></header>
+<section class="calque pa-zone" style="--c:#00756A">
+  <p class="pa-numero" style="color:#00756A">01</p>
+  <h2 class="pa-titre ">Prépare tes infos</h2>
+  <p class="pa-corps ">Ton nom, ce que tu vends, tes prix, tes horaires, ton numéro WhatsApp. Écris-les avant de commencer.</p>
+  <p class="pa-note" style="color:#00756A">5 minutes</p>
+</section>
+</body>
+</html>
