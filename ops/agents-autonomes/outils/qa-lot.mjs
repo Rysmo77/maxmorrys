@@ -105,7 +105,11 @@ rows.forEach((r, i) => {
     if (k === 'Hashtags' || (k === 'Texte' && r.Format_Post === 'story')) continue;
     ko(r, i, `champ ${k} vide`);
   }
-  if (r.Status !== 'rédigé') ko(r, i, `Status « ${r.Status} » : seul « rédigé » est permis`);
+  // Carrousel panoramique du studio (15/12/2026) : déjà rendu, il part en `prêt_à_valider`
+  // (en `rédigé`, WF-SOCIAL-04 le re-rendrait par-dessus). Visuels sur media.maxmorrys.me exigés.
+  const panorama = r.Gabarit === 'studio' && r.Direction && /media\.maxmorrys\.me\/social-cards\//.test(String(r.Visuels_URLs || ''));
+  if (r.Gabarit === 'studio' && r.Direction && !panorama) ko(r, i, 'carrousel du studio sans Visuels_URLs sur media.maxmorrys.me/social-cards/ (déposer les JPEG avec design/studio/deposer.mjs)');
+  if (panorama ? r.Status !== 'prêt_à_valider' : r.Status !== 'rédigé') ko(r, i, `Status « ${r.Status} » : ${panorama ? '« prêt_à_valider » attendu pour un carrousel déjà rendu par le studio' : 'seul « rédigé » est permis'}`);
   if (r.Id !== undefined) ko(r, i, 'porte un Id : une création ne doit pas viser une ligne existante');
   if (!SERIES.includes(r.Serie)) ko(r, i, `Serie inconnue « ${r.Serie} »`);
   if (r.Gabarit && !GABARITS.includes(r.Gabarit)) ko(r, i, `Gabarit inconnu « ${r.Gabarit} »`);
@@ -165,26 +169,30 @@ rows.forEach((r, i) => {
 });
 
 // Jamais trois fois la même famille d'affilée (posts, dans l'ordre chronologique).
+// Les carrousels panoramiques du studio (Gabarit « studio » + Direction) ne comptent pas dans la
+// variété des gabarits : chacun est une composition propre, leur variété se règle par la rotation
+// des directions (plus bas).
 const posts = rows.map((r, i) => ({ r, i })).filter(({ r }) => r.Format_Post !== 'story' && !VIDEO.includes(String(r.Format_Post)))
   .sort((a, b) => Date.parse(a.r.Date_Publication_Prevue) - Date.parse(b.r.Date_Publication_Prevue));
-for (let k = 2; k < posts.length; k++) {
-  const g = posts[k].r.Gabarit;
-  if (g && g === posts[k - 1].r.Gabarit && g === posts[k - 2].r.Gabarit) ko(posts[k].r, posts[k].i, `3e « ${g} » d’affilée`);
+const postsGab = posts.filter(({ r }) => !(r.Gabarit === 'studio' && r.Direction));
+for (let k = 2; k < postsGab.length; k++) {
+  const g = postsGab[k].r.Gabarit;
+  if (g && g === postsGab[k - 1].r.Gabarit && g === postsGab[k - 2].r.Gabarit) ko(postsGab[k].r, postsGab[k].i, `3e « ${g} » d’affilée`);
 }
 
 // ── Variété des formats (demande de Max du 04/11/2026 : « pas toujours le même format ») ──
 // Même famille deux fois de suite sur un même réseau : refusé.
 for (const res of ['fb', 'ig']) {
-  const fil = posts.filter(({ r }) => r.Reseau === res);
+  const fil = postsGab.filter(({ r }) => r.Reseau === res);
   for (let k = 1; k < fil.length; k++) {
     const g = fil[k].r.Gabarit;
     if (g && g === fil[k - 1].r.Gabarit) ko(fil[k].r, fil[k].i, `même famille « ${g} » que le post ${res} précédent : alterne les formats`);
   }
 }
 {
-  const n = posts.length;
+  const n = postsGab.length;
   const compte = {};
-  for (const { r } of posts) if (r.Gabarit) compte[r.Gabarit] = (compte[r.Gabarit] || 0) + 1;
+  for (const { r } of postsGab) if (r.Gabarit) compte[r.Gabarit] = (compte[r.Gabarit] || 0) + 1;
   const plafond = Math.max(1, Math.floor(n * 0.25));
   for (const [g, k] of Object.entries(compte)) if (n >= 4 && k > plafond) defauts.push(`variété : « ${g} » sur ${k} posts (plafond ${plafond}, soit 25 % de ${n}) — remplace par un format peu utilisé`);
   const requis = n >= 9 ? 6 : n >= 6 ? 5 : Math.ceil(n / 2);
